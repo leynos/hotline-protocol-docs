@@ -140,6 +140,10 @@
     {
       "path": "evidence/protocol-gap-analysis/2026-12-02/revision-119",
       "reason": "Record the observed login, chat, article read and root post outcomes for GAP-016."
+    },
+    {
+      "path": "evidence/protocol-gap-analysis/2026-12-02/revision-120",
+      "reason": "Clarify the observed room and numeric-width limits for GAP-016."
     }
   ]
 }

@@ -74,18 +74,18 @@ fields, with the confidence and limit of each._
 
 ## Other core requests and generated fields
 
-| Context and field                                                         | Presence/default distinction                                                                                                                                                                                                               | Confidence and remaining cell                                                                                                                                                                 |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Chat 105 text **101**, option **109**, room **114**                       | Absent/E text copies zero bytes but the formatted notification may still have a sender prefix; one NUL is distinct input. 109 `Ø`/E/zero chooses ordinary rather than action. 114 `Ø`/E/zero selects main chat; nonzero selects a room.    | **Source** from [chat handler](../../evidence/hotline-server-1.9/queries/D-1000fc20.c); native zero-text/one-NUL and 109 width/default cells remain.                                          |
-| PM 108 target **103**, option **113**, text **101**, quote **214**        | 103 `Ø`/E/zero has no valid target; 113 `Ø`/E/zero is option zero, not option one. 101 absent/E copies zero and the ordinary recipient delivery branch requires nonempty text. Quote 214 absent/E is not copied; `00` is a one-byte quote. | **Source+Native** [PM variants](../native-evidence/native-pm-witness.md), [routing table](presence-messaging-contracts.md#private-message-routing); exact quote and zero-text matrix remains. |
-| Kick 110 target **103**, option **113**, reason **101**                   | Missing target reaches an empty success ACK in the traced branch. Option `Ø`/E/zero means kick without ban; 1 and 2 select other branches. Nonempty reason belongs to option 2 only.                                                       | **Source+Native** [kick cases](presence-messaging-contracts.md#kick-options-and-native-console-messages); option-2 reason `E`/`00` and persisted nonempty outcome remain unmeasured.          |
-| Diagnostic 303 target **103**                                             | `Ø` reads zero, does not target caller; the retained admin case returns status1 and missing-client text. `E`/`00`/`N0` also read zero at accessor level.                                                                                   | **Native** absent [partial rate control](../native-evidence/native-rate304-sequence.md); present-zero handler wire outcome remains unmeasured.                                                |
-| Rooms 105/113–116/120 room **114**                                        | `Ø`/E/zero selects main chat in 105, but ordinary room operations require a matching nonzero room; do not assign main-chat fallback to them.                                                                                               | **Source+Native** [room cases](presence-messaging-contracts.md#captured-private-rooms-invitations-and-chat-bytes); per-operation empty/zero error/close matrix incomplete.                    |
-| Room 112/113 repeated target **103**                                      | With **no target TLVs**, 112 can create a room for its creator alone. Individual missing/nonmatching targets are skipped rather than a whole-batch default UID. 113 has no normal success ACK.                                             | **Source+Native** [room cases](presence-messaging-contracts.md#captured-private-rooms-invitations-and-chat-bytes); E/zero/one-NUL each repeated-target element unmeasured.                    |
-| Room 120 subject **115**                                                  | `Ø` and E both clear stored subject; writer omits zero-length 119/115 subject. `00` is raw one-byte subject and has no numeric-zero meaning.                                                                                               | **S+N:** [topic clear and 255-byte controls](presence-messaging-contracts.md#captured-private-rooms-invitations-and-chat-bytes); NUL byte topic unmeasured.                                   |
-| Transfer 202/203/210/213 option **204**, size **108**, item count **220** | Generic `N` makes `Ø`/E/`00`/`N0` effective zero. Enclosing handlers assign option-specific preview/resume meaning; zero size/count does not guarantee a successful worker or complete folder stream.                                      | **S+selected N:** [transfer contracts](../files-and-transfers/transfer-contracts.md); full absent/E/zero per-handler matrix remains.                                                          |
-| Transfer reference **107** in request 214                                 | Direct-copy four-byte word, unlike `N`: `Ø`/E/zero skips cleanup; shorter values zero-fill, longer values cap at four.                                                                                                                     | **S+selected N:** [reference controls](../files-and-transfers/transfer-contracts.md#reference-allocation-and-request-214); not a default reference to the current transfer.                   |
-| News 400/410/411 article **326**, post flags **334**, recursive **337**   | Generic `N` makes `Ø`/E/zero effective zero. Unresolved 326 can select root posting in 410 but errors for read/delete; 334 stores raw zero; 337 zero is nonrecursive, any nonzero recursive.                                               | **Source+Native** [deletion width controls](../news/news-contracts.md#captured-article-deletion-and-index-effects); read and root post observations below; deletion cells remain.             |
+| Context and field                                                         | Presence/default distinction                                                                                                                                                                                                               | Confidence and remaining cell                                                                                                                                                                                     |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chat 105 text **101**, option **109**, room **114**                       | Absent/E text copies zero bytes but the formatted notification may still have a sender prefix; one NUL is distinct input. 109 `Ø`/E/zero chooses ordinary rather than action. 114 `Ø`/E/zero selects main chat; nonzero selects a room.    | **Source** from [chat handler](../../evidence/hotline-server-1.9/queries/D-1000fc20.c); room delivery below; main-chat empty text, one-NUL and 109 widths remain unmeasured.                                      |
+| PM 108 target **103**, option **113**, text **101**, quote **214**        | 103 `Ø`/E/zero has no valid target; 113 `Ø`/E/zero is option zero, not option one. 101 absent/E copies zero and the ordinary recipient delivery branch requires nonempty text. Quote 214 absent/E is not copied; `00` is a one-byte quote. | **Source+Native** [PM variants](../native-evidence/native-pm-witness.md), [routing table](presence-messaging-contracts.md#private-message-routing); exact quote and zero-text matrix remains.                     |
+| Kick 110 target **103**, option **113**, reason **101**                   | Missing target reaches an empty success ACK in the traced branch. Option `Ø`/E/zero means kick without ban; 1 and 2 select other branches. Nonempty reason belongs to option 2 only.                                                       | **Source+Native** [kick cases](presence-messaging-contracts.md#kick-options-and-native-console-messages); option-2 reason `E`/`00` and persisted nonempty outcome remain unmeasured.                              |
+| Diagnostic 303 target **103**                                             | `Ø` reads zero, does not target caller; the retained admin case returns status1 and missing-client text. `E`/`00`/`N0` also read zero at accessor level.                                                                                   | **Native** absent [partial rate control](../native-evidence/native-rate304-sequence.md); present-zero handler wire outcome remains unmeasured.                                                                    |
+| Rooms 105/113–116/120 room **114**                                        | `Ø`/E/zero selects main chat in 105, but ordinary room operations require a matching nonzero room; do not assign main-chat fallback to them.                                                                                               | **Source+Native** [room cases](presence-messaging-contracts.md#captured-private-rooms-invitations-and-chat-bytes); per-operation empty/zero error/close matrix incomplete.                                        |
+| Room 112/113 repeated target **103**                                      | With **no target TLVs**, 112 can create a room for its creator alone. Individual missing/nonmatching targets are skipped rather than a whole-batch default UID. 113 has no normal success ACK.                                             | **Source+Native** [room cases](presence-messaging-contracts.md#captured-private-rooms-invitations-and-chat-bytes); E/zero/one-NUL each repeated-target element unmeasured.                                        |
+| Room 120 subject **115**                                                  | `Ø` and E both clear stored subject; writer omits zero-length 119/115 subject. `00` is raw one-byte subject and has no numeric-zero meaning.                                                                                               | **S+N:** [topic clear and 255-byte controls](presence-messaging-contracts.md#captured-private-rooms-invitations-and-chat-bytes); NUL byte topic unmeasured.                                                       |
+| Transfer 202/203/210/213 option **204**, size **108**, item count **220** | Generic `N` makes `Ø`/E/`00`/`N0` effective zero. Enclosing handlers assign option-specific preview/resume meaning; zero size/count does not guarantee a successful worker or complete folder stream.                                      | **S+selected N:** [transfer contracts](../files-and-transfers/transfer-contracts.md); full absent/E/zero per-handler matrix remains.                                                                              |
+| Transfer reference **107** in request 214                                 | Direct-copy four-byte word, unlike `N`: `Ø`/E/zero skips cleanup; shorter values zero-fill, longer values cap at four.                                                                                                                     | **S+selected N:** [reference controls](../files-and-transfers/transfer-contracts.md#reference-allocation-and-request-214); not a default reference to the current transfer.                                       |
+| News 400/410/411 article **326**, post flags **334**, recursive **337**   | Generic `N` makes `Ø`/E/zero effective zero. Unresolved 326 can select root posting in 410 but errors for read/delete; 334 stores raw zero; 337 zero is nonrecursive, any nonzero recursive.                                               | **Source+Native** [deletion width controls](../news/news-contracts.md#captured-article-deletion-and-index-effects); read and root post observations below cover four-byte zero; shorter widths remain unmeasured. |
 
 _Table 4: Presence and default distinctions for other core requests and
 generated fields, with the confidence and remaining cell for each._
@@ -123,15 +123,16 @@ reported server version `00be` and field 161 held `0000`. The captures do not
 establish which client version the server kept.
 [Login capture manifest][login-observations].
 
-In the room formatting report, the same two recipients received the same
-17-byte sender prefix and room identifier for both an empty message and an
-omitted message. Neither of the other two connections recorded a chat
-notification in those intervals. [Room formatting report][chat-observations].
+In the recorded nonzero room, the same two recipients received the same 17-byte
+sender prefix and room identifier for both an empty message and an omitted
+message. Neither of the other two connections recorded a chat notification in
+those intervals. [Room formatting report][chat-observations].
 
 In nine article reads against one populated category, the three cases with a
 missing, empty or zero article identifier returned the same error. The six
 reads of article 1 returned the same title, flavour and 14-byte body across the
-recorded flags and recursive-field variants.
+recorded flags and recursive-field variants. The numeric zero values in the
+read and root post captures occupy four bytes.
 [Article read manifest][read-observations].
 
 Nine posts to an initially empty category each added one root article. The
@@ -158,17 +159,20 @@ matrix for every core field. Finite remaining groups are:
 2. 350 create and 353 account-key 105 absent/E/NUL; 351/352 key 105
    absent/E/NUL; 353 name102/attribute111 one-NUL. Nested 349 one-NUL old/new
    key/name and E/zero repeated-value contrasts are not a complete matrix.
-3. 105 text101 one-NUL delivery, 108 text101 and quote214 E/NUL,
-   108 option113/target103 explicit zeros, and 110 reason101 E/NUL with stored
-   option-2 outcome. The exact notification variant must be retained.
+3. Main-chat delivery of empty or omitted 105 text101, and one-NUL delivery;
+   108 text101 and quote214 E/NUL, 108 option113/target103 explicit zeros, and
+   110 reason101 E/NUL with stored option-2 outcome. The exact notification
+   variant must be retained.
 4. 112/113 repeated target103 E/zero/NUL, room114 E/zero per 113–116/120,
    and subject115 one-NUL. Source may predict accessor defaults, while native
    missing-object reply/close and recipient effects are distinct observations.
 5. Transfer 202/203/210/213 `204/108/220` and request214 reference107
-   absent/E/zero per handler; news deletion 411 `326/334/337` contrasts beyond
-   the recorded 337 controls. Output conditional/empty variants beyond the
-   named captured 107/109/122/300/354 cases require their own generator and
-   recipient fixtures, not a copied generic field rule.
+   absent/E/zero per handler. For news fields 326, 334 and 337, one- and
+   two-byte zero values remain unmeasured in article reads and root posts.
+   Deletion (411) also remains unmeasured beyond the recorded 337 controls.
+   Output conditional/empty variants beyond the named captured
+   107/109/122/300/354 cases require their own generator and recipient
+   fixtures, not a copied generic field rule.
 
 These groups are the remaining GAP-016 fixture obligation; the source rows
 already state the known effective values. They do not reopen the completed

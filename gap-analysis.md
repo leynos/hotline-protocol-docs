@@ -129,8 +129,8 @@ they do not imply the unknown question has already been answered.
 
 ## Input provenance
 
-Audit captured at `2026-12-02T22:47:59.737158+00:00`. The source checkout has
-Git HEAD `bf9206829e7545b6518e7f0f343672acd36b861b`. The audit manifest
+Audit captured at `2026-12-02T23:04:28.672247+00:00`. The source checkout has
+Git HEAD `fe6adfd66dc832d4f0b7157a5a7c7a41bb21e701`. The audit manifest
 records its worktree status. The hashes below identify the actual reviewed
 worktree contents; HEAD alone does not. Source line ranges in entries refer to
 the frozen snapshots, while section links point to the current documents.
@@ -228,7 +228,7 @@ the frozen snapshots, while section links point to the current documents.
 | [docs/native-evidence/native-missing-alias-preparation.md](docs/native-evidence/native-missing-alias-preparation.md) | `328f0f270e27330a6612301eeb5d88fd480acac6bd4606126363533a659d9cf2` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/native-evidence/native-missing-alias-preparation.md.txt) |
 | [docs/files-and-transfers/alias-record-v2.md](docs/files-and-transfers/alias-record-v2.md) | `72d7ba565e31ffe08851f3da1491d4559f0b21293da20ce7cca861598b7e3148` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/files-and-transfers/alias-record-v2.md.txt) |
 | [docs/protocol/date-contracts.md](docs/protocol/date-contracts.md) | `86680c4234cec5ae23374a593237d272118eee5e383448550ce077ba6a7dfd84` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/protocol/date-contracts.md.txt) |
-| [docs/presence-and-messaging/presence-defaults.md](docs/presence-and-messaging/presence-defaults.md) | `ee168bdae07b3831150abaa4936c82c838120dcb83cccc2d44d01979d73b4d3c` | [Snapshot](evidence/protocol-gap-analysis/2026-12-02/revision-119/inputs/docs/presence-and-messaging/presence-defaults.md.txt) |
+| [docs/presence-and-messaging/presence-defaults.md](docs/presence-and-messaging/presence-defaults.md) | `b71db66aacfd9856c0f23c15cd443c8ee3887293c0cb0d1f9cfa82da33b0d199` | [Snapshot](evidence/protocol-gap-analysis/2026-12-02/revision-120/inputs/docs/presence-and-messaging/presence-defaults.md.txt) |
 | [docs/native-evidence/native-diagnostic-boundary-preparation.md](docs/native-evidence/native-diagnostic-boundary-preparation.md) | `7260932277dc61ad051dbdca47ccf55c4033c85866e1dc6cafd9f69d42421694` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/native-evidence/native-diagnostic-boundary-preparation.md.txt) |
 | [docs/accounts-and-privileges/privilege-bits.md](docs/accounts-and-privileges/privilege-bits.md) | `874d3cca22e6042d12c356de26b9804009d44ba53b77b2a085a37b72dc2d32b2` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/accounts-and-privileges/privilege-bits.md.txt) |
 | [docs/mxd/validation-status.md](docs/mxd/validation-status.md) | `677fbb1894b227c3de2a88cbde31dc26911431c71afe86af84366170fefde6b1` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/mxd/validation-status.md.txt) |
@@ -239,7 +239,7 @@ the frozen snapshots, while section links point to the current documents.
 | [docs/mxd/README.md](docs/mxd/README.md) | `83d9ea6a64c32a2985db9124d25f351dc256d3d6b921e89351e8f34b6e1b8c62` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/mxd/README.md.txt) |
 
 [Audit
-manifest](evidence/protocol-gap-analysis/2026-12-02/revision-119/manifest.json);
+manifest](evidence/protocol-gap-analysis/2026-12-02/revision-120/manifest.json);
 [machine-readable register](gap-register.json). No field or behaviour is
 silently made normative by being listed as a question.
 
@@ -6730,8 +6730,8 @@ of binary paths, clients or packet inputs.
 | docs/presence-and-messaging/presence-defaults.md | [Four cases are not four distinct wire encodings](docs/presence-and-messaging/presence-defaults.md#four-cases-are-not-four-distinct-wire-encodings) | 17–35 | [GAP-016](#gap-016) |
 | docs/presence-and-messaging/presence-defaults.md | [Credentials and session settings](docs/presence-and-messaging/presence-defaults.md#credentials-and-session-settings) | 36–52 | [GAP-016](#gap-016) |
 | docs/presence-and-messaging/presence-defaults.md | [Account replacements and related lookup](docs/presence-and-messaging/presence-defaults.md#account-replacements-and-related-lookup) | 53–74 | [GAP-016](#gap-016) |
-| docs/presence-and-messaging/presence-defaults.md | [Other core requests and generated fields](docs/presence-and-messaging/presence-defaults.md#other-core-requests-and-generated-fields) | 75–148 | [GAP-016](#gap-016) |
-| docs/presence-and-messaging/presence-defaults.md | [Explicitly unmeasured cells](docs/presence-and-messaging/presence-defaults.md#explicitly-unmeasured-cells) | 149–175 | [GAP-016](#gap-016) |
+| docs/presence-and-messaging/presence-defaults.md | [Other core requests and generated fields](docs/presence-and-messaging/presence-defaults.md#other-core-requests-and-generated-fields) | 75–149 | [GAP-016](#gap-016) |
+| docs/presence-and-messaging/presence-defaults.md | [Explicitly unmeasured cells](docs/presence-and-messaging/presence-defaults.md#explicitly-unmeasured-cells) | 150–179 | [GAP-016](#gap-016) |
 | docs/native-evidence/native-diagnostic-boundary-preparation.md | [Native 303 final-text boundary preparation](docs/native-evidence/native-diagnostic-boundary-preparation.md#native-303-final-text-boundary-preparation) | 1–9 | [GAP-019](#gap-019) |
 | docs/native-evidence/native-diagnostic-boundary-preparation.md | [Evidence and prediction](docs/native-evidence/native-diagnostic-boundary-preparation.md#evidence-and-prediction) | 10–32 | [GAP-019](#gap-019) |
 | docs/native-evidence/native-diagnostic-boundary-preparation.md | [Dedicated-session prerequisites and authority gate](docs/native-evidence/native-diagnostic-boundary-preparation.md#dedicated-session-prerequisites-and-authority-gate) | 33–57 | [GAP-019](#gap-019) |
