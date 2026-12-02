@@ -1,4 +1,16 @@
-"""Reconcile isolated news post sessions, their listings and article body reads."""
+"""Reconcile isolated news post sessions, their listings and article body reads.
+
+This offline verifier reads retained plans, reports, packet captures, readiness
+receipts and stream comparisons. ``replay`` checks capture identity, isolation,
+post order and final category state. It calls ``check_session`` for each post
+and body-read capture, then uses ``listing`` and ``pair`` to correlate wire
+requests, replies and decoded catalogue rows. ``fields`` and ``from_wire``
+enforce frame and event boundaries; ``check_cached_list`` verifies the stopped
+category fork. A failed comparison raises ValueError.
+
+The capture-time source is commit ``26905bf76370f25c4b304469c3b35f3ab40ffe67``
+at ``evidence/gap-remediation/2026-11-24/news-post-presence-01/verify.py``.
+"""
 
 import datetime as dt
 import hashlib
