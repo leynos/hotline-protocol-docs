@@ -176,10 +176,17 @@ exception. `locations.txt` retains the extractor's output.
 The capture-time [Java extractor][classic-extractor] and
 [Python cross-check][classic-cross-check] work on the same DATA fork. The
 cross-check takes the fork path and `locations.txt` path, in that order. It
-checks the fork identity, packed text offsets and Pascal length bytes, then
-writes JSON rows pairing each packed text offset with its loaded text and
-length-byte addresses. `length-byte-crosscheck.json` retains those rows. The
-`make evidence-verify` recipe runs the retained `verify.jq` against those
+checks the fork identity and requires each label at exactly its two recorded
+raw offsets, with two matches in the extractor output. At each raw offset and
+in each reported match, the Pascal prefix must equal the label's byte length.
+
+Each row in `length-byte-crosscheck.json` records `label`, `packed_text_offset`,
+`loaded_text_address`, and `loaded_length_address` (one byte before the loaded
+text). The script pairs raw offsets with loaded addresses by position in their
+respective match lists. Whether a pair refers to the same occurrence remains
+unverified.
+
+The `make evidence-verify` recipe runs the retained `verify.jq` against those
 records, the section manifest, and the earlier segment and class-byte queries.
 The offline tests in `tests/test_classic_privilege_labels_verify.py` run the
 exact recipe on copied inputs and require false observations to fail. The
