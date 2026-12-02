@@ -136,6 +136,14 @@
     {
       "path": "evidence/protocol-gap-analysis/2026-11-25/revision-112",
       "reason": "Integrate the retained native root posting presence controls from revision 106 with the revision 111 register."
+    },
+    {
+      "path": "evidence/protocol-gap-analysis/2026-12-02/revision-119",
+      "reason": "Record the observed login, chat, article read and root post outcomes for GAP-016."
+    },
+    {
+      "path": "evidence/protocol-gap-analysis/2026-12-02/revision-120",
+      "reason": "Clarify the observed room and numeric-width limits for GAP-016."
     }
   ]
 }
