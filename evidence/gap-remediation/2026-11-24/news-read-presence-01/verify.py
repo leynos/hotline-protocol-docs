@@ -1,4 +1,14 @@
-"""Replay nine native article reads from the driver, namespace and guest records."""
+"""Replay nine native article reads from the driver, namespace and guest records.
+
+This offline verifier reads retained plans, reports, packet captures, readiness
+receipts and stream comparisons. ``replay`` checks capture identity and network
+isolation, calls ``check_read`` for each request and reply, and uses ``stream``
+to compare the namespace and guest packet boundaries. ``read`` loads the JSON
+records, while ``require`` raises ValueError when a check fails.
+
+The capture-time source is commit ``0c52724054b2a54de6a9539a4d28f4c1169a00ec``
+at ``evidence/gap-remediation/2026-11-24/news-read-presence-01/verify.py``.
+"""
 
 import datetime as dt
 import hashlib
