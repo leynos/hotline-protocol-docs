@@ -160,6 +160,16 @@ def test_retained_classic_label_recipe_passes(tmp_path: Path) -> None:
             '"unpacked_size": 149225',
             '"unpacked_size": 149224',
         ),
+        (
+            CORPUS / "locations.txt",
+            "Can Send Messages text=1014c725",
+            "Can Send Messages text=1014c726",
+        ),
+        (
+            SEGMENT,
+            '"permissions": "rw-",\n          "initialized": true',
+            '"permissions": "rw-",\n          "initialized": false',
+        ),
         (SEGMENT, '"end": "10159ef8"', '"end": "10159ef7"'),
         (SEGMENT, '"start": "10135810"', '"start": "10135811"'),
         (
@@ -184,6 +194,8 @@ def test_retained_classic_label_recipe_passes(tmp_path: Path) -> None:
         "packed-text-second-disconnect",
         "length-address",
         "section-size",
+        "label-location-address",
+        "packed-data-initialized",
         "segment-end",
         "segment-start",
         "anchor-address",
