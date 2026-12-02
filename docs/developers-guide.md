@@ -165,6 +165,37 @@ candidate, server image, and retained code and reference observations.
 synthetic offline sections and checks that copied false records fail the Make
 recipe. The archived scanner remains checksum-pinned as run.
 
+The Classic privilege label corpus keeps a checksum-pinned `ClassicLabels.java`
+extractor. Its first argument is the path to the Classic client DATA fork. The
+extractor checks the input identity and section geometry, uses Ghidra's
+`ContainerHeader` to unpack its PEF `PackedData` section, and prints the input
+and unpacked-section hashes, class and label addresses, and each label's
+preceding byte and text length. Identity or geometry mismatches raise an
+exception. `locations.txt` retains the extractor's output.
+
+The capture-time [Java extractor][classic-extractor] and
+[Python cross-check][classic-cross-check] work on the same DATA fork. The
+cross-check takes the fork path and `locations.txt` path, in that order. It
+checks the fork identity and requires each label at exactly its two recorded
+raw offsets, with two matches in the extractor output. At each raw offset and
+in each reported match, the Pascal prefix must equal the label's byte length.
+
+Each row in `length-byte-crosscheck.json` records `label`, `packed_text_offset`,
+`loaded_text_address`, and `loaded_length_address` (one byte before the loaded
+text). The script pairs raw offsets with loaded addresses by position in their
+respective match lists. Whether a pair refers to the same occurrence remains
+unverified.
+
+The `make evidence-verify` recipe runs the retained `verify.jq` against those
+records, the section manifest, and the earlier segment and class-byte queries.
+The offline tests in `tests/test_classic_privilege_labels_verify.py` run the
+exact recipe on copied inputs and require false observations to fail. The
+[Classic privilege discovery](accounts-and-privileges/classic-privilege-discovery.md#bounded-follow-up-of-the-class-data-reference)
+explains the evidence and its limits.
+
+[classic-extractor]: https://github.com/leynos/hotline-protocol-docs/blob/6511884f6977f299947ce92a53d20556b94d0d2a/evidence/gap-remediation/2026-11-24/classic-privilege-labels-01/ClassicLabels.java
+[classic-cross-check]: https://github.com/leynos/hotline-protocol-docs/blob/6511884f6977f299947ce92a53d20556b94d0d2a/evidence/gap-remediation/2026-11-24/classic-privilege-labels-01/confirm-locations.py.as-run.txt
+
 The GAP-011 static verifier, `receive-limit-preferences-01/verify.jq`, takes
 seven query JSON records from `queries/`. It checks the identified server
 image, the single startup caller, its call arguments, the two observed input
