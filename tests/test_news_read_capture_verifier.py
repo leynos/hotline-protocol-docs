@@ -9,6 +9,12 @@ from pathlib import Path
 from types import ModuleType
 
 import pytest
+from news_read_capture_support import (
+    read_case,
+    read_json,
+    update_author_comparison,
+    write_json,
+)
 from protocol_capture_recorder import streams_of
 from protocol_capture_report import write_directory
 
@@ -43,39 +49,6 @@ def replay_copy(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> ReplayCopy:
     return module, corpus
 
 
-def read_json(corpus: Path, path: str) -> dict[str, typ.Any]:
-    """Read one record from the disposable corpus.
-
-    Returns
-    -------
-    dict[str, typing.Any]
-        The parsed record.
-    """
-    return json.loads((corpus / path).read_text())
-
-
-def write_json(corpus: Path, path: str, value: dict[str, typ.Any]) -> None:
-    """Write a falsified record only inside the disposable corpus."""
-    (corpus / path).write_text(json.dumps(value, indent=2) + "\n")
-
-
-def read_case(
-    module: ModuleType, corpus: Path, case: str
-) -> tuple[dict[str, typ.Any], dict[str, typ.Any], dict[str, typ.Any]]:
-    """Load the case and listed reference needed by ``check_read``.
-
-    Returns
-    -------
-    tuple[dict[str, typing.Any], dict[str, typing.Any], dict[str, typing.Any]]
-        The report, plan and decoded reference request.
-    """
-    report = read_json(corpus, f"captures/{case}/report.json")
-    plan = read_json(corpus, f"captures/{case}/plan.json")
-    reference_plan = read_json(corpus, "captures/334-absent/plan.json")
-    reference = module.decode_frame(bytes.fromhex(reference_plan["steps"][7]["hex"]))
-    return report, plan, reference
-
-
 def test_retained_copy_replays_successfully(
     replay_copy: ReplayCopy, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -102,6 +75,45 @@ def test_check_read_returns_retained_payload(replay_copy: ReplayCopy) -> None:
         module.check_read("326-absent", report, plan, reference)
         == report["frames"][3]["payload_hex"]
     ), "check_read must return the decoded reply payload"
+
+
+def test_check_read_requires_all_request_actions(replay_copy: ReplayCopy) -> None:
+    """The quiet-close barrier still requires its recorded send action."""
+    module, corpus = replay_copy
+    report, plan, reference = read_case(module, corpus, "326-absent")
+    report["events"] = [
+        e for e in report["events"] if (e["event"], e["action"]) != ("send", 9)
+    ]
+    with pytest.raises(ValueError, match=r"^request actions$"):
+        module.check_read("326-absent", report, plan, reference)
+
+
+@pytest.mark.parametrize(
+    ("action", "reason"),
+    [
+        (7, "read header"),
+        (4, "administrator login"),
+        (8, "read reply"),
+        (10, "liveness"),
+    ],
+)
+def test_check_read_rejects_wrong_reply_flag(
+    replay_copy: ReplayCopy, action: int, reason: str
+) -> None:
+    """The direction flag must match each frame's role, even when its views agree."""
+    module, corpus = replay_copy
+    report, plan, reference = read_case(module, corpus, "326-absent")
+    event = next(event for event in report["events"] if event["action"] == action)
+    header = bytearray.fromhex(event["hex"])
+    header[1] ^= 1
+    event["hex"] = header.hex()
+    if event["event"] == "send":
+        plan["steps"][action]["hex"] = event["hex"]
+    else:
+        frame = next(frame for frame in report["frames"] if frame["action"] == action)
+        frame["is_reply"] = header[1]
+    with pytest.raises(ValueError, match=rf"^{reason}$"):
+        module.check_read("326-absent", report, plan, reference)
 
 
 def test_check_read_rejects_wrong_planned_byte(replay_copy: ReplayCopy) -> None:
@@ -204,6 +216,11 @@ def test_check_read_rejects_wrong_session_sequence(replay_copy: ReplayCopy) -> N
         ),
         (
             "manifest.json",
+            lambda value: value.update({"disk_fuser_exit": 0}),
+            "retirement",
+        ),
+        (
+            "manifest.json",
             lambda value: value["network_statistics"]["ns"].update({"dropped": 1}),
             "recorder counts",
         ),
@@ -240,6 +257,15 @@ def test_replay_rejects_false_guard_records(
     mutate(value)
     write_json(corpus, path, value)
     with pytest.raises(ValueError, match=rf"^{reason}$"):
+        module.replay()
+
+
+def test_replay_requires_every_comparison(replay_copy: ReplayCopy) -> None:
+    """Removing a case from the comparison inventory invalidates the replay."""
+    module, corpus = replay_copy
+    path = corpus / "stream-comparison.jsonl"
+    path.write_text("".join(path.read_text().splitlines(keepends=True)[1:]))
+    with pytest.raises(ValueError, match=r"^comparison inventory$"):
         module.replay()
 
 
@@ -348,17 +374,6 @@ def test_reference_must_list_plain_text(replay_copy: ReplayCopy) -> None:
     write_json(corpus, path, plan)
     with pytest.raises(ValueError, match=r"^listed reference$"):
         module.replay()
-
-
-def update_author_comparison(corpus: Path, received_hex: str) -> None:
-    """Keep the copied first article reply's guest and loopback digests consistent."""
-    comparison = corpus / "stream-comparison.jsonl"
-    rows = [json.loads(line) for line in comparison.read_text().splitlines()]
-    row = next(row for row in rows if row["case"] == "334-absent")
-    digest = hashlib.sha256(bytes.fromhex(received_hex))
-    for view_record in row["views"].values():
-        view_record["received_sha256"] = digest.hexdigest()
-    comparison.write_text("".join(json.dumps(row) + "\n" for row in rows))
 
 
 def test_complete_reply_payloads_agree(replay_copy: ReplayCopy) -> None:
