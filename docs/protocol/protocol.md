@@ -362,6 +362,12 @@ no new 161/162 refresh is observed for the existing online/waiting sessions in
 the accepted 20-second sequence. Field 161 stays two zero bytes across these
 name and banner modes, but its purpose remains unresolved.
 
+Four delayed logins on the same account returned the same success reply when
+field 160 was omitted, empty, one zero byte or two zero bytes. In every reply
+the server reported version `00be`, and field 161 held `0000`. The captures
+leave later version-dependent behaviour unmeasured.
+[Same-account login observations](../presence-and-messaging/presence-defaults.md#other-core-requests-and-generated-fields).
+
 A [scan of the server image][field161-readers] found one direct load
 overlapping the four-byte field at offset `0x41c` among the displacement-based
 load instructions checked. The login builder passes the entire word to the

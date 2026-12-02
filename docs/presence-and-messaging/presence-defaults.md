@@ -85,7 +85,7 @@ fields, with the confidence and limit of each._
 | Room 120 subject **115**                                                  | `Ø` and E both clear stored subject; writer omits zero-length 119/115 subject. `00` is raw one-byte subject and has no numeric-zero meaning.                                                                                               | **S+N:** [topic clear and 255-byte controls](presence-messaging-contracts.md#captured-private-rooms-invitations-and-chat-bytes); NUL byte topic unmeasured.                                   |
 | Transfer 202/203/210/213 option **204**, size **108**, item count **220** | Generic `N` makes `Ø`/E/`00`/`N0` effective zero. Enclosing handlers assign option-specific preview/resume meaning; zero size/count does not guarantee a successful worker or complete folder stream.                                      | **S+selected N:** [transfer contracts](../files-and-transfers/transfer-contracts.md); full absent/E/zero per-handler matrix remains.                                                          |
 | Transfer reference **107** in request 214                                 | Direct-copy four-byte word, unlike `N`: `Ø`/E/zero skips cleanup; shorter values zero-fill, longer values cap at four.                                                                                                                     | **S+selected N:** [reference controls](../files-and-transfers/transfer-contracts.md#reference-allocation-and-request-214); not a default reference to the current transfer.                   |
-| News 400/410/411 article **326**, post flags **334**, recursive **337**   | Generic `N` makes `Ø`/E/zero effective zero. Unresolved 326 can select root posting in 410 but errors for read/delete; 334 stores raw zero; 337 zero is nonrecursive, any nonzero recursive.                                               | **Source+Native** [deletion width controls](../news/news-contracts.md#captured-article-deletion-and-index-effects); 326/334 absent/E/zero native cells remain.                                |
+| News 400/410/411 article **326**, post flags **334**, recursive **337**   | Generic `N` makes `Ø`/E/zero effective zero. Unresolved 326 can select root posting in 410 but errors for read/delete; 334 stores raw zero; 337 zero is nonrecursive, any nonzero recursive.                                               | **Source+Native** [deletion width controls](../news/news-contracts.md#captured-article-deletion-and-index-effects); read and root post observations below; deletion cells remain.             |
 
 _Table 4: Presence and default distinctions for other core requests and
 generated fields, with the confidence and remaining cell for each._
@@ -117,26 +117,55 @@ give the actual variant/recipient contexts. In particular, PM delivery 104,
 refusal feedback 104, console data-only 104 and kick notice 104 cannot share
 one 101/103/113 default table (GAP-044).
 
+Four delayed logins on the same account produced identical success replies and
+agreement notifications across the recorded versions of field 160. The replies
+reported server version `00be` and field 161 held `0000`. The captures do not
+establish which client version the server kept.
+[Login capture manifest][login-observations].
+
+In the room formatting report, the same two recipients received the same
+17-byte sender prefix and room identifier for both an empty message and an
+omitted message. Neither of the other two connections recorded a chat
+notification in those intervals. [Room formatting report][chat-observations].
+
+In nine article reads against one populated category, the three cases with a
+missing, empty or zero article identifier returned the same error. The six
+reads of article 1 returned the same title, flavour and 14-byte body across the
+recorded flags and recursive-field variants.
+[Article read manifest][read-observations].
+
+Nine posts to an initially empty category each added one root article. The
+listings showed identifiers 1 through 9, with parent and flags both zero.
+Independent reads returned each submitted title, flavour and body. The final
+listing matched the stored category list. These observations cover root posts
+in that category. GAP-016 remains investigating.
+[Root post manifest][post-observations].
+
+[login-observations]: https://github.com/leynos/hotline-protocol-docs/blob/1682c2788fc997b4d327241fd25bec894a2cde95/evidence/gap-remediation/2026-11-24/login-version-presence-01/manifest.json
+[chat-observations]: https://github.com/leynos/hotline-protocol-docs/blob/7e85eae6f722b7f8fc918ee4fe00912367b33146/evidence/gap-remediation/2026-11-13/native-rooms-01/formatting/report.json
+[read-observations]: https://github.com/leynos/hotline-protocol-docs/blob/0c52724054b2a54de6a9539a4d28f4c1169a00ec/evidence/gap-remediation/2026-11-24/news-read-presence-01/manifest.json
+[post-observations]: https://github.com/leynos/hotline-protocol-docs/blob/26905bf76370f25c4b304469c3b35f3ab40ffe67/evidence/gap-remediation/2026-11-24/news-post-presence-01/manifest.json
+
 ## Explicitly unmeasured cells
 
 Existing native fixtures cover the high-priority credentials, 304 settings, 353
 replacement and bitmap contrasts above; they do **not** constitute a four-case
 matrix for every core field. Finite remaining groups are:
 
-1. 107 password and name with one decoded NUL; 107 version absent/E/zero on
-   the same account; separate 121 `102/104/113` E/zero width controls and
-   one-NUL 215 feedback. 304 one-NUL 102/215 and present one-byte-zero 104/113.
+1. 107 password and name with one decoded NUL; separate 121 `102/104/113`
+   E/zero width controls and one-NUL 215 feedback. 304 one-NUL 102/215 and
+   present one-byte-zero 104/113.
 2. 350 create and 353 account-key 105 absent/E/NUL; 351/352 key 105
    absent/E/NUL; 353 name102/attribute111 one-NUL. Nested 349 one-NUL old/new
    key/name and E/zero repeated-value contrasts are not a complete matrix.
-3. 105 text101 one-NUL/zero-byte delivery, 108 text101 and quote214 E/NUL,
+3. 105 text101 one-NUL delivery, 108 text101 and quote214 E/NUL,
    108 option113/target103 explicit zeros, and 110 reason101 E/NUL with stored
    option-2 outcome. The exact notification variant must be retained.
 4. 112/113 repeated target103 E/zero/NUL, room114 E/zero per 113–116/120,
    and subject115 one-NUL. Source may predict accessor defaults, while native
    missing-object reply/close and recipient effects are distinct observations.
 5. Transfer 202/203/210/213 `204/108/220` and request214 reference107
-   absent/E/zero per handler; news 400/410/411 `326/334/337` contrasts beyond
+   absent/E/zero per handler; news deletion 411 `326/334/337` contrasts beyond
    the recorded 337 controls. Output conditional/empty variants beyond the
    named captured 107/109/122/300/354 cases require their own generator and
    recipient fixtures, not a copied generic field rule.
