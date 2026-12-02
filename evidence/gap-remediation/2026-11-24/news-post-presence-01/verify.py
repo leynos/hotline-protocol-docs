@@ -8,6 +8,19 @@ requests, replies and decoded catalogue rows. ``fields`` and ``from_wire``
 enforce frame and event boundaries; ``check_cached_list`` verifies the stopped
 category fork. A failed comparison raises ValueError.
 
+Run ``make evidence-verify`` from the repository root. For a direct replay, run
+
+    corpus=evidence/gap-remediation/2026-11-24/news-post-presence-01
+    PYTHONPATH=scripts python3 "$corpus/verify.py"
+
+The ``scripts/`` directory supplies the listing decoder (``native_news_decode``),
+packet records (``pcap_reader``), TCP reconstruction (``pcap_tcp``), capture
+verification (``protocol_capture``), frame decoding (``protocol_capture_decode``)
+and category replay (``verify_native_news_catalogue``). A successful run exits
+with status 0 and prints the line recorded in ``tests/goldens/verifiers.json``.
+
+    Verified nine native root posts and their article body reads at both packet boundaries
+
 The capture-time source is commit ``26905bf76370f25c4b304469c3b35f3ab40ffe67``
 at ``evidence/gap-remediation/2026-11-24/news-post-presence-01/verify.py``.
 """
