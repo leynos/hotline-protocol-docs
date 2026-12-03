@@ -12,7 +12,7 @@
       "output_bytes": 5,
       "last_line": "true"
     },
-    "evidence-verify: PYTHONPATH=scripts python3 evidence/gap-remediation/2026-11-24/login-version-presence-01/verify.py": {
+    "evidence-verify: python3 scripts/verify_login_version.py": {
       "target": "evidence-verify",
       "exit_code": 0,
       "output_sha256": "2f04289914c9f6e3ca9664f91d2988516b946b7bacbb49853811dfc20b6e6fe5",

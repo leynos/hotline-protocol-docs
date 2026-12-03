@@ -213,20 +213,23 @@ checksums.
 
 The [GAP-016 register entry](../gap-analysis.md#gap-016) is still under
 investigation. Its login corpus covers four version-field encodings for the
-same account. From the repository root, replay this corpus with the command that
-`make evidence-verify` uses:
+same account. From the repository root, run the same maintained verifier as
+`make evidence-verify`:
 
 ```sh
-corpus=evidence/gap-remediation/2026-11-24/login-version-presence-01
-PYTHONPATH=scripts python3 "$corpus/verify.py"
+python3 scripts/verify_login_version.py
 ```
 
-`PYTHONPATH=scripts` exposes the capture validation, frame decoding and TCP
-stream helpers that the verifier imports. The tests in
-`tests/test_login_version_capture_verifier.py` load the verifier by path, use
-`tests/login_version_capture_support.py` to prepare copied inputs and require
-falsified copies to fail. The recipe's expected exit code and normalized output
-digest are in `tests/goldens/verifiers.json`.
+The working verifier imports its capture, frame and TCP helpers from
+`scripts/`. It checks the supplied corpus offline. The
+[capture-time verifier][login-original] records the implementation that ran
+when the four cases were collected. The tests in
+`tests/test_login_version_capture_verifier.py` pass disposable corpus copies to
+the working verifier, use `tests/login_version_capture_support.py` to alter
+their records and require falsified copies to fail. The expected exit code and
+normalized output digest are in `tests/goldens/verifiers.json`.
+
+[login-original]: https://github.com/leynos/hotline-protocol-docs/blob/1682c2788fc997b4d327241fd25bec894a2cde95/evidence/gap-remediation/2026-11-24/login-version-presence-01/verify.py
 
 `make all` runs its evidence gates only when `evidence/` is present, and its
 curation gate only when `evidence/curation.json` exists. One target is known

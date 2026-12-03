@@ -507,7 +507,7 @@
     },
     {
       "matching_content_path": "evidence/gap-remediation/2026-11-24/login-version-presence-01/verify.py",
-      "matching_content_path_doc": "The retained replay used evidence/gap-remediation/2026-11-24/login-version-presence-01/verify.py at commit 1682c2788fc997b4d327241fd25bec894a2cde95. The verifier entry in evidence/gap-remediation/2026-11-24/login-version-presence-01/SHA256SUMS at that commit records the capture-time digest. The pin permits documentation edits while preserving the checks and their order. Splitting replay would change the captured implementation.",
+      "matching_content_path_doc": "The retained replay used evidence/gap-remediation/2026-11-24/login-version-presence-01/verify.py at commit 1682c2788fc997b4d327241fd25bec894a2cde95. The verifier entry in evidence/gap-remediation/2026-11-24/login-version-presence-01/SHA256SUMS at that commit records the capture-time digest. This rule covers the historical copy only. The maintained verifier and wire checks are in scripts/ and receive the normal rules.",
       "rules": [
         {
           "name": "Complex Method",

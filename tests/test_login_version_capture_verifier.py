@@ -1,52 +1,40 @@
 """Exercise the retained GAP-016 login version verifier on disposable corpus copies.
 
-The fixture loads `login-version-presence-01/verify.py` by path and directs
-its reads to a temporary copy of the corpus. Tests check the original verdict
+Each test passes a temporary corpus copy to the maintained offline verifier.
+Tests check the original verdict
 and assert the expected ValueError when they alter manifests, captures, plans,
 reports, stream comparisons, readiness receipts, namespace records, login
-request bytes or unread PCAP data. Selected tests bypass `verify_capture` to
-reach the replay checks. The unread-field test also substitutes the recorded
-digest to isolate the field check after changing the copied packet.
+request bytes or unread PCAP data. Selected tests supply a no-op capture validator
+to reach the replay checks. The unread-field test isolates the agreement check
+on a changed captured frame.
 """
 
-import importlib.util
 import json
 import shutil
 import typing as typ
 from pathlib import Path
-from types import ModuleType, SimpleNamespace
 
+import login_version_wire as wire_checks
 import pytest
+import verify_login_version as verifier
 from login_version_capture_support import comparison, record, save, save_comparison
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "evidence/gap-remediation/2026-11-24/login-version-presence-01"
-VERIFIER = SOURCE / "verify.py"
-type Corpus = tuple[ModuleType, Path]
 type Mutation = tuple[str, tuple[str | int, ...], object, str]
 type WireMutation = tuple[str, str, int, int, bool, str]
 
 
 @pytest.fixture
-def corpus(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Corpus:
-    """Load the real verifier against a disposable retained corpus.
+def corpus(tmp_path: Path) -> Path:
+    """Copy the retained inputs so each test can mutate its own records.
 
     Returns
     -------
-    Corpus
-        The verifier module and its input copy.
+    pathlib.Path
+        The disposable corpus directory.
     """
-    copied = tmp_path / SOURCE.name
-    shutil.copytree(SOURCE, copied)
-    spec = importlib.util.spec_from_file_location(
-        "login_version_capture_verifier", VERIFIER
-    )
-    assert spec is not None, "the retained verifier must load as a module"
-    assert spec.loader is not None, "the verifier module must have a loader"
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    monkeypatch.setattr(module, "ROOT", copied)
-    return module, copied
+    return Path(shutil.copytree(SOURCE, tmp_path / SOURCE.name))
 
 
 def falsify_unread_field(copied: Path, row: dict[str, typ.Any]) -> None:
@@ -86,44 +74,42 @@ def falsify_login_wire(copied: Path, mutation: WireMutation) -> None:
 
 
 def test_retained_copy_replays(
-    corpus: Corpus, capsys: pytest.CaptureFixture[str]
+    corpus: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """The complete retained corpus keeps its recorded success verdict."""
-    module, _ = corpus
-    module.replay()
+    verifier.main(corpus)
     assert capsys.readouterr().out == (
         "Verified four same-account login version cases at both packet boundaries\n"
     ), "retained replay verdict changed"
 
 
-def test_require_accepts_and_rejects(corpus: Corpus) -> None:
+def test_require_accepts_and_rejects() -> None:
     """The primitive guard preserves its failure message."""
-    module, _ = corpus
-    assert module.require(condition=True, message="unused") is None, (
+    assert wire_checks.require(condition=True, message="unused") is None, (
         "a true guard should return normally"
     )
     with pytest.raises(ValueError, match=r"^false invariant$"):
-        module.require(condition=False, message="false invariant")
+        wire_checks.require(condition=False, message="false invariant")
 
 
-def test_replay_rejects_planner_identity(corpus: Corpus) -> None:
+def test_replay_rejects_planner_identity(corpus: Path) -> None:
     """The manifest must identify the captured planner commit."""
-    module, copied = corpus
+    copied = corpus
     manifest = record(copied, "manifest.json")
     manifest["planner_commit"] = "0" * 40
     save(copied, "manifest.json", manifest)
     with pytest.raises(ValueError, match=r"^different planner$"):
-        module.replay()
+        verifier.replay(copied)
 
 
-def test_replay_rejects_case_inventory(corpus: Corpus) -> None:
+def test_replay_rejects_case_inventory(corpus: Path) -> None:
     """The manifest must list exactly the four retained captures."""
-    module, copied = corpus
+    copied = corpus
     manifest = record(copied, "manifest.json")
     manifest["cases"].pop()
     save(copied, "manifest.json", manifest)
     with pytest.raises(ValueError, match=r"^case inventory$"):
-        module.replay()
+        verifier.replay(copied)
 
 
 @pytest.mark.parametrize(
@@ -137,10 +123,10 @@ def test_replay_rejects_case_inventory(corpus: Corpus) -> None:
     ],
 )
 def test_replay_rejects_native_identity_and_retirement(
-    corpus: Corpus, path: tuple[str, str], value: object, reason: str
+    corpus: Path, path: tuple[str, str], value: object, reason: str
 ) -> None:
     """Changed installed forks or live-process receipts cannot certify the run."""
-    module, copied = corpus
+    copied = corpus
     manifest = record(copied, "manifest.json")
     section, key = path
     if section == "retirement":
@@ -148,15 +134,15 @@ def test_replay_rejects_native_identity_and_retirement(
     manifest[section][key] = value
     save(copied, "manifest.json", manifest)
     with pytest.raises(ValueError, match=rf"^{reason}$"):
-        module.replay()
+        verifier.replay(copied)
 
 
-def test_replay_rejects_namespace_isolation(corpus: Corpus) -> None:
+def test_replay_rejects_namespace_isolation(corpus: Path) -> None:
     """An unexpected route invalidates the isolated network receipt."""
-    module, copied = corpus
+    copied = corpus
     (copied / "ns-route.json").write_text('[{"dst": "default"}]\n')
     with pytest.raises(ValueError, match=r"^namespace isolation$"):
-        module.replay()
+        verifier.replay(copied)
 
 
 @pytest.mark.parametrize(
@@ -207,12 +193,11 @@ def test_replay_rejects_namespace_isolation(corpus: Corpus) -> None:
     ],
 )
 def test_replay_rejects_falsified_case_record(
-    corpus: Corpus,
-    monkeypatch: pytest.MonkeyPatch,
+    corpus: Path,
     mutation: Mutation,
 ) -> None:
     """Each retained case field has its own expected replay guard."""
-    module, copied = corpus
+    copied = corpus
     filename, keys, value, reason = mutation
     path = f"captures/version-absent/{filename}"
     changed = record(copied, path)
@@ -221,54 +206,44 @@ def test_replay_rejects_falsified_case_record(
         target = target[key]
     target[keys[-1]] = value
     save(copied, path, changed)
-    monkeypatch.setattr(module, "verify_capture", lambda _path: None)
     with pytest.raises(ValueError, match=rf"^{reason}$"):
-        module.replay()
+        verifier.replay(copied, validate_capture=lambda _path: None)
 
 
-def test_replay_rejects_planned_login_bytes(
-    corpus: Corpus, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_replay_rejects_planned_login_bytes(corpus: Path) -> None:
     """A changed planned login request fails before field interpretation."""
-    module, copied = corpus
+    copied = corpus
     path = "captures/version-absent/plan.json"
     plan = record(copied, path)
     plan["steps"][3]["hex"] = "ff" + plan["steps"][3]["hex"][2:]
     save(copied, path, plan)
-    monkeypatch.setattr(module, "verify_capture", lambda _path: None)
     with pytest.raises(ValueError, match=r"^planned login bytes$"):
-        module.replay()
+        verifier.replay(copied, validate_capture=lambda _path: None)
 
 
-def test_replay_rejects_socket_endpoint(
-    corpus: Corpus, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_replay_rejects_socket_endpoint(corpus: Path) -> None:
     """A different forward port cannot certify the isolated session."""
-    module, copied = corpus
+    copied = corpus
     path = "captures/version-absent/report.json"
     report = record(copied, path)
     connect = next(e for e in report["events"] if e["event"] == "connect")
     connect["peer_address"][1] = 16141
     save(copied, path, report)
-    monkeypatch.setattr(module, "verify_capture", lambda _path: None)
     with pytest.raises(ValueError, match=r"^socket endpoints$"):
-        module.replay()
+        verifier.replay(copied, validate_capture=lambda _path: None)
 
 
-def test_replay_rejects_wire_request_stream(
-    corpus: Corpus, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_replay_rejects_wire_request_stream(corpus: Path) -> None:
     """The retained packet stream must equal the driver's sent bytes."""
-    module, copied = corpus
+    copied = corpus
     path = "captures/version-absent/report.json"
     report = record(copied, path)
     sent = bytearray.fromhex(report["streams"]["main"]["sent_hex"])
     sent[-1] ^= 1
     report["streams"]["main"]["sent_hex"] = sent.hex()
     save(copied, path, report)
-    monkeypatch.setattr(module, "verify_capture", lambda _path: None)
     with pytest.raises(ValueError, match=r"^wire request stream$"):
-        module.replay()
+        verifier.replay(copied, validate_capture=lambda _path: None)
 
 
 @pytest.mark.parametrize(
@@ -281,10 +256,10 @@ def test_replay_rejects_wire_request_stream(
     ],
 )
 def test_replay_rejects_stream_comparison(
-    corpus: Corpus, change: str, reason: str
+    corpus: Path, change: str, reason: str
 ) -> None:
     """The consumed length, response and unread tail remain pinned."""
-    module, copied = corpus
+    copied = corpus
     rows = comparison(copied)
     row = next(r for r in rows if r["case"] == "version-absent")
     match change:
@@ -298,27 +273,27 @@ def test_replay_rejects_stream_comparison(
             row["views"]["loopback"][change] = "0" * 64
     save_comparison(copied, rows)
     with pytest.raises(ValueError, match=rf"^{reason}$"):
-        module.replay()
+        verifier.replay(copied)
 
 
-def test_replay_rejects_readiness_identity(corpus: Corpus) -> None:
+def test_replay_rejects_readiness_identity(corpus: Path) -> None:
     """A changed guest gate process cannot match the readiness reference."""
-    module, copied = corpus
+    copied = corpus
     receipt = record(copied, "readiness.json")
     receipt["version-absent-guest-gate.json"]["receipt"]["pid"] = 0
     save(copied, "readiness.json", receipt)
     with pytest.raises(ValueError, match=r"^readiness identity$"):
-        module.replay()
+        verifier.replay(copied)
 
 
-def test_replay_rejects_namespace_address(corpus: Corpus) -> None:
+def test_replay_rejects_namespace_address(corpus: Path) -> None:
     """A non-loopback interface invalidates the isolated namespace."""
-    module, copied = corpus
+    copied = corpus
     address = json.loads((copied / "ns-addr.json").read_text())
     address[0]["ifname"] = "eth0"
     save(copied, "ns-addr.json", address)
     with pytest.raises(ValueError, match=r"^namespace isolation$"):
-        module.replay()
+        verifier.replay(copied)
 
 
 @pytest.mark.parametrize(
@@ -339,34 +314,26 @@ def test_replay_rejects_namespace_address(corpus: Corpus) -> None:
     ],
 )
 def test_replay_rejects_falsified_login_wire(
-    corpus: Corpus, monkeypatch: pytest.MonkeyPatch, mutation: WireMutation
+    corpus: Path, mutation: WireMutation
 ) -> None:
     """The planned login wire preserves version and credential identity."""
-    module, copied = corpus
+    copied = corpus
     falsify_login_wire(copied, mutation)
-    monkeypatch.setattr(module, "verify_capture", lambda _path: None)
     with pytest.raises(ValueError, match=rf"^{mutation[5]}$"):
-        module.replay()
+        verifier.replay(copied, validate_capture=lambda _path: None)
 
 
-def test_replay_rejects_wrong_unread_agreement(
-    corpus: Corpus, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_replay_rejects_wrong_unread_agreement(corpus: Path) -> None:
     """An actual field-ID byte change in the unread PCAP tail is rejected."""
-    module, copied = corpus
+    copied = corpus
     rows = comparison(copied)
     row = next(r for r in rows if r["case"] == "version-absent")
     falsify_unread_field(copied, row)
     save_comparison(copied, rows)
-    # The changed response cannot retain its recorded digest. Isolate the final
-    # field-ID guard after proving that the copied PCAP carries the changed byte.
-    recorded_digest = row["views"]["loopback"]["received_sha256"]
-    monkeypatch.setattr(
-        module,
-        "hashlib",
-        SimpleNamespace(
-            sha256=lambda _data: SimpleNamespace(hexdigest=lambda: recorded_digest)
-        ),
-    )
+    with pytest.raises(ValueError, match=r"^response differs$"):
+        verifier.replay(copied)
+    # Use the captured tail to exercise the field guard independently of its digest.
+    tail = bytes.fromhex(row["views"]["loopback"]["unread_hex"])
+    assert tail in (copied / "namespace.pcap").read_bytes(), "mutated tail missing"
     with pytest.raises(ValueError, match=r"^unread agreement$"):
-        module.replay()
+        wire_checks.check_agreement(tail)

@@ -1,27 +1,10 @@
-"""Verify the four retained same-account login captures offline.
+"""Retain the original offline check of four same-account login captures.
 
-From the repository root, run `make evidence-verify` to check every corpus.
-To check this one on its own, run:
-
-    corpus=evidence/gap-remediation/2026-11-24/login-version-presence-01
-    PYTHONPATH=scripts python3 "$corpus/verify.py"
-
-The version field is absent, empty, one zero byte, or two zero
-bytes. The verifier checks the captured credentials and login replies across
-those cases, including the unread agreement in both packet views.
-
-From `scripts/`, `protocol_capture` validates each capture and identifies
-the native server, `protocol_capture_decode` decodes recorded frames, and
-`pcap_tcp` reconstructs the loopback and guest TCP streams. The verifier
-also checks recorder readiness, namespace isolation and service retirement.
-A failed comparison raises ValueError. Success prints a four-case summary.
-
-The `evidence-verify` entry in `tests/goldens/verifiers.json` records the
-expected exit code and output for this replay.
-
-The capture-time source is at commit
-1682c2788fc997b4d327241fd25bec894a2cde95, path
+The capture-time implementation is at commit
+1682c2788fc997b4d327241fd25bec894a2cde95 and path
 evidence/gap-remediation/2026-11-24/login-version-presence-01/verify.py.
+The maintained checker is scripts/verify_login_version.py. The developer
+guide documents its standalone command and the Makefile recipe.
 """
 
 import datetime as dt
