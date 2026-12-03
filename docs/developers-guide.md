@@ -211,6 +211,23 @@ run both original inputs and falsified copies through those recipes. The
 immutable corpus files, including both verifier programs, retain their recorded
 checksums.
 
+The [GAP-016 register entry](../gap-analysis.md#gap-016) is still under
+investigation. Its login corpus covers four version-field encodings for the
+same account. From the repository root, replay this corpus with the command that
+`make evidence-verify` uses:
+
+```sh
+corpus=evidence/gap-remediation/2026-11-24/login-version-presence-01
+PYTHONPATH=scripts python3 "$corpus/verify.py"
+```
+
+`PYTHONPATH=scripts` exposes the capture validation, frame decoding and TCP
+stream helpers that the verifier imports. The tests in
+`tests/test_login_version_capture_verifier.py` load the verifier by path, use
+`tests/login_version_capture_support.py` to prepare copied inputs and require
+falsified copies to fail. The recipe's expected exit code and normalized output
+digest are in `tests/goldens/verifiers.json`.
+
 `make all` runs its evidence gates only when `evidence/` is present, and its
 curation gate only when `evidence/curation.json` exists. One target is known
 red by design (decision D18). `make evidence-verify-known-red` is expected to
