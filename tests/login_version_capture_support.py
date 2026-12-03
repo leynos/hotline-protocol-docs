@@ -46,3 +46,25 @@ def save_comparison(copied: Path, records: list[dict[str, typ.Any]]) -> None:
     (copied / "stream-comparison.jsonl").write_text(
         "\n".join(json.dumps(item) for item in records) + "\n"
     )
+
+
+def falsify_unread_field(copied: Path, row: dict[str, typ.Any]) -> None:
+    """Change field 101 to 102 in the first copied loopback packet tail.
+
+    Raises
+    ------
+    ValueError
+        When the captured marker or expected number of tails differs.
+    """
+    original = bytes.fromhex(row["views"]["loopback"]["unread_hex"])
+    changed = bytearray(original)
+    at = original.index(bytes.fromhex("006500f2"))
+    changed[at + 1] = 102
+    pcap = copied / "namespace.pcap"
+    raw = pcap.read_bytes()
+    expected_tails = 4
+    if raw.count(original) != expected_tails:
+        message = "each retained case must have one unread tail"
+        raise ValueError(message)
+    pcap.write_bytes(raw.replace(original, changed, 1))
+    row["views"]["loopback"]["unread_hex"] = changed.hex()

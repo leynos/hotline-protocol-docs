@@ -1,12 +1,7 @@
 """Exercise the retained GAP-016 login version verifier on disposable corpus copies.
 
-Each test passes a temporary corpus copy to the maintained offline verifier.
-Tests check the original verdict
-and assert the expected ValueError when they alter manifests, captures, plans,
-reports, stream comparisons, readiness receipts, namespace records, login
-request bytes or unread PCAP data. Selected tests supply a no-op capture validator
-to reach the replay checks. The unread-field test isolates the agreement check
-on a changed captured frame.
+Replay tests use disposable corpus copies. Agreement cases change only the decoded
+view of a retained tail after its bytes pass the integrity checks.
 """
 
 import json
@@ -17,7 +12,13 @@ from pathlib import Path
 import login_version_wire as wire_checks
 import pytest
 import verify_login_version as verifier
-from login_version_capture_support import comparison, record, save, save_comparison
+from login_version_capture_support import (
+    comparison,
+    falsify_unread_field,
+    record,
+    save,
+    save_comparison,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "evidence/gap-remediation/2026-11-24/login-version-presence-01"
@@ -35,21 +36,6 @@ def corpus(tmp_path: Path) -> Path:
         The disposable corpus directory.
     """
     return Path(shutil.copytree(SOURCE, tmp_path / SOURCE.name))
-
-
-def falsify_unread_field(copied: Path, row: dict[str, typ.Any]) -> None:
-    """Change field 101 to 102 in the first copied loopback packet tail."""
-    original = bytes.fromhex(row["views"]["loopback"]["unread_hex"])
-    changed = bytearray(original)
-    at = original.find(bytes.fromhex("006500f2"))
-    assert at >= 0, "the retained unread frame must contain field 101"
-    changed[at + 1] = 102
-    assert len(changed) == len(original), "field mutation must preserve frame length"
-    pcap = copied / "namespace.pcap"
-    raw = pcap.read_bytes()
-    assert raw.count(original) == 4, "each retained case has one unread tail"
-    pcap.write_bytes(raw.replace(original, changed, 1))
-    row["views"]["loopback"]["unread_hex"] = changed.hex()
 
 
 def falsify_login_wire(copied: Path, mutation: WireMutation) -> None:
@@ -308,6 +294,10 @@ def test_replay_rejects_namespace_address(corpus: Path) -> None:
     "mutation",
     [
         pytest.param(
+            ("version-absent", "006b00000001", 5, 2, False, "login request"),
+            id="login-request-id",
+        ),
+        pytest.param(
             ("version-two-zero", "00a000020000", 5, 1, False, "version encoding"),
             id="version-encoding",
         ),
@@ -330,19 +320,35 @@ def test_replay_rejects_falsified_login_wire(
         verifier.replay(corpus, validate_capture=lambda _path: None)
 
 
-def test_altered_tail_fails_replay_digest_and_agreement_field(corpus: Path) -> None:
-    """An actual field-ID byte change in the unread PCAP tail is rejected."""
+def test_altered_capture_tail_fails_response_digest(corpus: Path) -> None:
+    """Replay detects changed response bytes in the copied capture."""
     rows = comparison(corpus)
     row = next(r for r in rows if r["case"] == "version-absent")
     falsify_unread_field(corpus, row)
     save_comparison(corpus, rows)
     with pytest.raises(ValueError, match=r"^response differs$"):
         verifier.replay(corpus)
-    # Use the captured tail to exercise the field guard independently of its digest.
-    tail = bytes.fromhex(row["views"]["loopback"]["unread_hex"])
-    assert tail in (corpus / "namespace.pcap").read_bytes(), "mutated tail missing"
+
+
+@pytest.mark.parametrize(
+    ("key", "value"),
+    [("type", 0), ("is_reply", 1), ("unconsumed_hex", "00"), ("fields", [])],
+)
+def test_replay_rejects_invalid_decoded_agreement(
+    corpus: Path, monkeypatch: pytest.MonkeyPatch, key: str, value: object
+) -> None:
+    """Each independent agreement guard must reject the decoded tail during replay."""
+    tail = bytes.fromhex(comparison(corpus)[0]["views"]["loopback"]["unread_hex"])
+    decode = wire_checks.decode_frame
+
+    changed = decode(tail) | {key: value}
+    monkeypatch.setattr(
+        wire_checks,
+        "decode_frame",
+        lambda data: changed if data == tail else decode(data),
+    )
     with pytest.raises(ValueError, match=r"^unread agreement$"):
-        wire_checks.check_agreement(tail)
+        verifier.replay(corpus)
 
 
 @pytest.mark.parametrize(
