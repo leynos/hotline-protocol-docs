@@ -220,9 +220,15 @@ same account. From the repository root, run the same maintained verifier as
 python3 scripts/verify_login_version.py
 ```
 
-The working verifier imports its capture, frame and TCP helpers from
-`scripts/`. It checks the supplied corpus offline. The
-[capture-time verifier][login-original] records the implementation that ran
+The working verifier calls `scripts/login_version_wire.py` to compare the
+supplied corpus offline. `login_credentials` checks the planned request and
+selects the account fields for cross-case comparison. `check_reply` checks the
+reply's transaction and fields. `connection` obtains the endpoints and time that
+`check_streams` uses to select the two packet views. `check_response` compares
+the driver prefix and recorded tail, and `check_agreement` decodes the unread
+frame. A failed comparison calls `require` with the name of the failed guard.
+
+The [capture-time verifier][login-original] records the implementation that ran
 when the four cases were collected. The tests in
 `tests/test_login_version_capture_verifier.py` pass disposable corpus copies to
 the working verifier, use `tests/login_version_capture_support.py` to alter
@@ -580,10 +586,17 @@ Every `.py` file under `evidence/` is named by hashes that were recorded when
 it was captured: in the corpus's `SHA256SUMS`, in manifests and reports, and in
 constants held by the verifiers. `scripts/pinned-evidence.json` (schema version
 one) names, for each of those files, the `commit` whose copy carries the
-recorded hash. All of them were added by the import commits `7e85eae` and
-`efea44a`. The recorded hashes are unchanged and remain true statements about
-the bytes at that commit, so a file may gain docstrings without any record
-being rewritten.
+recorded hash. The initial pins name the import commits `7e85eae` and
+`efea44a`. The GAP-016 capture added the
+[login verifier at commit `1682c278`][login-original]. Each recorded digest
+describes the bytes at its named commit, so the retained file may gain
+docstrings without rewriting the capture record.
+
+The exact-file entry in `.codescene/code-health-rules.json` gives
+`Complex Method` and `Large Method` zero weight for that historical login
+verifier. Its recorded digest identifies the implementation used at capture
+time. The maintained replay and wire checks under `scripts/` use the normal
+CodeScene rules.
 
 Four pieces use the record:
 
