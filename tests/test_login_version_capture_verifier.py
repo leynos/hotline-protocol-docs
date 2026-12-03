@@ -13,7 +13,10 @@ import login_version_wire as wire_checks
 import pytest
 import verify_login_version as verifier
 from login_version_capture_support import (
+    WIRE_MUTATIONS,
+    WireMutation,
     comparison,
+    falsify_login_wire,
     falsify_unread_field,
     record,
     save,
@@ -23,7 +26,6 @@ from login_version_capture_support import (
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "evidence/gap-remediation/2026-11-24/login-version-presence-01"
 type Mutation = tuple[str, tuple[str | int, ...], object, str]
-type WireMutation = tuple[str, str, int, int, bool, str]
 
 
 @pytest.fixture
@@ -36,27 +38,6 @@ def corpus(tmp_path: Path) -> Path:
         The disposable corpus directory.
     """
     return Path(shutil.copytree(SOURCE, tmp_path / SOURCE.name))
-
-
-def falsify_login_wire(copied: Path, mutation: WireMutation) -> None:
-    """Change one request byte in both copied report and copied plan."""
-    case = mutation[0]
-    report_path = f"captures/{case}/report.json"
-    report = record(copied, report_path)
-    sent = next(
-        e for e in report["events"] if e["event"] == "send" and e["action"] == 3
-    )
-    wire = bytearray.fromhex(sent["hex"])
-    at = wire.find(bytes.fromhex(mutation[1]))
-    assert at >= 0, f"the retained request must contain marker {mutation[1]}"
-    wire[at + mutation[2]] = (
-        wire[at + mutation[2]] ^ mutation[3] if mutation[4] else mutation[3]
-    )
-    sent["hex"] = wire.hex()
-    save(copied, report_path, report)
-    plan = record(copied, f"captures/{case}/plan.json")
-    plan["steps"][3]["hex"] = wire.hex()
-    save(copied, f"captures/{case}/plan.json", plan)
 
 
 def test_retained_copy_replays(
@@ -120,6 +101,19 @@ def test_replay_rejects_native_identity_and_retirement(
         verifier.replay(corpus)
 
 
+@pytest.mark.parametrize(
+    ("fork", "reason"),
+    [("HLserver19", "native data fork"), (".rsrc/HLserver19", "native resource fork")],
+)
+def test_replay_rejects_environment_fork(corpus: Path, fork: str, reason: str) -> None:
+    """The captured application fork must match the installed fork in the manifest."""
+    environment = record(corpus, "environment.json")
+    environment["application"][fork]["sha256"] = "0" * 64
+    save(corpus, "environment.json", environment)
+    with pytest.raises(ValueError, match=rf"^{reason}$"):
+        verifier.replay(corpus)
+
+
 def test_replay_rejects_namespace_isolation(corpus: Path) -> None:
     """An unexpected route invalidates the isolated network receipt."""
     (corpus / "ns-route.json").write_text('[{"dst": "default"}]\n')
@@ -142,6 +136,24 @@ def test_replay_rejects_namespace_isolation(corpus: Path) -> None:
                 "case environment",
             ),
             id="planner-environment",
+        ),
+        pytest.param(
+            (
+                "report.json",
+                ("driver_identity", "commit"),
+                "0" * 40,
+                "capture identity",
+            ),
+            id="driver-commit",
+        ),
+        pytest.param(
+            (
+                "report.json",
+                ("streams", "main", "received_hex"),
+                "00" * 42,
+                "wire response stream",
+            ),
+            id="received-prefix",
         ),
         pytest.param(
             ("report.json", ("status",), "failed", "capture identity"),
@@ -272,10 +284,13 @@ def test_replay_rejects_stream_comparison(
 
 
 @pytest.mark.parametrize("key", ["pid", "start_ticks", "netns_inode", "deadline_utc"])
-def test_replay_rejects_readiness_identity(corpus: Path, key: str) -> None:
+@pytest.mark.parametrize("location", ["guest", "namespace", "host"])
+def test_replay_rejects_readiness_identity(
+    corpus: Path, key: str, location: str
+) -> None:
     """Each recorder identity field must match the initial receipt."""
     receipt = record(corpus, "readiness.json")
-    receipt["version-absent-guest-gate.json"]["receipt"][key] = None
+    receipt[f"version-absent-{location}-gate.json"]["receipt"][key] = None
     save(corpus, "readiness.json", receipt)
     with pytest.raises(ValueError, match=r"^readiness identity$"):
         verifier.replay(corpus)
@@ -290,27 +305,7 @@ def test_replay_rejects_namespace_address(corpus: Path) -> None:
         verifier.replay(corpus)
 
 
-@pytest.mark.parametrize(
-    "mutation",
-    [
-        pytest.param(
-            ("version-absent", "006b00000001", 5, 2, False, "login request"),
-            id="login-request-id",
-        ),
-        pytest.param(
-            ("version-two-zero", "00a000020000", 5, 1, False, "version encoding"),
-            id="version-encoding",
-        ),
-        pytest.param(
-            ("version-absent", "006a0008", 1, 107, False, "credential fields"),
-            id="credential-field-id",
-        ),
-        pytest.param(
-            ("version-empty", "006a0008", 4, 1, True, "different credentials"),
-            id="credential-value",
-        ),
-    ],
-)
+@pytest.mark.parametrize("mutation", WIRE_MUTATIONS)
 def test_replay_rejects_falsified_login_wire(
     corpus: Path, mutation: WireMutation
 ) -> None:
