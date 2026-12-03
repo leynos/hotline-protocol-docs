@@ -1,4 +1,13 @@
-"""Exercise retained GAP-016 login verification with falsified corpus copies."""
+"""Exercise the retained GAP-016 login version verifier on disposable corpus copies.
+
+The fixture loads `login-version-presence-01/verify.py` by path and directs
+its reads to a temporary copy of the corpus. Tests check the original verdict
+and assert the expected ValueError when they alter manifests, captures, plans,
+reports, stream comparisons, readiness receipts, namespace records, login
+request bytes or unread PCAP data. Selected tests bypass `verify_capture` to
+reach the replay checks. The unread-field test also substitutes the recorded
+digest to isolate the field check after changing the copied packet.
+"""
 
 import importlib.util
 import json
@@ -8,6 +17,7 @@ from pathlib import Path
 from types import ModuleType, SimpleNamespace
 
 import pytest
+from login_version_capture_support import comparison, record, save, save_comparison
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "evidence/gap-remediation/2026-11-24/login-version-presence-01"
@@ -37,43 +47,6 @@ def corpus(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Corpus:
     spec.loader.exec_module(module)
     monkeypatch.setattr(module, "ROOT", copied)
     return module, copied
-
-
-def record(copied: Path, name: str) -> dict[str, typ.Any]:
-    """Read one JSON input from the disposable corpus.
-
-    Returns
-    -------
-    dict[str, typing.Any]
-        The parsed input.
-    """
-    return json.loads((copied / name).read_text())
-
-
-def save(copied: Path, name: str, value: dict[str, typ.Any]) -> None:
-    """Write one falsified JSON input in the disposable corpus."""
-    (copied / name).write_text(json.dumps(value, indent=2) + "\n")
-
-
-def comparison(copied: Path) -> list[dict[str, typ.Any]]:
-    """Read the stream comparison records.
-
-    Returns
-    -------
-    list[dict[str, typing.Any]]
-        The parsed stream comparisons.
-    """
-    return [
-        json.loads(line)
-        for line in (copied / "stream-comparison.jsonl").read_text().splitlines()
-    ]
-
-
-def save_comparison(copied: Path, records: list[dict[str, typ.Any]]) -> None:
-    """Write falsified stream comparisons in the disposable corpus."""
-    (copied / "stream-comparison.jsonl").write_text(
-        "\n".join(json.dumps(item) for item in records) + "\n"
-    )
 
 
 def falsify_unread_field(copied: Path, row: dict[str, typ.Any]) -> None:

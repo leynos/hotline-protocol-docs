@@ -16,6 +16,9 @@ the native server, `protocol_capture_decode` decodes recorded frames, and
 also checks recorder readiness, namespace isolation and service retirement.
 A failed comparison raises ValueError. Success prints a four-case summary.
 
+The `evidence-verify` entry in `tests/goldens/verifiers.json` records the
+expected exit code and output for this replay.
+
 The capture-time source is at commit
 1682c2788fc997b4d327241fd25bec894a2cde95, path
 evidence/gap-remediation/2026-11-24/login-version-presence-01/verify.py.
