@@ -100,6 +100,10 @@
     {
       "path": "evidence/protocol-gap-analysis/2026-11-25/revision-116",
       "reason": "Integrate the GAP-031 label observations in revision 109 with the register from revision 115."
+    },
+    {
+      "path": "evidence/gap-remediation/2026-12-04/delayed-settings-01",
+      "reason": "Native delayed-login settings recorded on December 4, 2026. Ten ordinary sessions compare the displayed name, icon and colour after transaction 121."
     }
   ]
 }

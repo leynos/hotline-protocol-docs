@@ -1,0 +1,583 @@
+{
+  "capture_date_utc": "2026-12-04",
+  "server": "HLserver 1.9, Classic Mac OS. The stopped disk contained /Hotline19/HLserver19 at catalogue node 11183 before and after the ten sessions. Its data and resource forks matched across the run.",
+  "runtime_source": "leynos/mothra@2278968b622eab731e4ba2be0484cedfbab73bb7:scripts/mac_runtime.py",
+  "frame_source": "leynos/hotline-protocol-docs@44ee0e56fce90a1f549c6a1e46e5b71fa1e52c7d:scripts/native_plan.py",
+  "procedure": "Each session completed the handshake and a delayed 107 login without name or icon. After the login reply and the 109 notice, the client sent 121 with the recorded settings body, waited for its acknowledgement and the 354 notice, requested its roster with 300 and checked liveness with 500. The first and last sessions are controls. Seven intervening sessions change one field. The explicit 113-zero session repeats the control settings bytes.",
+  "encoding": {
+    "bodies": "Hexadecimal transaction payloads, including the field count. A zero-byte field has a TLV header and length zero. An omitted field has no TLV header. The two-byte numeric zero is 0000.",
+    "server_headers": [
+      "reply marker",
+      "transaction type",
+      "transaction ID",
+      "error"
+    ],
+    "roster_body": "One field 300. Its value contains four big-endian 16-bit words (user ID, icon, colour, name length), followed by name bytes."
+  },
+  "verification": "Ten separate client TCP sessions. Reconstructed the complete guest and isolated-namespace application streams and compared both directions before extracting the public settings, headers and roster replies. Login field IDs are retained without their values. The public extract contains the settings and roster payloads and the server header sequence. The stream comparison and host packet count are capture-time observations. Repeating those checks requires the private recordings.",
+  "scope": "The roster confirms the displayed name, icon and colour for this account. Recipient-side messaging effects, other accounts and option values beyond the recorded encodings require separate observations.",
+  "guest_and_namespace_streams_match": true,
+  "host_packets": 0,
+  "cases": [
+    {
+      "case": "control-start",
+      "login_field_ids": [
+        106,
+        160,
+        105
+      ],
+      "settings_body": "00030066000a526f7374657243617365006800020007007100020000",
+      "server_headers": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          109,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          354,
+          2,
+          0
+        ],
+        [
+          0,
+          122,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          0
+        ]
+      ],
+      "roster_body": "0001012c0012000100070012000a526f7374657243617365",
+      "settings_ack": "0000",
+      "liveness_ack": "0000"
+    },
+    {
+      "case": "102-omitted",
+      "login_field_ids": [
+        106,
+        160,
+        105
+      ],
+      "settings_body": "0002006800020007007100020000",
+      "server_headers": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          109,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          354,
+          2,
+          0
+        ],
+        [
+          0,
+          122,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          0
+        ]
+      ],
+      "roster_body": "0001012c000b00020007001200032a2a2a",
+      "settings_ack": "0000",
+      "liveness_ack": "0000"
+    },
+    {
+      "case": "102-empty",
+      "login_field_ids": [
+        106,
+        160,
+        105
+      ],
+      "settings_body": "000300660000006800020007007100020000",
+      "server_headers": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          109,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          354,
+          2,
+          0
+        ],
+        [
+          0,
+          122,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          0
+        ]
+      ],
+      "roster_body": "0001012c000b00030007001200032a2a2a",
+      "settings_ack": "0000",
+      "liveness_ack": "0000"
+    },
+    {
+      "case": "104-omitted",
+      "login_field_ids": [
+        106,
+        160,
+        105
+      ],
+      "settings_body": "00020066000a526f7374657243617365007100020000",
+      "server_headers": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          109,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          354,
+          2,
+          0
+        ],
+        [
+          0,
+          122,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          0
+        ]
+      ],
+      "roster_body": "0001012c0012000400000012000a526f7374657243617365",
+      "settings_ack": "0000",
+      "liveness_ack": "0000"
+    },
+    {
+      "case": "104-empty",
+      "login_field_ids": [
+        106,
+        160,
+        105
+      ],
+      "settings_body": "00030066000a526f737465724361736500680000007100020000",
+      "server_headers": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          109,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          354,
+          2,
+          0
+        ],
+        [
+          0,
+          122,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          0
+        ]
+      ],
+      "roster_body": "0001012c0012000500000012000a526f7374657243617365",
+      "settings_ack": "0000",
+      "liveness_ack": "0000"
+    },
+    {
+      "case": "104-zero",
+      "login_field_ids": [
+        106,
+        160,
+        105
+      ],
+      "settings_body": "00030066000a526f7374657243617365006800020000007100020000",
+      "server_headers": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          109,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          354,
+          2,
+          0
+        ],
+        [
+          0,
+          122,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          0
+        ]
+      ],
+      "roster_body": "0001012c0012000600000012000a526f7374657243617365",
+      "settings_ack": "0000",
+      "liveness_ack": "0000"
+    },
+    {
+      "case": "113-omitted",
+      "login_field_ids": [
+        106,
+        160,
+        105
+      ],
+      "settings_body": "00020066000a526f7374657243617365006800020007",
+      "server_headers": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          109,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          354,
+          2,
+          0
+        ],
+        [
+          0,
+          122,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          0
+        ]
+      ],
+      "roster_body": "0001012c0012000700070012000a526f7374657243617365",
+      "settings_ack": "0000",
+      "liveness_ack": "0000"
+    },
+    {
+      "case": "113-empty",
+      "login_field_ids": [
+        106,
+        160,
+        105
+      ],
+      "settings_body": "00030066000a526f737465724361736500680002000700710000",
+      "server_headers": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          109,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          354,
+          2,
+          0
+        ],
+        [
+          0,
+          122,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          0
+        ]
+      ],
+      "roster_body": "0001012c0012000800070012000a526f7374657243617365",
+      "settings_ack": "0000",
+      "liveness_ack": "0000"
+    },
+    {
+      "case": "113-zero",
+      "login_field_ids": [
+        106,
+        160,
+        105
+      ],
+      "settings_body": "00030066000a526f7374657243617365006800020007007100020000",
+      "server_headers": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          109,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          354,
+          2,
+          0
+        ],
+        [
+          0,
+          122,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          0
+        ]
+      ],
+      "roster_body": "0001012c0012000900070012000a526f7374657243617365",
+      "settings_ack": "0000",
+      "liveness_ack": "0000"
+    },
+    {
+      "case": "control-end",
+      "login_field_ids": [
+        106,
+        160,
+        105
+      ],
+      "settings_body": "00030066000a526f7374657243617365006800020007007100020000",
+      "server_headers": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          109,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          354,
+          2,
+          0
+        ],
+        [
+          0,
+          122,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          0
+        ]
+      ],
+      "roster_body": "0001012c0012000a00070012000a526f7374657243617365",
+      "settings_ack": "0000",
+      "liveness_ack": "0000"
+    }
+  ]
+}
