@@ -144,3 +144,20 @@ def test_transcript_correlates_successful_login_roster_and_liveness() -> None:
         row for row in events if row["name"] == "receive" and row["identifier"] == 3
     ]
     assert liveness["body_size"] == 2, "liveness reply body size changed"
+
+
+def test_guest_reset_is_reported_as_first_close(tmp_path: Path) -> None:
+    """Replace the guest's closing FIN with a reset in the copied projection."""
+    observation = json.loads((CORPUS / "observation.json").read_text())
+    [client_fin] = [
+        row
+        for row in observation["packet_views"]["guest"]
+        if row["direction"] == "from_client" and row["flags"] == 17
+    ]
+    client_fin["flags"] = 20  # ACK and RST.
+    copied = tmp_path / "reset-close.json"
+    copied.write_text(json.dumps(observation))
+    first_close = run_replay(copied)["guest"]["first_close"]
+    assert first_close["reset"] is True, "the client reset was missed"
+    assert first_close["fin"] is False, "the reset was reported as a FIN"
+    assert first_close["time_us"] == client_fin["time_us"], "wrong close selected"
