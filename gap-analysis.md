@@ -13,11 +13,13 @@ confirmed binary defects, security severity ratings or mxd test failures.
 
 Revision 121 refreshes revision 116 after comparing the Hotsprings privilege
 list with the native privilege registry for GAP-031. Two account and privilege
-documents changed. All 100 documents were snapshotted afresh, and the 87 gap
-statuses and resolutions were preserved. The revision 121 manifest inherits
-its method text about revision 90 and its historical review notes from
-revision 89 through revision 116. Those fields describe earlier work. The
-baseline for revision 121 is the revision 116 register at commit
+documents changed. The audit refresh snapshotted all 100 documents with the 87
+then-current statuses and resolutions. A subsequent register-only review
+linked existing native operations to GAP-031. All statuses and closure
+criteria were retained. The revision 121 manifest inherits its method text
+about revision 90 and its historical review notes from revision 89 through
+revision 116. Those fields describe earlier work. The baseline for revision
+121 is the revision 116 register at commit
 44ee0e56fce90a1f549c6a1e46e5b71fa1e52c7d. Revision 116 integrates the GAP-031
 label observations with the combined register in revision 115. Revision 109
 integrates the GAP-031 label observations from revision 101 with the combined
@@ -2464,7 +2466,22 @@ silently made normative by being listed as a question.
   copies each of Can Send Messages and Can Disconnect Users in initialized
   Classic client data. The four Pascal length bytes and the previously queried
   class-name address agree. The control-to-mask mapping and the meanings of 27
-  unknown bits remain open.
+  unknown bits remain open. The published 1.9 specification assigns bits 12,
+  13, 18 and 19 to closing chat, appearing in the list, changing one’s own
+  password and sending a private message. Retained native sessions narrow
+  three assignments. In the room lifecycle capture, the final member held only
+  bit 9. Its request 116 (ID 17) left the room, and the following join (ID 18)
+  reported that the room had closed. This measures last-member departure; the
+  separate close-chat permission remains unverified. After a live account
+  edit, the administrator’s global roster (300, ID 12) included both sessions
+  whose 354 updates carried zero access. Bit 13 was clear for those visible
+  sessions. In the private-message capture, the sender’s 354 carried
+  fff3cfefff800000 (bit 19 clear, bit 40 set). Direct request 108 (ID 60)
+  delivered the peer’s 104. The native send handler tests bit 40. This
+  multi-bit account does not isolate bit 40. All 27 positions with unknown
+  individual rights can affect status mask 0x0020: the native builder tests
+  whether the entire bitmap is zero. Each position alone clears that mask
+  relative to the all-zero case. This is a code-derived status effect.
 - **Evidence:** [Privilege
   registry](docs/accounts-and-privileges/privilege-contracts.md); [Native
   caller
@@ -2503,8 +2520,25 @@ silently made normative by being listed as a question.
   [Readable per-bit evidence
   index](docs/accounts-and-privileges/privilege-bits.md); [Classic editor
   label
-  locations](evidence/gap-remediation/2026-11-24/classic-privilege-labels-01/manifest.json)
-- **Closure:** Not closed: remaining acceptance evidence is listed above.
+  locations](evidence/gap-remediation/2026-11-24/classic-privilege-labels-01/manifest.json);
+  [Published assignments and 64 native
+  readbacks](docs/accounts-and-privileges/privilege-bits.md); [Final member
+  departure and subsequent
+  join](evidence/gap-remediation/2026-11-13/native-rooms-01/lifecycle/report.json);
+  [Global roster and zero-access
+  updates](evidence/gap-remediation/2026-11-13/native-live-accounts-01/edit/report.json);
+  [Sender bitmap and delivered private
+  message](evidence/gap-remediation/2026-11-13/native-pm-01/observe/report.json);
+  [Status mask
+  predicates](docs/presence-and-messaging/presence-messaging-contracts.md#status-word-separate-from-the-privilege-bitmap)
+- **Closure:** The 64-row MSB-first registry and single-bit serialization
+  fixtures are complete. Selected native operations have enforcement fixtures.
+  Individual native permissions remain unknown for bits 12–13, 18–19 and
+  41–63. No retained comparison isolates a native self-password permission for
+  bit 18. The published list ends at bit 37. A reserved or ignored
+  classification needs explicit evidence for the relevant implementation and
+  operation. Preservation, status effects and Classic editor labels cannot
+  supply that classification.
 
 ### GAP-032
 
