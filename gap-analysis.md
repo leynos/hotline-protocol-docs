@@ -1,6 +1,6 @@
 # Hotline 1.9 protocol documentation gap analysis
 
-Reviewed on 2026-11-25: the corrected protocol guide, compatibility matrix and
+Reviewed on 2026-12-04: the corrected protocol guide, compatibility matrix and
 correction map. This register tracks gaps in the specification after the
 validity-ledger corrections. It does not reopen corrected findings or claim to
 resolve the remaining unknowns.
@@ -74,6 +74,8 @@ to 80 columns, corrected to Oxford spelling and had their evidence links
 pointed at the in-repository evidence tree; no heading or anchor changed, so
 each section corresponds by position to its predecessor in revision 89. No new
 native protocol observation or gap closure; mxd validation stays held.
+Revision 124 adds the identified shx CAP date conversion and storage evidence
+to GAP-020.
 
 The corrected documents deliberately contain unresolved statements. Unanswered
 entries refine those into actionable questions. Missing and Ambiguous entries
@@ -129,8 +131,8 @@ they do not imply the unknown question has already been answered.
 
 ## Input provenance
 
-Audit captured at `2026-11-25T14:06:26.779715+00:00`. The source checkout has
-Git HEAD `9b3a35403a9706a606fa90a4f714678f2a53d6d2`. The audit manifest
+Audit captured at `2026-12-04T18:10:43.730340+00:00`. The source checkout has
+Git HEAD `8938e9889b840b1d348e33d524f9b09b5325ec55`. The audit manifest
 records its worktree status. The hashes below identify the actual reviewed
 worktree contents; HEAD alone does not. Source line ranges in entries refer to
 the frozen snapshots, while section links point to the current documents.
@@ -227,7 +229,7 @@ the frozen snapshots, while section links point to the current documents.
 | [docs/files-and-transfers/native-path-fields.md](docs/files-and-transfers/native-path-fields.md) | `5115c4cb4d79996b9ec7d313dd00b9bf8dbc3d3e01f3b8480da0787f53380ca4` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/files-and-transfers/native-path-fields.md.txt) |
 | [docs/native-evidence/native-missing-alias-preparation.md](docs/native-evidence/native-missing-alias-preparation.md) | `328f0f270e27330a6612301eeb5d88fd480acac6bd4606126363533a659d9cf2` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/native-evidence/native-missing-alias-preparation.md.txt) |
 | [docs/files-and-transfers/alias-record-v2.md](docs/files-and-transfers/alias-record-v2.md) | `72d7ba565e31ffe08851f3da1491d4559f0b21293da20ce7cca861598b7e3148` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/files-and-transfers/alias-record-v2.md.txt) |
-| [docs/protocol/date-contracts.md](docs/protocol/date-contracts.md) | `86680c4234cec5ae23374a593237d272118eee5e383448550ce077ba6a7dfd84` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/protocol/date-contracts.md.txt) |
+| [docs/protocol/date-contracts.md](docs/protocol/date-contracts.md) | `be6b1432a9747598356f17818a3899f188f0253bf6ad415fa7388c735d77cf5f` | [Snapshot](evidence/protocol-gap-analysis/2026-12-04/revision-124/inputs/docs/protocol/date-contracts.md.txt) |
 | [docs/presence-and-messaging/presence-defaults.md](docs/presence-and-messaging/presence-defaults.md) | `496c927e11dbd8e41952b4d6f3e1a0c91a5e9c5f44a503e451fa5a7d49f21fe2` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/presence-and-messaging/presence-defaults.md.txt) |
 | [docs/native-evidence/native-diagnostic-boundary-preparation.md](docs/native-evidence/native-diagnostic-boundary-preparation.md) | `7260932277dc61ad051dbdca47ccf55c4033c85866e1dc6cafd9f69d42421694` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/native-evidence/native-diagnostic-boundary-preparation.md.txt) |
 | [docs/accounts-and-privileges/privilege-bits.md](docs/accounts-and-privileges/privilege-bits.md) | `874d3cca22e6042d12c356de26b9804009d44ba53b77b2a085a37b72dc2d32b2` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/accounts-and-privileges/privilege-bits.md.txt) |
@@ -239,7 +241,7 @@ the frozen snapshots, while section links point to the current documents.
 | [docs/mxd/README.md](docs/mxd/README.md) | `83d9ea6a64c32a2985db9124d25f351dc256d3d6b921e89351e8f34b6e1b8c62` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/mxd/README.md.txt) |
 
 [Audit
-manifest](evidence/protocol-gap-analysis/2026-11-25/revision-116/manifest.json);
+manifest](evidence/protocol-gap-analysis/2026-12-04/revision-124/manifest.json);
 [machine-readable register](gap-register.json). No field or behaviour is
 silently made normative by being listed as a question.
 
@@ -1858,13 +1860,13 @@ silently made normative by being listed as a question.
   (snapshot lines 1164–1194); [docs/protocol/date-contracts.md — Byte grammar,
   units and
   range](docs/protocol/date-contracts.md#byte-grammar-units-and-range)
-  (snapshot lines 14–49); [docs/protocol/date-contracts.md — Producer and
+  (snapshot lines 14–55); [docs/protocol/date-contracts.md — Producer and
   consumer
   registry](docs/protocol/date-contracts.md#producer-and-consumer-registry)
-  (snapshot lines 50–69); [docs/protocol/date-contracts.md — What would settle
-  conversion and
+  (snapshot lines 56–116); [docs/protocol/date-contracts.md — What would
+  settle conversion and
   rollover](docs/protocol/date-contracts.md#what-would-settle-conversion-and-rollover)
-  (snapshot lines 70–103)
+  (snapshot lines 117–161)
 - **Question:** What epoch/units apply to the supplied filesystem value, how
   do nonzero milliseconds and other years work, and is news date 330
   equivalent?
@@ -1895,7 +1897,12 @@ silently made normative by being listed as a question.
   INFO offsets52/60, 410 stored creation and 371/321 versus400/330 copies.
   Apple clock/catalogue APIs establish the nominal1904 seconds epoch; guest
   timezone and native alternate-year/subsecond/rollover remain unmeasured.
-  Independent review accepts these bounds without closure.
+  Independent review accepts these bounds without closure. The identified shx
+  INFO download and upload use inverse 32-bit seconds conversions. Seven
+  offline conversion cases round-trip. With CAP metadata backed by an ordinary
+  local file, a zero creation or modification word triggers an independent
+  fallback to the local modification time. Native server timezone and rollover
+  remain open.
 - **Evidence:** [Article
   navigation](docs/news/news-contracts.md#reading-bodies-and-navigation);
   [Deletion rewrite](docs/news/news-contracts.md#deletion-graph-rewrite);
@@ -1907,7 +1914,9 @@ silently made normative by being listed as a question.
   corpus](evidence/gap-remediation/2026-11-13/native-news-01/manifest.json);
   [Native clock and GUI log
   source](docs/native-evidence/native-clock-evidence.md); [Date producers,
-  consumers and remaining fixtures](docs/protocol/date-contracts.md)
+  consumers and remaining fixtures](docs/protocol/date-contracts.md); [shx CAP
+  date
+  reproduction](evidence/gap-remediation/2026-12-04/shx-cap-dates-01/README.md)
 - **Closure:** Not closed: remaining acceptance evidence is listed above.
 
 ## Authentication and settings
@@ -4590,7 +4599,7 @@ silently made normative by being listed as a question.
   (snapshot lines 1164–1194); [docs/protocol/date-contracts.md — Producer and
   consumer
   registry](docs/protocol/date-contracts.md#producer-and-consumer-registry)
-  (snapshot lines 50–69)
+  (snapshot lines 56–116)
 - **Question:** What precisely do 331/332/335/336 identify, what are
   sentinel/end conditions, which flavours work and how is 330 constructed?
 - **Implementation impact:** A client cannot traverse threads or interpret all
@@ -6736,9 +6745,9 @@ of binary paths, clients or packet inputs.
 | docs/native-evidence/native-missing-alias-preparation.md | [Observed Finder preparation and case refusal](docs/native-evidence/native-missing-alias-preparation.md#observed-finder-preparation-and-case-refusal) | 166–197 | [GAP-049](#gap-049), [GAP-054](#gap-054), [GAP-084](#gap-084) |
 | docs/files-and-transfers/alias-record-v2.md | [Recorded Alias Record v2 identity](docs/files-and-transfers/alias-record-v2.md#recorded-alias-record-v2-identity) | 1–42 | [GAP-049](#gap-049), [GAP-054](#gap-054), [GAP-084](#gap-084) |
 | docs/protocol/date-contracts.md | [Native 1.9 date fields and clock boundaries](docs/protocol/date-contracts.md#native-19-date-fields-and-clock-boundaries) | 1–13 | [GAP-020](#gap-020), [GAP-067](#gap-067) |
-| docs/protocol/date-contracts.md | [Byte grammar, units and range](docs/protocol/date-contracts.md#byte-grammar-units-and-range) | 14–49 | [GAP-020](#gap-020), [GAP-067](#gap-067) |
-| docs/protocol/date-contracts.md | [Producer and consumer registry](docs/protocol/date-contracts.md#producer-and-consumer-registry) | 50–69 | [GAP-020](#gap-020), [GAP-067](#gap-067) |
-| docs/protocol/date-contracts.md | [What would settle conversion and rollover](docs/protocol/date-contracts.md#what-would-settle-conversion-and-rollover) | 70–103 | [GAP-020](#gap-020), [GAP-067](#gap-067) |
+| docs/protocol/date-contracts.md | [Byte grammar, units and range](docs/protocol/date-contracts.md#byte-grammar-units-and-range) | 14–55 | [GAP-020](#gap-020), [GAP-067](#gap-067) |
+| docs/protocol/date-contracts.md | [Producer and consumer registry](docs/protocol/date-contracts.md#producer-and-consumer-registry) | 56–116 | [GAP-020](#gap-020), [GAP-067](#gap-067) |
+| docs/protocol/date-contracts.md | [What would settle conversion and rollover](docs/protocol/date-contracts.md#what-would-settle-conversion-and-rollover) | 117–161 | [GAP-020](#gap-020), [GAP-067](#gap-067) |
 | docs/presence-and-messaging/presence-defaults.md | [Native 1.9 field presence and defaults](docs/presence-and-messaging/presence-defaults.md#native-19-field-presence-and-defaults) | 1–16 | [GAP-016](#gap-016) |
 | docs/presence-and-messaging/presence-defaults.md | [Four cases are not four distinct wire encodings](docs/presence-and-messaging/presence-defaults.md#four-cases-are-not-four-distinct-wire-encodings) | 17–35 | [GAP-016](#gap-016) |
 | docs/presence-and-messaging/presence-defaults.md | [Credentials and session settings](docs/presence-and-messaging/presence-defaults.md#credentials-and-session-settings) | 36–52 | [GAP-016](#gap-016) |
