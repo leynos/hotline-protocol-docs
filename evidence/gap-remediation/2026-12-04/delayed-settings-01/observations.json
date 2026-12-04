@@ -3,7 +3,7 @@
   "server": "HLserver 1.9, Classic Mac OS. The stopped disk contained /Hotline19/HLserver19 at catalogue node 11183 before and after the ten sessions. Its data and resource forks matched across the run.",
   "runtime_source": "leynos/mothra@2278968b622eab731e4ba2be0484cedfbab73bb7:scripts/mac_runtime.py",
   "frame_source": "leynos/hotline-protocol-docs@44ee0e56fce90a1f549c6a1e46e5b71fa1e52c7d:scripts/native_plan.py",
-  "procedure": "Each session completed the handshake and a delayed 107 login without name or icon. After the login reply and the 109 notice, the client sent 121 with the recorded settings body, waited for its acknowledgement and the 354 notice, requested its roster with 300 and checked liveness with 500. The two controls bracket the eight variants.",
+  "procedure": "Each session completed the handshake and a delayed 107 login without name or icon. After the login reply and the 109 notice, the client sent 121 with the recorded settings body, waited for its acknowledgement and the 354 notice, requested its roster with 300 and checked liveness with 500. The first and last sessions are controls. Seven intervening sessions change one field. The explicit 113-zero session repeats the control settings bytes.",
   "encoding": {
     "bodies": "Hexadecimal transaction payloads, including the field count. A zero-byte field has a TLV header and length zero. An omitted field has no TLV header. The two-byte numeric zero is 0000.",
     "server_headers": [
@@ -14,7 +14,7 @@
     ],
     "roster_body": "One field 300. Its value contains four big-endian 16-bit words (user ID, icon, colour, name length), followed by name bytes."
   },
-  "verification": "Ten separate client TCP sessions. Reconstructed the complete guest and isolated-namespace application streams and compared both directions before extracting the public settings, headers and roster replies. Login field IDs are retained without their values.",
+  "verification": "Ten separate client TCP sessions. Reconstructed the complete guest and isolated-namespace application streams and compared both directions before extracting the public settings, headers and roster replies. Login field IDs are retained without their values. The public extract contains the settings and roster payloads and the server header sequence. The stream comparison and host packet count are capture-time observations. Repeating those checks requires the private recordings.",
   "scope": "The roster confirms the displayed name, icon and colour for this account. Recipient-side messaging effects, other accounts and option values beyond the recorded encodings require separate observations.",
   "guest_and_namespace_streams_match": true,
   "host_packets": 0,
