@@ -211,6 +211,9 @@ run both original inputs and falsified copies through those recipes. The
 immutable corpus files, including both verifier programs, retain their recorded
 checksums.
 
+The [audit snapshot guide](../evidence/protocol-gap-analysis/README.md) maps
+the archived inputs for revisions 103 and 110 to their source documents.
+
 The [GAP-016 register entry](../gap-analysis.md#gap-016) is still under
 investigation. Its login corpus covers four version-field encodings for the
 same account. From the repository root, run the same maintained verifier as
