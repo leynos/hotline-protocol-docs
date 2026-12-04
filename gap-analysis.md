@@ -2164,7 +2164,11 @@ silently made normative by being listed as a question.
   load overlapping field 161 in the scanned forms. The login builder passes
   the full word to the numeric writer. The four-byte encoding for values above
   65535 is a source prediction. Field meaning, indirect accesses and
-  invalidation remain unresolved.
+  invalidation remain unresolved. Hotsprings calls field 161 the Community
+  Banner ID and specifies an integer. Its login reply table says the client
+  uses the identifier for an HTTP banner request. The captured native login
+  value is zero. Neither its update rules nor an HTTP retrieval using that
+  value have been observed.
 - **Evidence:** [Configured login-extra byte and refresh
   evidence](docs/protocol/native-wire-details.md#captured-login-extras-configuration-bytes-and-refresh);
   [Native login-extra
@@ -2180,7 +2184,9 @@ silently made normative by being listed as a question.
   [Classic161matrix](docs/peers/classic-field161-matrix.md); [Classic ASCII
   server-name witness](docs/peers/classic-server-name-162.md); [Field 161
   reader
-  inventory](evidence/gap-remediation/2026-11-24/field161-readers-01/manifest.json)
+  inventory](evidence/gap-remediation/2026-11-24/field161-readers-01/manifest.json);
+  [Hotsprings 1.9 specification, pages 9 and
+  34](https://github.com/jhalter/mobius/blob/472ec3556a66530e7d2255f75ced81cbbf3a1c74/docs/HLProtocol.pages.pdf)
 - **Closure:** Not closed: field162 representation/configuration and
   boundedrefresh have native evidence; field161 purpose and
   completechange/lifetime semantics stillfail the unchangedcriterion.
@@ -4846,7 +4852,11 @@ silently made normative by being listed as a question.
   identified555-instruction10015500 model. Calculated stack aliases and
   whole-record forwarding do not establish a value-dependent field111
   consumer. No semantic label or global absence of use is inferred; the
-  original meaning/use criterion remains unmet.
+  original meaning/use criterion remains unmet. Hotsprings names field 111
+  User Alias. The field entry gives a constant name without a type or a
+  description of how the server uses the value. This supplies the
+  specification's name for the stored bytes. The native field-specific
+  consumer and any alias lookup behaviour remain unverified.
 - **Evidence:** [Native core
   corpus](evidence/gap-remediation/2026-11-12/native-core-01/manifest.json);
   [Repeatable
@@ -4878,7 +4888,9 @@ silently made normative by being listed as a question.
   [Classic privilege discovery
   bounds](docs/accounts-and-privileges/classic-privilege-discovery.md);
   [Bounded field111 alias
-  trace](evidence/gap-remediation/2026-11-14/account111-alias-trace-01/manifest.json)
+  trace](evidence/gap-remediation/2026-11-14/account111-alias-trace-01/manifest.json);
+  [Hotsprings 1.9 specification, page
+  32](https://github.com/jhalter/mobius/blob/472ec3556a66530e7d2255f75ced81cbbf3a1c74/docs/HLProtocol.pages.pdf)
 - **Closure:** Not closed: remaining unchanged acceptance requirements are
   explicitly retained above.
 
