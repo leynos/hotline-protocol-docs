@@ -2,6 +2,10 @@
   "schema_version": 1,
   "corpora": [
     {
+      "path": "evidence/gap-remediation/2026-12-04/delayed-option-recipients-01",
+      "reason": "Five delayed-login recipient sessions on native Hotline Server 1.9 compare private message delivery, refusal and the supplied automatic reply."
+    },
+    {
       "path": "evidence/protocol-gap-analysis/2026-11-15/revision-90",
       "reason": "Audit revision cut in this repository after the evidence import; it succeeds revision 89, the last one made in mothra."
     },
