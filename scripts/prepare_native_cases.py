@@ -113,7 +113,11 @@ def check_inputs(suite: str, inputs: Inputs) -> None:
         )
     if suite == "agreement-restore-stage" and inputs.original_agreement is None:
         refuse("agreement-restore-stage requires --original-agreement")
-    needs_article = suite.startswith("news-thread-") or suite == "news-read-presence"
+    needs_article = suite in {
+        "news-thread-children",
+        "news-thread-grandchild",
+        "news-read-presence",
+    }
     if needs_article and not 0 < inputs.article_parent <= MAX_ARTICLE_PARENT:
         refuse(f"{suite} requires a positive --article-parent from a captured list")
     if suite == "article-delete-resume" and inputs.case_name is None:
