@@ -2143,32 +2143,33 @@ silently made normative by being listed as a question.
   arechecked.161stays twozero bytes inthesesamples anddiffers
   fromnonzero212references. ExpandedD-form store-width discovery+Ghidra
   confirms onlyconstructor directstore andloginload,
-  butdoesnotcoverindexed/derived/aliasedwrites. Field161purpose
-  andexhaustivechange/lifetimesemantics remain unresolved; do notreplacewith a
-  constant-zero/community/bannerlabel claim. A controlled full shx process
-  tolerates omitted 161 and value 0001 as well as native 0000. This
-  establishes receiver tolerance for one identified build, not field 161
-  meaning or lifetime. Latest captured session: The first hash-identified
-  Classic client completed the delayed agreement/roster path after receiving
-  native fields 160 = 190 and 161 = 0000. This one successful exchange is not
-  a semantic interpretation of field 161 or evidence for other values; field
-  162 was absent in this server configuration. Revision64: the identified
-  Classic client accepted absent, one-zero-byte and four-zero-byte 161 through
-  121/300/212 and 58-byte banner data. These are finite tolerance
-  observations; they establish neither the meaning of 161, nonzero semantics
-  nor configured 162 tolerance. Revision66: one proxy-appended ASCII 162 value
-  was tolerated by the identified Classic client through 121/300/212 and
-  58-byte banner data; 161 remained 0000. This adds no meaning or lifetime
-  rule for 161 and no general codec for 162. Revision 100 traces the
-  constructor object into startup and confirms one direct displacement-based
-  load overlapping field 161 in the scanned forms. The login builder passes
-  the full word to the numeric writer. The four-byte encoding for values above
-  65535 is a source prediction. Field meaning, indirect accesses and
-  invalidation remain unresolved. Hotsprings calls field 161 the Community
-  Banner ID and specifies an integer. Its login reply table says the client
-  uses the identifier for an HTTP banner request. The captured native login
-  value is zero. Neither its update rules nor an HTTP retrieval using that
-  value have been observed.
+  butdoesnotcoverindexed/derived/aliasedwrites. Those samples show zero across
+  the observed configurations. They do not establish that the value is
+  constant. A controlled full shx process tolerates omitted 161 and value 0001
+  as well as native 0000. This establishes receiver tolerance for one
+  identified build, not field 161 meaning or lifetime. Latest captured
+  session: The first hash-identified Classic client completed the delayed
+  agreement/roster path after receiving native fields 160 = 190 and 161 =
+  0000. This one successful exchange is not a semantic interpretation of field
+  161 or evidence for other values; field 162 was absent in this server
+  configuration. Revision64: the identified Classic client accepted absent,
+  one-zero-byte and four-zero-byte 161 through 121/300/212 and 58-byte banner
+  data. These are finite tolerance observations; they establish neither the
+  meaning of 161, nonzero semantics nor configured 162 tolerance. Revision66:
+  one proxy-appended ASCII 162 value was tolerated by the identified Classic
+  client through 121/300/212 and 58-byte banner data; 161 remained 0000. This
+  adds no meaning or lifetime rule for 161 and no general codec for 162.
+  Revision 100 traces the constructor object into startup and confirms one
+  direct displacement-based load overlapping field 161 in the scanned forms.
+  The login builder passes the full word to the numeric writer. The four-byte
+  encoding for values above 65535 is a source prediction. The trace leaves
+  indirect accesses and invalidation unresolved. Hotsprings calls field 161
+  the Community Banner ID and specifies an integer. The login reply table
+  lists fields 161 and 162 when the reply version is at least 151. It says the
+  client uses the identifier for an HTTP banner request. The native server
+  reports version 190 across the tested client versions. The captured native
+  login value is zero. Neither its update rules nor an HTTP retrieval using
+  that value have been observed.
 - **Evidence:** [Configured login-extra byte and refresh
   evidence](docs/protocol/native-wire-details.md#captured-login-extras-configuration-bytes-and-refresh);
   [Native login-extra
@@ -2187,10 +2188,10 @@ silently made normative by being listed as a question.
   inventory](evidence/gap-remediation/2026-11-24/field161-readers-01/manifest.json);
   [Hotsprings 1.9 specification, pages 9 and
   34](https://github.com/jhalter/mobius/blob/472ec3556a66530e7d2255f75ced81cbbf3a1c74/docs/HLProtocol.pages.pdf)
-- **Closure:** Not closed: field162 representation/configuration and
-  boundedrefresh have native evidence; field161 purpose and
-  completechange/lifetime semantics stillfail the unchangedcriterion.
-  Fullpeer/restart/timer requirements remain separate.
+- **Closure:** Field 162 has native configuration and refresh evidence. The
+  specification identifies the purpose of field 161. Its native configuration
+  source, update rules and lifetime still need evidence. Peer, restart and
+  timer criteria are tracked separately.
 
 ### GAP-027
 
@@ -4834,29 +4835,29 @@ silently made normative by being listed as a question.
   Reader100073c0 has ten traced direct callers; local administrator password
   path10007780 preserves the whole734-byte record without a direct field111
   dereference. Stored slot boundaries and prior native controls are linked.
-  Human meaning and indirect/resource consumers remain unresolved. Revision61:
-  A separate hashed Classic client trace proves that 350/353 append
-  105/106/102/110 and 349 builds nested fields 101/105/106/102/110. The
-  inspected constructors omit 111 and immediate 0x6f candidates are error
-  codes; no whole-client absence or semantic meaning is inferred. Revision68
-  independent consumer audit traces full-record reading and local
-  administrator password-update rewriting, which preserves opaque111 bytes.
-  This is a whole-record preservation consumer, not a field-specific semantic
-  read; stored meaning remains unresolved. Revision73 fresh independent
-  Classicclient import preserves exact7f286e/PPCBE32/3564 identity. Three
-  defined-string queries find CMyAdminEditUserWin at1014fef8 but no defined
-  privilege labels. Negative listing is not absence from loadedmemory; no
-  label-to-bit map or field111meaning is inferred. CompressedPEF fileoffsets
-  cannot be treated as loadedaddresses. Revision77 retains the bounded
-  account111 alias trace across six disassemblies plus the complete
-  identified555-instruction10015500 model. Calculated stack aliases and
-  whole-record forwarding do not establish a value-dependent field111
-  consumer. No semantic label or global absence of use is inferred; the
-  original meaning/use criterion remains unmet. Hotsprings names field 111
-  User Alias. The field entry gives a constant name without a type or a
-  description of how the server uses the value. This supplies the
-  specification's name for the stored bytes. The native field-specific
-  consumer and any alias lookup behaviour remain unverified.
+  The native use of the stored bytes and any indirect or resource-based
+  consumers remain unresolved. Revision61: A separate hashed Classic client
+  trace proves that 350/353 append 105/106/102/110 and 349 builds nested
+  fields 101/105/106/102/110. The inspected constructors omit 111 and
+  immediate 0x6f candidates are error codes; no whole-client absence or
+  semantic meaning is inferred. Revision68 independent consumer audit traces
+  full-record reading and local administrator password-update rewriting, which
+  preserves opaque111 bytes. This is a whole-record preservation consumer, not
+  a field-specific semantic read; stored meaning remains unresolved.
+  Revision73 fresh independent Classicclient import preserves
+  exact7f286e/PPCBE32/3564 identity. Three defined-string queries find
+  CMyAdminEditUserWin at1014fef8 but no defined privilege labels. Negative
+  listing is not absence from loadedmemory; no label-to-bit map or
+  field111meaning is inferred. CompressedPEF fileoffsets cannot be treated as
+  loadedaddresses. Revision77 retains the bounded account111 alias trace
+  across six disassemblies plus the complete identified555-instruction10015500
+  model. Calculated stack aliases and whole-record forwarding do not establish
+  a value-dependent field111 consumer. That trace establishes neither alias
+  lookup nor the absence of other uses. Hotsprings names field 111 User Alias.
+  The field entry gives a constant name without a type or a description of how
+  the server uses the value. This supplies the specification's name for the
+  stored bytes. The native field-specific consumer and any alias lookup
+  behaviour remain unverified.
 - **Evidence:** [Native core
   corpus](evidence/gap-remediation/2026-11-12/native-core-01/manifest.json);
   [Repeatable
