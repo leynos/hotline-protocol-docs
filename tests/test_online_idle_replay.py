@@ -5,8 +5,11 @@ import shutil
 import subprocess  # ruff: ignore[suspicious-subprocess-import]  # local jq with a fixed argument list
 import typing as typ
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 CORPUS = (
     Path(__file__).resolve().parents[1]
@@ -161,3 +164,81 @@ def test_guest_reset_is_reported_as_first_close(tmp_path: Path) -> None:
     assert first_close["reset"] is True, "the client reset was missed"
     assert first_close["fin"] is False, "the reset was reported as a FIN"
     assert first_close["time_us"] == client_fin["time_us"], "wrong close selected"
+
+
+class Packet(typ.NamedTuple):
+    """The four retained TCP header fields used by the replay."""
+
+    time_us: int
+    direction: str
+    flags: int
+    payload_bytes: int
+
+
+CLIENT = "from_client"
+SERVER = "from_server"
+PACKET = st.builds(
+    Packet,
+    time_us=st.integers(0, 20),
+    direction=st.sampled_from((CLIENT, SERVER)),
+    flags=st.sampled_from((2, 16, 18, 24, 17, 4, 20)),
+    payload_bytes=st.integers(0, 4),
+)
+EXTRA_PACKETS = st.lists(PACKET, max_size=12)
+# Each projection has two client payloads, a server reply and a closing row.
+REQUIRED_PACKETS = (
+    Packet(0, CLIENT, 24, 2),
+    Packet(20, CLIENT, 24, 1),
+    Packet(20, SERVER, 24, 2),
+    Packet(21, CLIENT, 17, 0),
+)
+
+
+def check_header_properties(
+    observed: dict[str, typ.Any], packets: list[Packet], start: int
+) -> None:
+    """Compare jq results with independent bit masks and timestamp predicates."""
+    [previous, final] = [
+        p.time_us for p in packets if p.direction == CLIENT and p.payload_bytes
+    ][-2:]
+    initial_syns = [p for p in packets if p.flags & 0x12 == 0x02]
+    assert observed["single_connection"] == (len(initial_syns) == 1), "wrong SYN count"
+    close = next(p for p in packets if p.flags & 0x05)
+    assert observed["first_close"] == {
+        "time_us": close.time_us,
+        "direction": close.direction,
+        "fin": bool(close.flags & 1),
+        "reset": bool(close.flags & 4),
+    }, "wrong first close"
+    server_data = [p for p in packets if p.direction == SERVER and p.payload_bytes]
+    within_window = sum(start <= p.time_us < final for p in server_data)
+    assert observed["idle_server_payload_packets"] == within_window, "wrong idle count"
+    assert observed["idle_payload_gap_s"] == pytest.approx(
+        (final - previous) / 1_000_000, rel=0, abs=0.5e-6
+    ), "wrong client interval"
+
+
+@settings(max_examples=60, deadline=None, derandomize=True)
+@given(guest=EXTRA_PACKETS, namespace=EXTRA_PACKETS, start=st.integers(0, 21))
+def test_replay_matches_chronological_header_projections(
+    guest: list[Packet], namespace: list[Packet], start: int
+) -> None:
+    """Compare both packet views across bounded flag, direction and timing changes."""
+    views = {
+        key: sorted([*rows, *REQUIRED_PACKETS], key=lambda p: p.time_us)
+        for key, rows in (("guest", guest), ("ns", namespace))
+    }
+    observation = {
+        "packet_views": {
+            key: [p._asdict() for p in rows] for key, rows in views.items()
+        },
+        "idle_start_us": start,
+        "application_events": [],
+        "host_control_packets": 0,
+    }
+    with TemporaryDirectory() as directory:
+        path = Path(directory) / "projection.json"
+        path.write_text(json.dumps(observation))
+        replay = run_replay(path)
+    check_header_properties(replay["guest"], views["guest"], start)
+    check_header_properties(replay["namespace"], views["ns"], start)

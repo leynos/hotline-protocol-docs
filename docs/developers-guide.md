@@ -219,7 +219,12 @@ endpoint pair. A retransmitted SYN can repeat the same sequence number. The
 default test also reads the application event fields directly to check the
 successful login, online notifications, roster reply and correlated liveness
 reply. The replay's event-name list alone omits the reply identifiers and error
-values.
+values. The Hypothesis replay test also checks 60 deterministic examples with
+independent guest and namespace header projections in timestamp order. Each
+projection adds up to 12 generated rows to four fixed rows. The reference
+checks cover SYN count, first FIN or reset, server payloads in the half-open
+idle window and the interval between the last two client payloads. The test
+disables the per-example deadline for the external jq process.
 
 [online-idle]: ../evidence/gap-remediation/2026-12-04/native-online-idle-01/README.md
 
