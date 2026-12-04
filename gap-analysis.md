@@ -1,6 +1,6 @@
 # Hotline 1.9 protocol documentation gap analysis
 
-Reviewed on 2026-12-02: the corrected protocol guide, compatibility matrix and
+Reviewed on 2026-12-04: the corrected protocol guide, compatibility matrix and
 correction map. This register tracks gaps in the specification after the
 validity-ledger corrections. It does not reopen corrected findings or claim to
 resolve the remaining unknowns.
@@ -129,8 +129,8 @@ they do not imply the unknown question has already been answered.
 
 ## Input provenance
 
-Audit captured at `2026-12-02T23:04:28.672247+00:00`. The source checkout has
-Git HEAD `fe6adfd66dc832d4f0b7157a5a7c7a41bb21e701`. The audit manifest
+Audit captured at `2026-12-04T17:17:07.379199+00:00`. The source checkout has
+Git HEAD `adbb281f9a08397e47c9c7599ea36c50fb91ccfa`. The audit manifest
 records its worktree status. The hashes below identify the actual reviewed
 worktree contents; HEAD alone does not. Source line ranges in entries refer to
 the frozen snapshots, while section links point to the current documents.
@@ -151,7 +151,7 @@ the frozen snapshots, while section links point to the current documents.
 | [docs/protocol/error-outcomes.md](docs/protocol/error-outcomes.md) | `4ae8dcd5eeba2074a0614aedffec0d48264a4bdcb1fda36818607c23934b880b` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/protocol/error-outcomes.md.txt) |
 | [docs/peers/identified-client-source.md](docs/peers/identified-client-source.md) | `1bd44dcbe7de014e613e3550ca0742711143be4db2f8dd60a593f75bd6e46af6` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/peers/identified-client-source.md.txt) |
 | [docs/accounts-and-privileges/privilege-contracts.md](docs/accounts-and-privileges/privilege-contracts.md) | `68e675996ac665e3fa5f6a5725478dc9d1b418902a840865b6a4bdccf10a2c80` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/accounts-and-privileges/privilege-contracts.md.txt) |
-| [docs/native-evidence/native-capture-workflow.md](docs/native-evidence/native-capture-workflow.md) | `cc159984fb01adffbce15299ec890ca6702a35ad9a4639a290ecc7b12e3d3e1d` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/native-evidence/native-capture-workflow.md.txt) |
+| [docs/native-evidence/native-capture-workflow.md](docs/native-evidence/native-capture-workflow.md) | `c6463a76ccf961832ee8819b890ae42bb27bf3acd297ac6376d97d04b78bbab7` | [Snapshot](evidence/protocol-gap-analysis/2026-12-04/revision-122/inputs/docs/native-evidence/native-capture-workflow.md.txt) |
 | [docs/protocol/diagnostic-replies.md](docs/protocol/diagnostic-replies.md) | `eefb885115017989abff3142ffa2b88cd04154006ce3d80405c71091e9bb556d` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/protocol/diagnostic-replies.md.txt) |
 | [docs/peers/peer-tolerance-matrix.md](docs/peers/peer-tolerance-matrix.md) | `8980779b789c1296be66ab4117be6d2aa04feb501532bb30a6590baa95dbf2c7` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/peers/peer-tolerance-matrix.md.txt) |
 | [docs/protocol/bitmap-boundaries.md](docs/protocol/bitmap-boundaries.md) | `6c8f59c20a97e82d5334b0b2b92aabe58e9bf26156b0f7fa91e7dcf64a7fad21` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/protocol/bitmap-boundaries.md.txt) |
@@ -239,7 +239,7 @@ the frozen snapshots, while section links point to the current documents.
 | [docs/mxd/README.md](docs/mxd/README.md) | `83d9ea6a64c32a2985db9124d25f351dc256d3d6b921e89351e8f34b6e1b8c62` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/mxd/README.md.txt) |
 
 [Audit
-manifest](evidence/protocol-gap-analysis/2026-12-02/revision-120/manifest.json);
+manifest](evidence/protocol-gap-analysis/2026-12-04/revision-122/manifest.json);
 [machine-readable register](gap-register.json). No field or behaviour is
 silently made normative by being listed as a question.
 
@@ -6433,15 +6433,15 @@ of binary paths, clients or packet inputs.
 | docs/native-evidence/native-capture-workflow.md | [Reproducing alias and metadata fixtures](docs/native-evidence/native-capture-workflow.md#reproducing-alias-and-metadata-fixtures) | 1151–1202 | 9 gaps; see section-specific rows and JSON register |
 | docs/native-evidence/native-capture-workflow.md | [Reproducing rename and comment fixtures](docs/native-evidence/native-capture-workflow.md#reproducing-rename-and-comment-fixtures) | 1203–1253 | [GAP-003](#gap-003), [GAP-016](#gap-016), [GAP-019](#gap-019), [GAP-031](#gap-031), [GAP-052](#gap-052), [GAP-084](#gap-084) |
 | docs/native-evidence/native-capture-workflow.md | [Reproducing move and Trash fixtures](docs/native-evidence/native-capture-workflow.md#reproducing-move-and-trash-fixtures) | 1254–1302 | [GAP-003](#gap-003), [GAP-021](#gap-021), [GAP-031](#gap-031), [GAP-047](#gap-047), [GAP-050](#gap-050), [GAP-053](#gap-053), [GAP-054](#gap-054), [GAP-084](#gap-084) |
-| docs/native-evidence/native-capture-workflow.md | [Reproducing category and threaded news fixtures](docs/native-evidence/native-capture-workflow.md#reproducing-category-and-threaded-news-fixtures) | 1303–1369 | 14 gaps; see section-specific rows and JSON register |
-| docs/native-evidence/native-capture-workflow.md | [Reproducing isolated article deletion fixtures](docs/native-evidence/native-capture-workflow.md#reproducing-isolated-article-deletion-fixtures) | 1370–1424 | 9 gaps; see section-specific rows and JSON register |
-| docs/native-evidence/native-capture-workflow.md | [Reproducing the child append boundary](docs/native-evidence/native-capture-workflow.md#reproducing-the-child-append-boundary) | 1425–1482 | 9 gaps; see section-specific rows and JSON register |
-| docs/native-evidence/native-capture-workflow.md | [Reproducing account replacement and password boundaries](docs/native-evidence/native-capture-workflow.md#reproducing-account-replacement-and-password-boundaries) | 1483–1550 | 9 gaps; see section-specific rows and JSON register |
-| docs/native-evidence/native-capture-workflow.md | [Reproducing live account edits, deletion and restart](docs/native-evidence/native-capture-workflow.md#reproducing-live-account-edits-deletion-and-restart) | 1551–1622 | 9 gaps; see section-specific rows and JSON register |
-| docs/native-evidence/native-capture-workflow.md | [Reproducing account batch framing and partial effects](docs/native-evidence/native-capture-workflow.md#reproducing-account-batch-framing-and-partial-effects) | 1623–1694 | 11 gaps; see section-specific rows and JSON register |
-| docs/native-evidence/native-capture-workflow.md | [Reproducing account identity and protection contrasts](docs/native-evidence/native-capture-workflow.md#reproducing-account-identity-and-protection-contrasts) | 1695–1751 | [GAP-003](#gap-003), [GAP-018](#gap-018), [GAP-021](#gap-021), [GAP-031](#gap-031), [GAP-036](#gap-036), [GAP-072](#gap-072), [GAP-074](#gap-074), [GAP-084](#gap-084) |
-| docs/native-evidence/native-capture-workflow.md | [Reproducing private rooms and chat byte fixtures](docs/native-evidence/native-capture-workflow.md#reproducing-private-rooms-and-chat-byte-fixtures) | 1752–1816 | 12 gaps; see section-specific rows and JSON register |
-| docs/native-evidence/native-capture-workflow.md | [Reproducing console and client broadcast fixtures](docs/native-evidence/native-capture-workflow.md#reproducing-console-and-client-broadcast-fixtures) | 1817–1835 | [GAP-076](#gap-076) |
+| docs/native-evidence/native-capture-workflow.md | [Reproducing category and threaded news fixtures](docs/native-evidence/native-capture-workflow.md#reproducing-category-and-threaded-news-fixtures) | 1303–1381 | 14 gaps; see section-specific rows and JSON register |
+| docs/native-evidence/native-capture-workflow.md | [Reproducing isolated article deletion fixtures](docs/native-evidence/native-capture-workflow.md#reproducing-isolated-article-deletion-fixtures) | 1382–1436 | 9 gaps; see section-specific rows and JSON register |
+| docs/native-evidence/native-capture-workflow.md | [Reproducing the child append boundary](docs/native-evidence/native-capture-workflow.md#reproducing-the-child-append-boundary) | 1437–1494 | 9 gaps; see section-specific rows and JSON register |
+| docs/native-evidence/native-capture-workflow.md | [Reproducing account replacement and password boundaries](docs/native-evidence/native-capture-workflow.md#reproducing-account-replacement-and-password-boundaries) | 1495–1562 | 9 gaps; see section-specific rows and JSON register |
+| docs/native-evidence/native-capture-workflow.md | [Reproducing live account edits, deletion and restart](docs/native-evidence/native-capture-workflow.md#reproducing-live-account-edits-deletion-and-restart) | 1563–1634 | 9 gaps; see section-specific rows and JSON register |
+| docs/native-evidence/native-capture-workflow.md | [Reproducing account batch framing and partial effects](docs/native-evidence/native-capture-workflow.md#reproducing-account-batch-framing-and-partial-effects) | 1635–1706 | 11 gaps; see section-specific rows and JSON register |
+| docs/native-evidence/native-capture-workflow.md | [Reproducing account identity and protection contrasts](docs/native-evidence/native-capture-workflow.md#reproducing-account-identity-and-protection-contrasts) | 1707–1763 | [GAP-003](#gap-003), [GAP-018](#gap-018), [GAP-021](#gap-021), [GAP-031](#gap-031), [GAP-036](#gap-036), [GAP-072](#gap-072), [GAP-074](#gap-074), [GAP-084](#gap-084) |
+| docs/native-evidence/native-capture-workflow.md | [Reproducing private rooms and chat byte fixtures](docs/native-evidence/native-capture-workflow.md#reproducing-private-rooms-and-chat-byte-fixtures) | 1764–1828 | 12 gaps; see section-specific rows and JSON register |
+| docs/native-evidence/native-capture-workflow.md | [Reproducing console and client broadcast fixtures](docs/native-evidence/native-capture-workflow.md#reproducing-console-and-client-broadcast-fixtures) | 1829–1847 | [GAP-076](#gap-076) |
 | docs/protocol/diagnostic-replies.md | [Native 1.9 client diagnostics (303)](docs/protocol/diagnostic-replies.md#native-19-client-diagnostics-303) | 1–15 | [GAP-037](#gap-037), [GAP-084](#gap-084) |
 | docs/protocol/diagnostic-replies.md | [Representative reply matrix](docs/protocol/diagnostic-replies.md#representative-reply-matrix) | 16–59 | [GAP-037](#gap-037), [GAP-084](#gap-084) |
 | docs/protocol/diagnostic-replies.md | [Contract boundary](docs/protocol/diagnostic-replies.md#contract-boundary) | 60–95 | [GAP-037](#gap-037), [GAP-084](#gap-084) |

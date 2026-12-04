@@ -144,6 +144,10 @@
     {
       "path": "evidence/protocol-gap-analysis/2026-12-02/revision-120",
       "reason": "Clarify the observed room and numeric-width limits for GAP-016."
+    },
+    {
+      "path": "evidence/protocol-gap-analysis/2026-12-04/revision-122",
+      "reason": "Document the isolated control forward and the three ordinary GAP-016 presence suites."
     }
   ]
 }

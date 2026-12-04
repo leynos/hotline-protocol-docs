@@ -1302,6 +1302,18 @@ protected-target, other-volume, interrupted-operation or missing-target work.
 
 ## Reproducing category and threaded news fixtures
 
+The preparation CLI accepts three GAP-016 suites. Their plans use the control
+forward at `127.0.0.1:16140` inside the isolated capture namespace. The port
+belongs to the capture setup. The native peer still listens on its configured
+guest port.
+
+- `login-version-presence` prepares four delayed logins that vary field 160.
+- `news-read-presence --article-parent ID` prepares nine article reads. Use
+  a positive article ID from the fixture category's list reply. The option
+  supplies the article to read.
+- `news-post-presence` prepares nine root posts in the fixture category.
+  Each case records the article list before and after the post.
+
 The
 [native news corpus](../../evidence/gap-remediation/2026-11-13/native-news-01/manifest.json)
 retains 43 reports/45 paired sockets, 29 identity-checked oracle queries and

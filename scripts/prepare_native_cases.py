@@ -220,7 +220,8 @@ def prepare(  # ruff: ignore[too-many-arguments]  # pylint: disable=too-many-arg
     original_agreement : str | None
         The retained original agreement, for ``agreement-restore-stage``.
     article_parent : int
-        The parent article identifier, for the ``news-thread-`` suites.
+        The parent identifier for the ``news-thread-`` suites, or the positive
+        article ID from the fixture listing for ``news-read-presence``.
     case_name : str | None
         The retained category name, for ``article-delete-resume``.
     completed_nodes : int
