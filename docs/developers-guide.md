@@ -73,7 +73,7 @@ creates the project environment.
 | `uv` and Python 3.14                                | Every Python target, through `make build`                                              | `make build` runs `uv sync --group dev`. The Makefile puts `.venv/bin` first on `PATH`. `pyproject.toml` requires Python `>=3.14`.                                                                                                                                                                                                                                                                         |
 | `markdownlint-cli2`, `nixie` and `mdtablefix` 0.6.1 | `docs-gates`, `markdownlint`, `nixie` and `fmt`                                        | The Makefile names them with the variables `MDLINT`, `NIXIE` and `MDTABLEFIX`. `check-fmt-markdown` fails unless `mdtablefix --version` reports `mdtablefix 0.6.1`.                                                                                                                                                                                                                                        |
 | Python lint and spelling tools                      | `lint-python`, `typecheck` and `spelling`                                              | The Makefile pins Ruff 0.16.8, pylint 4.0.9 and `typos-config-builder` v0.1.3. `pyproject.toml` pins `ty` 0.0.56. The df12 Python lints are fetched from Git at v0.4.0.                                                                                                                                                                                                                                    |
-| `jq`                                                | `evidence-verify`                                                                      | The GAP-011 recipes run two `verify.jq` filters with `jq -e`. The tool must be available on `PATH`.                                                                                                                                                                                                                                                                                                        |
+| `jq`                                                | `test`, `evidence-verify`                                                              | The GAP-011 recipes and the GAP-005 replay test require `jq` on `PATH`.                                                                                                                                                                                                                                                                                                                                    |
 | A local clone of mothra                             | `links-check`, `goldens-check`, `pin-experiment`, `import-check` and `evidence-verify` | `MOTHRA` names the clone, and it defaults to `../mothra` or `../../mothra` when one exists. `import-check` stops without it. The Makefile exports `MOTHRA_ROOT` when `MOTHRA` is set, and the legacy verifiers that read mothra's general tooling use it. The link check requires links into mothra to be commit permalinks, and it confirms that each permalink's path exists at its commit in the clone. |
 
 _Table 1: Prerequisites, and the targets that depend on them._
@@ -210,6 +210,23 @@ under `jq -e`. The tests in `tests/test_receive_limit_preferences_verify.py`
 run both original inputs and falsified copies through those recipes. The
 immutable corpus files, including both verifier programs, retain their recorded
 checksums.
+
+The GAP-005 [online idle observation][online-idle] retains one TCP connection
+in each view. The archived jq replay counts initial SYN packets. Each view
+contains one such packet, and the guest retransmission carries handshake
+payload. For another capture, count distinct initial SYN identities within each
+endpoint pair. A retransmitted SYN can repeat the same sequence number. The
+default test also reads the application event fields directly to check the
+successful login, online notifications, roster reply and correlated liveness
+reply. The replay's event-name list alone omits the reply identifiers and error
+values. The Hypothesis replay test also checks 60 deterministic examples with
+independent guest and namespace header projections in timestamp order. Each
+projection adds up to 12 generated rows to four fixed rows. The reference
+checks cover SYN count, first FIN or reset, server payloads in the half-open
+idle window and the interval between the last two client payloads. The test
+disables the per-example deadline for the external jq process.
+
+[online-idle]: ../evidence/gap-remediation/2026-12-04/native-online-idle-01/README.md
 
 `make all` runs its evidence gates only when `evidence/` is present, and its
 curation gate only when `evidence/curation.json` exists. One target is known

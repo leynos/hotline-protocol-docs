@@ -100,6 +100,10 @@
     {
       "path": "evidence/protocol-gap-analysis/2026-11-25/revision-116",
       "reason": "Integrate the GAP-031 label observations in revision 109 with the register from revision 115."
+    },
+    {
+      "path": "evidence/gap-remediation/2026-12-04/native-online-idle-01",
+      "reason": "One native online session remained usable after 610 seconds without client application traffic, supplying a profile-specific lower bound for GAP-005."
     }
   ]
 }

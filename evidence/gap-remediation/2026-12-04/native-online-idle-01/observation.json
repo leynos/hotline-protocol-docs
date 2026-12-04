@@ -1,0 +1,437 @@
+{
+  "application_events": [
+    {
+      "monotonic": 275884.161473644,
+      "utc": "2026-12-04T16:39:13.642812+00:00",
+      "name": "connect",
+      "local": [
+        "127.0.0.1",
+        35940
+      ],
+      "peer": [
+        "127.0.0.1",
+        16340
+      ]
+    },
+    {
+      "monotonic": 275884.220199284,
+      "utc": "2026-12-04T16:39:13.701538+00:00",
+      "name": "handshake-ok"
+    },
+    {
+      "monotonic": 275884.220517628,
+      "utc": "2026-12-04T16:39:13.701851+00:00",
+      "name": "send",
+      "kind": 107,
+      "identifier": 1,
+      "length": 72
+    },
+    {
+      "monotonic": 275884.240526293,
+      "utc": "2026-12-04T16:39:13.721865+00:00",
+      "name": "receive",
+      "reply": 1,
+      "kind": 0,
+      "identifier": 1,
+      "error": 0,
+      "body_size": 14
+    },
+    {
+      "monotonic": 275884.251067769,
+      "utc": "2026-12-04T16:39:13.732407+00:00",
+      "name": "receive",
+      "reply": 0,
+      "kind": 354,
+      "identifier": 1,
+      "error": 0,
+      "body_size": 14
+    },
+    {
+      "monotonic": 275884.25125609,
+      "utc": "2026-12-04T16:39:13.732590+00:00",
+      "name": "receive",
+      "reply": 0,
+      "kind": 109,
+      "identifier": 2,
+      "error": 0,
+      "body_size": 248
+    },
+    {
+      "monotonic": 275884.251360435,
+      "utc": "2026-12-04T16:39:13.732694+00:00",
+      "name": "send",
+      "kind": 300,
+      "identifier": 2,
+      "length": 22
+    },
+    {
+      "monotonic": 275884.255812745,
+      "utc": "2026-12-04T16:39:13.737152+00:00",
+      "name": "receive",
+      "reply": 1,
+      "kind": 0,
+      "identifier": 2,
+      "error": 0,
+      "body_size": 27
+    },
+    {
+      "monotonic": 275884.256086476,
+      "utc": "2026-12-04T16:39:13.737420+00:00",
+      "name": "idle-start",
+      "seconds": 610
+    },
+    {
+      "monotonic": 276494.262547347,
+      "utc": "2026-12-04T16:49:23.743887+00:00",
+      "name": "idle-window-complete",
+      "elapsed": 610.0064516949933
+    },
+    {
+      "monotonic": 276494.262783919,
+      "utc": "2026-12-04T16:49:23.744118+00:00",
+      "name": "send",
+      "kind": 500,
+      "identifier": 3,
+      "length": 22
+    },
+    {
+      "monotonic": 276494.273421947,
+      "utc": "2026-12-04T16:49:23.754765+00:00",
+      "name": "receive",
+      "reply": 1,
+      "kind": 0,
+      "identifier": 3,
+      "error": 0,
+      "body_size": 2
+    },
+    {
+      "monotonic": 276494.27357931,
+      "utc": "2026-12-04T16:49:23.754913+00:00",
+      "name": "liveness-ack",
+      "elapsed": 610.0174905399908
+    },
+    {
+      "monotonic": 276494.273608835,
+      "utc": "2026-12-04T16:49:23.754942+00:00",
+      "name": "client-close"
+    }
+  ],
+  "streams": {
+    "guest": {
+      "client_bytes": 128,
+      "server_bytes": 413
+    },
+    "ns": {
+      "client_bytes": 128,
+      "server_bytes": 413
+    }
+  },
+  "packet_views": {
+    "guest": [
+      {
+        "time_us": 1796402353642910,
+        "direction": "from_client",
+        "flags": 2,
+        "sequence": 1624256001,
+        "payload_bytes": 0
+      },
+      {
+        "time_us": 1796402353645953,
+        "direction": "from_server",
+        "flags": 18,
+        "sequence": 2467177590,
+        "payload_bytes": 0
+      },
+      {
+        "time_us": 1796402353650362,
+        "direction": "from_client",
+        "flags": 16,
+        "sequence": 1624256002,
+        "payload_bytes": 0
+      },
+      {
+        "time_us": 1796402353650635,
+        "direction": "from_client",
+        "flags": 24,
+        "sequence": 1624256002,
+        "payload_bytes": 12
+      },
+      {
+        "time_us": 1796402353695975,
+        "direction": "from_client",
+        "flags": 24,
+        "sequence": 1624256002,
+        "payload_bytes": 12
+      },
+      {
+        "time_us": 1796402353699477,
+        "direction": "from_server",
+        "flags": 24,
+        "sequence": 2467177591,
+        "payload_bytes": 8
+      },
+      {
+        "time_us": 1796402353701884,
+        "direction": "from_client",
+        "flags": 24,
+        "sequence": 1624256014,
+        "payload_bytes": 72
+      },
+      {
+        "time_us": 1796402353716820,
+        "direction": "from_server",
+        "flags": 24,
+        "sequence": 2467177599,
+        "payload_bytes": 34
+      },
+      {
+        "time_us": 1796402353723863,
+        "direction": "from_client",
+        "flags": 16,
+        "sequence": 1624256086,
+        "payload_bytes": 0
+      },
+      {
+        "time_us": 1796402353729534,
+        "direction": "from_server",
+        "flags": 24,
+        "sequence": 2467177633,
+        "payload_bytes": 302
+      },
+      {
+        "time_us": 1796402353732260,
+        "direction": "from_client",
+        "flags": 16,
+        "sequence": 1624256086,
+        "payload_bytes": 0
+      },
+      {
+        "time_us": 1796402353732753,
+        "direction": "from_client",
+        "flags": 24,
+        "sequence": 1624256086,
+        "payload_bytes": 22
+      },
+      {
+        "time_us": 1796402353734857,
+        "direction": "from_server",
+        "flags": 24,
+        "sequence": 2467177935,
+        "payload_bytes": 47
+      },
+      {
+        "time_us": 1796402353739175,
+        "direction": "from_client",
+        "flags": 16,
+        "sequence": 1624256108,
+        "payload_bytes": 0
+      },
+      {
+        "time_us": 1796402954009724,
+        "direction": "from_server",
+        "flags": 16,
+        "sequence": 2467177982,
+        "payload_bytes": 0
+      },
+      {
+        "time_us": 1796402963744169,
+        "direction": "from_client",
+        "flags": 24,
+        "sequence": 1624256108,
+        "payload_bytes": 22
+      },
+      {
+        "time_us": 1796402963753759,
+        "direction": "from_server",
+        "flags": 24,
+        "sequence": 2467177982,
+        "payload_bytes": 22
+      },
+      {
+        "time_us": 1796402963755128,
+        "direction": "from_client",
+        "flags": 17,
+        "sequence": 1624256130,
+        "payload_bytes": 0
+      },
+      {
+        "time_us": 1796402963768252,
+        "direction": "from_server",
+        "flags": 16,
+        "sequence": 2467178004,
+        "payload_bytes": 0
+      },
+      {
+        "time_us": 1796402963768503,
+        "direction": "from_server",
+        "flags": 17,
+        "sequence": 2467178004,
+        "payload_bytes": 0
+      },
+      {
+        "time_us": 1796402963776173,
+        "direction": "from_client",
+        "flags": 16,
+        "sequence": 1624256131,
+        "payload_bytes": 0
+      }
+    ],
+    "ns": [
+      {
+        "time_us": 1796402353642676,
+        "direction": "from_client",
+        "flags": 2,
+        "sequence": 913634581,
+        "payload_bytes": 0
+      },
+      {
+        "time_us": 1796402353642698,
+        "direction": "from_server",
+        "flags": 18,
+        "sequence": 3843809018,
+        "payload_bytes": 0
+      },
+      {
+        "time_us": 1796402353642716,
+        "direction": "from_client",
+        "flags": 16,
+        "sequence": 913634582,
+        "payload_bytes": 0
+      },
+      {
+        "time_us": 1796402353643000,
+        "direction": "from_client",
+        "flags": 24,
+        "sequence": 913634582,
+        "payload_bytes": 12
+      },
+      {
+        "time_us": 1796402353643016,
+        "direction": "from_server",
+        "flags": 16,
+        "sequence": 3843809019,
+        "payload_bytes": 0
+      },
+      {
+        "time_us": 1796402353701324,
+        "direction": "from_server",
+        "flags": 24,
+        "sequence": 3843809019,
+        "payload_bytes": 8
+      },
+      {
+        "time_us": 1796402353701413,
+        "direction": "from_client",
+        "flags": 16,
+        "sequence": 913634594,
+        "payload_bytes": 0
+      },
+      {
+        "time_us": 1796402353701783,
+        "direction": "from_client",
+        "flags": 24,
+        "sequence": 913634594,
+        "payload_bytes": 72
+      },
+      {
+        "time_us": 1796402353701838,
+        "direction": "from_server",
+        "flags": 16,
+        "sequence": 3843809027,
+        "payload_bytes": 0
+      },
+      {
+        "time_us": 1796402353721694,
+        "direction": "from_server",
+        "flags": 24,
+        "sequence": 3843809027,
+        "payload_bytes": 34
+      },
+      {
+        "time_us": 1796402353732208,
+        "direction": "from_server",
+        "flags": 24,
+        "sequence": 3843809061,
+        "payload_bytes": 302
+      },
+      {
+        "time_us": 1796402353732571,
+        "direction": "from_client",
+        "flags": 16,
+        "sequence": 913634666,
+        "payload_bytes": 0
+      },
+      {
+        "time_us": 1796402353732633,
+        "direction": "from_client",
+        "flags": 24,
+        "sequence": 913634666,
+        "payload_bytes": 22
+      },
+      {
+        "time_us": 1796402353737005,
+        "direction": "from_server",
+        "flags": 24,
+        "sequence": 3843809363,
+        "payload_bytes": 47
+      },
+      {
+        "time_us": 1796402353777429,
+        "direction": "from_client",
+        "flags": 16,
+        "sequence": 913634688,
+        "payload_bytes": 0
+      },
+      {
+        "time_us": 1796402963744069,
+        "direction": "from_client",
+        "flags": 24,
+        "sequence": 913634688,
+        "payload_bytes": 22
+      },
+      {
+        "time_us": 1796402963754606,
+        "direction": "from_server",
+        "flags": 24,
+        "sequence": 3843809410,
+        "payload_bytes": 22
+      },
+      {
+        "time_us": 1796402963754656,
+        "direction": "from_client",
+        "flags": 16,
+        "sequence": 913634710,
+        "payload_bytes": 0
+      },
+      {
+        "time_us": 1796402963755027,
+        "direction": "from_client",
+        "flags": 17,
+        "sequence": 913634710,
+        "payload_bytes": 0
+      },
+      {
+        "time_us": 1796402963776115,
+        "direction": "from_server",
+        "flags": 17,
+        "sequence": 3843809432,
+        "payload_bytes": 0
+      },
+      {
+        "time_us": 1796402963776159,
+        "direction": "from_client",
+        "flags": 16,
+        "sequence": 913634711,
+        "payload_bytes": 0
+      }
+    ]
+  },
+  "idle_start_us": 1796402353737420,
+  "host_control_packets": 0,
+  "paired_application_bytes_equal_before_redaction": true,
+  "links": {
+    "guest": "10.0.2.2 to 10.0.2.15:5500",
+    "ns": "127.0.0.1 to 127.0.0.1:16340",
+    "client_port": 35940
+  }
+}

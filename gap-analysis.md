@@ -1,6 +1,6 @@
 # Hotline 1.9 protocol documentation gap analysis
 
-Reviewed on 2026-11-25: the corrected protocol guide, compatibility matrix and
+Reviewed on 2026-12-04: the corrected protocol guide, compatibility matrix and
 correction map. This register tracks gaps in the specification after the
 validity-ledger corrections. It does not reopen corrected findings or claim to
 resolve the remaining unknowns.
@@ -891,7 +891,15 @@ silently made normative by being listed as a question.
   remainsopen through135secondwindow thenclientfirstFIN. SixO302 carryonly103,
   no301, T46rosteronlyO; UID-to-socket labels remainunproved.
   Nativeclock/uniquewakecause/configuration/onlineidle>600 and
-  broaderroom/transfercleanup remainopen.
+  broaderroom/transfercleanup remainopen. On 4 December 2026 a single
+  authenticated online session idled for 610.006452 host monotonic seconds
+  after confirming its own roster entry. The client sampled the start
+  immediately before logging idle-start and sampled elapsed time immediately
+  before logging idle-window-complete. The separately sampled event timestamps
+  span 610.006461 seconds. Request 500 then succeeded on the same connection.
+  Both packet views show the client sending the first FIN. This supplies a
+  lower bound for that profile. The native clock, timer reset conditions,
+  configuration effects, and room and transfer cleanup remain open.
 - **Evidence:** [Native transport
   corpus](evidence/gap-remediation/2026-11-12/native-transport-01/manifest.json);
   [Captured boundaries and
@@ -913,7 +921,9 @@ silently made normative by being listed as a question.
   [Paired liveness packet
   corpus](evidence/gap-remediation/2026-11-14/native-liveness-01/manifest.json);
   [Selected-request and partial-input
-  timing](docs/protocol/session-transport-contracts.md#captured-selected-request-and-partial-input-timing)
+  timing](docs/protocol/session-transport-contracts.md#captured-selected-request-and-partial-input-timing);
+  [Single online session idle for 610
+  seconds](evidence/gap-remediation/2026-12-04/native-online-idle-01/README.md)
 - **Closure:** Not closed: the remaining unchanged acceptance requirements are
   explicitly retained above.
 
