@@ -893,11 +893,13 @@ silently made normative by being listed as a question.
   Nativeclock/uniquewakecause/configuration/onlineidle>600 and
   broaderroom/transfercleanup remainopen. On 4 December 2026 a single
   authenticated online session idled for 610.006452 host monotonic seconds
-  after confirming its own roster entry. Request 500 then succeeded on the
-  same connection. Both packet views show the client sending the first FIN.
-  This supplies a lower bound for that profile. The native clock, timer reset
-  conditions, configuration effects, and room and transfer cleanup remain
-  open.
+  after confirming its own roster entry. The client sampled the start
+  immediately before logging idle-start and sampled elapsed time immediately
+  before logging idle-window-complete. The separately sampled event timestamps
+  span 610.006461 seconds. Request 500 then succeeded on the same connection.
+  Both packet views show the client sending the first FIN. This supplies a
+  lower bound for that profile. The native clock, timer reset conditions,
+  configuration effects, and room and transfer cleanup remain open.
 - **Evidence:** [Native transport
   corpus](evidence/gap-remediation/2026-11-12/native-transport-01/manifest.json);
   [Captured boundaries and
