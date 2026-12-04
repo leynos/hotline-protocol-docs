@@ -211,6 +211,35 @@ run both original inputs and falsified copies through those recipes. The
 immutable corpus files, including both verifier programs, retain their recorded
 checksums.
 
+The [audit snapshot guide](../evidence/protocol-gap-analysis/README.md) maps
+the archived inputs for revisions 103 and 110 to their source documents.
+
+The [GAP-016 register entry](../gap-analysis.md#gap-016) is still under
+investigation. Its login corpus covers four version-field encodings for the
+same account. From the repository root, run the same maintained verifier as
+`make evidence-verify`:
+
+```sh
+python3 scripts/verify_login_version.py
+```
+
+The working verifier calls `scripts/login_version_wire.py` to compare the
+supplied corpus offline. `login_credentials` checks the planned request and
+selects the account fields for cross-case comparison. `check_reply` checks the
+reply's transaction and fields. `connection` obtains the endpoints and time that
+`check_streams` uses to select the two packet views. `check_response` compares
+the driver prefix and recorded tail, and `check_agreement` decodes the unread
+frame. A failed comparison calls `require` with the name of the failed guard.
+
+The [capture-time verifier][login-original] records the implementation that ran
+when the four cases were collected. The tests in
+`tests/test_login_version_capture_verifier.py` pass disposable corpus copies to
+the working verifier, use `tests/login_version_capture_support.py` to alter
+their records and require falsified copies to fail. The expected exit code and
+normalized output digest are in `tests/goldens/verifiers.json`.
+
+[login-original]: https://github.com/leynos/hotline-protocol-docs/blob/1682c2788fc997b4d327241fd25bec894a2cde95/evidence/gap-remediation/2026-11-24/login-version-presence-01/verify.py
+
 `make all` runs its evidence gates only when `evidence/` is present, and its
 curation gate only when `evidence/curation.json` exists. One target is known
 red by design (decision D18). `make evidence-verify-known-red` is expected to
@@ -560,10 +589,17 @@ Every `.py` file under `evidence/` is named by hashes that were recorded when
 it was captured: in the corpus's `SHA256SUMS`, in manifests and reports, and in
 constants held by the verifiers. `scripts/pinned-evidence.json` (schema version
 one) names, for each of those files, the `commit` whose copy carries the
-recorded hash. All of them were added by the import commits `7e85eae` and
-`efea44a`. The recorded hashes are unchanged and remain true statements about
-the bytes at that commit, so a file may gain docstrings without any record
-being rewritten.
+recorded hash. The initial pins name the import commits `7e85eae` and
+`efea44a`. The GAP-016 capture added the
+[login verifier at commit `1682c278`][login-original]. Each recorded digest
+describes the bytes at its named commit, so the retained file may gain
+docstrings without rewriting the capture record.
+
+The exact-file entry in `.codescene/code-health-rules.json` gives
+`Complex Method` and `Large Method` zero weight for that historical login
+verifier. Its recorded digest identifies the implementation used at capture
+time. The maintained replay and wire checks under `scripts/` use the normal
+CodeScene rules.
 
 Four pieces use the record:
 
