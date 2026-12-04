@@ -312,6 +312,33 @@ expand the rules in AGENTS.md into a procedure.
 The register is changed only by the audit. AGENTS.md forbids adding, removing,
 re-statusing or re-wording a gap as a side effect of other work.
 
+### Citing framing limits for GAP-011
+
+Name the implementation, the unit being counted and the boundary covered by the
+evidence. For example, the native server writes 512 KiB to its receive limit at
+startup. Its reader compares each frame's two size words against the current
+global receive limit. A physical payload of 512 KiB passed in the retained
+capture. The 2 MiB value belongs to the program image before startup. The
+[native trace][native-limit] and [framing observations][native-frames]
+establish neither a maximum reassembled transaction size nor a budget shared by
+simultaneous transactions.
+
+For the documented mxd revision, the [codec and fixture record][mxd-limits]
+gives inclusive limits of 32 KiB of physical payload and 1 MiB of logical
+payload. It also records checked length arithmetic and the configured memory
+budgets. A budget set in code and a maximum measured across connections are
+different claims. Cite the former as mxd configuration.
+
+[GAP-011][gap-011-register] remains Investigating. The retained records leave
+open whether the native limit changes after startup, how much partial data the
+server keeps across transactions and for how long, and whether the configured
+mxd budget is enforced across concurrent connections.
+
+[native-limit]: protocol/receive-limit-origin.md
+[native-frames]: protocol/session-transport-contracts.md#captured-framing-and-reassembly-boundaries
+[mxd-limits]: mxd/corrections.md#framing-limits-correction
+[gap-011-register]: ../gap-analysis.md#gap-011
+
 ### Status notes and record notes
 
 Decision D4 governs a statement that the register has since overtaken. Stale
