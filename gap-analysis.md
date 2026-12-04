@@ -1567,7 +1567,13 @@ silently made normative by being listed as a question.
   wire-identical empty strings/zero-length values, raw NUL, complemented
   credential bytes and numeric zero. Independent review accepts its
   source/native distinctions and five explicit remaining fixture groups; this
-  is not all-field four-case coverage.
+  is not all-field four-case coverage. Four same-account login captures
+  returned the same server version and field 161. Empty and omitted room-chat
+  text delivered the same sender prefix to the same two recipients. Nine reads
+  distinguished the missing-article outcome from six successful reads of
+  article 1. Nine root posts produced nine independently readable articles.
+  One- and two-byte news zero values and the other field-specific cases listed
+  in the presence registry still lack observations.
 - **Evidence:** [Error outcomes](docs/protocol/error-outcomes.md); [Folder
   descriptor](docs/files-and-transfers/transfer-contracts.md#folder-item-descriptor-bytes);
   [Identified client source](docs/peers/identified-client-source.md); [Native
@@ -1600,7 +1606,9 @@ silently made normative by being listed as a question.
   evidence](docs/native-evidence/native-settings-transition-witness.md);
   [Captured missing-target 303
   error](docs/native-evidence/native-rate304-sequence.md); [Per-field presence
-  and default contract](docs/presence-and-messaging/presence-defaults.md)
+  and default contract](docs/presence-and-messaging/presence-defaults.md);
+  [Recorded login, room chat, article read and root post
+  outcomes](docs/presence-and-messaging/presence-defaults.md#other-core-requests-and-generated-fields)
 - **Closure:** Not closed: remaining acceptance evidence is listed above.
 
 ### GAP-018

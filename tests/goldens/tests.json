@@ -1,6 +1,34 @@
 {
   "schema_version": 1,
   "records": {
+    "test_news_post_presence.test_post_matrix_preserves_reference_and_brackets_each_post": {
+      "outcome": "ok",
+      "detail": ""
+    },
+    "test_news_post_presence.test_post_plan_targets_isolated_control_and_names_gap": {
+      "outcome": "ok",
+      "detail": ""
+    },
+    "test_news_read_presence.test_matrix_changes_only_the_named_field": {
+      "outcome": "ok",
+      "detail": ""
+    },
+    "test_news_read_presence.test_read_plan_targets_isolated_control_and_names_gap": {
+      "outcome": "ok",
+      "detail": ""
+    },
+    "test_news_read_presence.test_article_read_requires_a_listed_parent": {
+      "outcome": "ok",
+      "detail": ""
+    },
+    "test_login_version_presence.test_control_target_is_the_namespace_local_server_forward": {
+      "outcome": "ok",
+      "detail": ""
+    },
+    "test_login_version_presence.test_version_lengths_are_explicit_and_other_login_fields_match": {
+      "outcome": "ok",
+      "detail": ""
+    },
     "test_account_attribute.AccountAttributeEvidenceTests.test_frozen_oracle_and_stored_records_verify": {
       "outcome": "ok",
       "detail": ""
