@@ -1,0 +1,53 @@
+{
+  "emulator": {
+    "pid": 650918,
+    "start_ticks": 27574923,
+    "netns_inode": 4026532497,
+    "working_inode": 10908034,
+    "guest_inode": 11150536,
+    "guest_fd": 16,
+    "before": "2026-12-04T16:39:04.814314+00:00",
+    "after": "2026-12-04T16:49:25.415160+00:00"
+  },
+  "ns": {
+    "pid": 652956,
+    "start_ticks": 27575310,
+    "netns_inode": 4026532497,
+    "inode": 11143922,
+    "fd": 5,
+    "before": "2026-12-04T16:39:05.337458+00:00",
+    "after": "2026-12-04T16:49:26.251800+00:00",
+    "tcpdump": [
+      "21 packets captured",
+      "42 packets received by filter",
+      "0 packets dropped by kernel"
+    ]
+  },
+  "host": {
+    "pid": 635897,
+    "start_ticks": 27572237,
+    "netns_inode": 4026531840,
+    "inode": 11139093,
+    "fd": 5,
+    "before": "2026-12-04T16:39:05.054450+00:00",
+    "after": "2026-12-04T16:49:25.843130+00:00",
+    "tcpdump": [
+      "0 packets captured",
+      "0 packets received by filter",
+      "0 packets dropped by kernel"
+    ]
+  },
+  "executable": {
+    "installed_path": "/Hotline19/HLserver19",
+    "catalogue_id": 11183,
+    "both_forks_matched_reference_before_and_after": true
+  },
+  "cleanup_verified_utc": "2026-12-04T16:50:06Z",
+  "case_exit": [
+    "ActiveState=active",
+    "SubState=exited",
+    "Result=success",
+    "ExecMainStatus=0"
+  ],
+  "capture_deadline_utc": "2026-12-04T16:51:01Z"
+}
