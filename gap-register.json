@@ -2,9 +2,9 @@
   "schema_version": 1,
   "title": "Hotline 1.9 protocol documentation gap register",
   "audited_at_utc": "2026-11-12T12:55:29.155796+00:00",
-  "last_updated": "2026-11-25",
-  "source_manifest": "evidence/protocol-gap-analysis/2026-11-25/revision-116/manifest.json",
-  "source_sections": "evidence/protocol-gap-analysis/2026-11-25/revision-116/sections.json",
+  "last_updated": "2026-12-04",
+  "source_manifest": "evidence/protocol-gap-analysis/2026-12-04/revision-121/manifest.json",
+  "source_sections": "evidence/protocol-gap-analysis/2026-12-04/revision-121/sections.json",
   "validity_ledger": "docs/baseline-validity-ledger.md",
   "binary_sha256": "ad7040db4eb67aef1308d915d80305dc96b4aa437a5b3654ea9bb76ab2e4cd1b",
   "method": "Revision 116 integrates the GAP-031 label observations with the combined register in revision 115. Revision 109 integrates the GAP-031 label observations from revision 101 with the combined register from revision 108. Revision 101 records the GAP-031 Classic editor label locations. Revision 115 integrates the GAP-026 reader inventory with the combined register in revision 114. Revision 108 integrates the GAP-026 observations from revision 100 with the combined register from revision 107. Revision 100 records the GAP-026 field 161 reader inventory and startup object trace. Revision 114 integrates the GAP-016 fixture-group correction with the GAP-011 status link audited in revision 113. Revision 107 integrates the five GAP-016 fixture groups recorded in revision 99 with the GAP-011 stopped-disk observations in revision 104. Revision 104 records the post-session GAP-011 preferences file. Revision 98 records the GAP-011 startup preferences trace. The status and closure criteria are unchanged. Revision 97 follows the addition of the HOPE extensions document to the peers set, with a source corpus for it. The document is a reading of SynHX and GtkHx source and of published descriptions; it records no observed result and is cited by no gap. The peers overview, the contents page and the generated evidence index of the peers set list it. Every other section corresponds by position to its predecessor in revision 96. No gap, question, status or closure criterion changed. Revision 96 follows the end of the script migration. Record notes beside quoted commands no longer say that a script is held at earlier lint rules: they say that the script and its test meet the repository standard, where the test now lives, and that the quoted command may no longer run as written. The recreation guide describes the identity that a new capture records. No heading or anchor changed, so each section corresponds by position to its predecessor in revision 95. No gap, question, status or closure criterion changed. Revision 95 follows the style pass. Every table gained a caption; headings were put in sentence case by changing letter case only, so every anchor is unchanged; each document gained one cross-reference to its set overview and the glossary; dated records gained notes beside quoted commands that no longer run as written; the ledger of remaining work summarizes the operator packets; and links to the capture toolset point at its current commit. Each section corresponds by position to its predecessor in revision 94. No gap, question, status or closure criterion changed. Revision 94 follows the reconciliation pass. Statements that contradicted the register keep their wording and gain a dated status note beneath them; two working records gain a record note; loose uses of the SynHX family name say which program or class of peer is meant; general toolset set-up guidance is replaced by links to the toolset's guides, with project-specific facts kept. No heading or anchor changed, so each section corresponds by position to its predecessor in revision 93. No gap, question, status or closure criterion changed. Revision 93 follows the consolidation of the eight mxd notes into six documents under docs/mxd/. Every claim of the old notes was inventoried and lands once in the new set; where the notes disagreed, both statements are kept and marked Unreconciled. Each old section maps to the new section that holds most of its content, which the gap sources follow; every new section that took content from an old section inherits that section's review coverage, so the number of reviewed sections rises with the finer structure. No gap, question, status or closure criterion changed. Revision 92 follows the move of the documents into sets under docs/. Each document keeps its file name and headings; only the targets of relative links changed, and prose was rewrapped where a link grew longer, so each section corresponds to the same section at its new path. Revision 91 follows the publication of the general capture toolset. The only change to the input documents is that their thirteen links to that toolset's guides became commit permalinks; no heading or anchor changed, so each section corresponds by position to its predecessor in revision 90. Revision 90 follows the move of the evidence into the documentation repository. It preserves all 87 original closure criteria and every prior question and status string. The 102 input documents were reflowed to 80 columns, corrected to Oxford spelling and had their evidence links pointed at the in-repository evidence tree; no heading or anchor changed, so each section corresponds by position to its predecessor in revision 89. No new native protocol observation or gap closure; mxd validation stays held.",
@@ -1948,7 +1948,7 @@
           "heading": "Native 1.9 access bitmap: per-bit evidence index",
           "level": 1,
           "line_start": 1,
-          "line_end": 119,
+          "line_end": 129,
           "anchor": "native-19-access-bitmap-per-bit-evidence-index"
         }
       ],
@@ -10468,7 +10468,7 @@
       "heading": "Bitmap numbering and known uses",
       "level": 2,
       "line_start": 14,
-      "line_end": 74,
+      "line_end": 76,
       "anchor": "bitmap-numbering-and-known-uses",
       "review": "Reviewed",
       "direct_gap_ids": [
@@ -10484,8 +10484,8 @@
       "path": "docs/accounts-and-privileges/privilege-contracts.md",
       "heading": "Operation-specific composition",
       "level": 2,
-      "line_start": 75,
-      "line_end": 99,
+      "line_start": 77,
+      "line_end": 101,
       "anchor": "operation-specific-composition",
       "review": "Reviewed",
       "direct_gap_ids": [
@@ -10501,8 +10501,8 @@
       "path": "docs/accounts-and-privileges/privilege-contracts.md",
       "heading": "Account creation, update and batch rules",
       "level": 2,
-      "line_start": 100,
-      "line_end": 143,
+      "line_start": 102,
+      "line_end": 145,
       "anchor": "account-creation-update-and-batch-rules",
       "review": "Reviewed",
       "direct_gap_ids": [
@@ -10522,8 +10522,8 @@
       "path": "docs/accounts-and-privileges/privilege-contracts.md",
       "heading": "Remaining acceptance evidence",
       "level": 2,
-      "line_start": 144,
-      "line_end": 171,
+      "line_start": 146,
+      "line_end": 173,
       "anchor": "remaining-acceptance-evidence",
       "review": "Reviewed",
       "direct_gap_ids": [
@@ -16765,7 +16765,7 @@
       "heading": "Native 1.9 access bitmap: per-bit evidence index",
       "level": 1,
       "line_start": 1,
-      "line_end": 119,
+      "line_end": 129,
       "anchor": "native-19-access-bitmap-per-bit-evidence-index",
       "review": "Reviewed",
       "direct_gap_ids": [

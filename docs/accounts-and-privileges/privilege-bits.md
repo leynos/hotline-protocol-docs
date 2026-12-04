@@ -91,9 +91,19 @@ status, and the evidence key for each bit._
 All 64 submitted single-bit values matched native 352 readback after 353. This
 demonstrates **preservation in that measured account-record path**; it does not
 establish a permission meaning, an ignored-bit rule, or a safe grant policy.
-Positions 12–13, 18–19 and 41–63 remain **unknown**. No bit is positively
-classified reserved or ignored. Bit 19 is not this build’s private-message send
-gate; source-observed bit 40 serves that operation.
+Native use remains **unknown** for 27 positions: 12–13, 18–19 and 41–63.
+
+Pages 40–42 of [the Hotsprings 1.9 specification][published] list privileges
+from bit 0 through bit 37. It names four of the positions whose native use
+remains unknown. Page 40 assigns bit 12 to closing chat and bit 13 to appearing
+in the list. Page 41 assigns bit 18 to changing one's own password and bit 19
+to sending a private message. The inspected native handler for request 108
+checks bit 40 to send a private message. The specification gives no entries for
+bits 38–63. Native source identifies uses for bits 38–40, and the account walk
+establishes readback for bits 41–63. Neither source classifies the latter
+positions as reserved or ignored.
+
+[published]: https://github.com/jhalter/mobius/blob/472ec3556a66530e7d2255f75ced81cbbf3a1c74/docs/HLProtocol.pages.pdf
 
 The
 [Classic client label extraction](classic-privilege-discovery.md#bounded-follow-up-of-the-class-data-reference)
