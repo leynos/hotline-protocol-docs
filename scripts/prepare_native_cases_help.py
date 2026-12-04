@@ -31,7 +31,15 @@ def show_help(description: str | None) -> typ.NoReturn:
     parser.add_argument("--runtime-record", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--original-agreement", type=Path)
-    parser.add_argument("--article-parent", type=int, default=0)
+    parser.add_argument(
+        "--article-parent",
+        type=int,
+        default=0,
+        help=(
+            "Parent article ID for news-thread-children and news-thread-grandchild; "
+            "for news-read-presence, a positive article ID from the fixture listing."
+        ),
+    )
     parser.add_argument("--case-name")
     parser.add_argument("--completed-nodes", type=int, default=0)
     parser.add_argument("--category-exists", action="store_true")

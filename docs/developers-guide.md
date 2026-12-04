@@ -211,6 +211,33 @@ run both original inputs and falsified copies through those recipes. The
 immutable corpus files, including both verifier programs, retain their recorded
 checksums.
 
+The GAP-016 presence planners write one JSON plan per case. Supply the runtime
+record for the isolated fixture and a fresh output directory for each suite.
+For article reads, use the positive article ID returned by the category listing
+for that fixture. The read planner uses this ID when it varies field 334 or
+337. When it varies 326, it sends the specified omission, empty value or zero.
+
+```sh
+uv run --group dev python scripts/prepare_native_cases.py login-version-presence \
+  --runtime-record "$runtime_record" --output "$plans/login"
+uv run --group dev python scripts/prepare_native_cases.py news-read-presence \
+  --runtime-record "$runtime_record" --output "$plans/read" --article-parent "$article_id"
+uv run --group dev python scripts/prepare_native_cases.py news-post-presence \
+  --runtime-record "$runtime_record" --output "$plans/post"
+```
+
+In `scripts/prepare_native_cases.py`, the argument check enforces that positive
+ID. For these suites, `build_plan` selects the namespace-local control forward
+at `127.0.0.1:16140` (`ISOLATED_CONTROL_PORT`) and omits the data endpoint.
+`version_presence` in `scripts/native_login_extras_cases.py` builds the four
+login cases. In `scripts/native_news_steps.py`, `read_presence` and
+`post_presence` each build nine cases, and `body_steps` builds the article-read
+steps. The regression tests are `test_login_version_presence.py`,
+`test_news_read_presence.py` and `test_news_post_presence.py` in
+`scripts/tests/`. See the
+[operator workflow](native-evidence/native-capture-workflow.md#reproducing-category-and-threaded-news-fixtures)
+for the capture setup.
+
 The GAP-016 article-read verifier, `news-read-presence-01/verify.py`, checks
 nine retained request 400 captures. The captures cover fields 326, 334 and 337
 with absent, empty and zero encodings. It reads each case's plan and report,

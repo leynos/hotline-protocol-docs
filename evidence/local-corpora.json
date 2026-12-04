@@ -148,6 +148,10 @@
     {
       "path": "evidence/protocol-gap-analysis/2026-12-04/revision-122",
       "reason": "Document the isolated control forward and the three ordinary GAP-016 presence suites."
+    },
+    {
+      "path": "evidence/protocol-gap-analysis/2026-12-04/revision-123",
+      "reason": "Record the scope of the listed article ID in the GAP-016 presence fixtures."
     }
   ]
 }

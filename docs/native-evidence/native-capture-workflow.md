@@ -1310,7 +1310,8 @@ guest port.
 - `login-version-presence` prepares four delayed logins that vary field 160.
 - `news-read-presence --article-parent ID` prepares nine article reads. Use
   a positive article ID from the fixture category's list reply. The option
-  supplies the article to read.
+  supplies field 326 for the field-334 and field-337 cases. The three field-326
+  cases omit that ID or replace it with an empty or zero value.
 - `news-post-presence` prepares nine root posts in the fixture category.
   Each case records the article list before and after the post.
 
