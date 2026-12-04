@@ -316,11 +316,12 @@ re-statusing or re-wording a gap as a side effect of other work.
 
 Name the implementation, the unit being counted and the boundary covered by the
 evidence. For example, the native server writes 512 KiB to its receive limit at
-startup. Its reader compares each frame's two size words against that value.
-Equality passed in the retained capture. The 2 MiB value belongs to the program
-image before startup. The [native trace][native-limit] and
-[framing observations][native-frames] establish neither a maximum reassembled
-transaction size nor a budget shared by simultaneous transactions.
+startup. Its reader compares each frame's two size words against the current
+global receive limit. A physical payload of 512 KiB passed in the retained
+capture. The 2 MiB value belongs to the program image before startup. The
+[native trace][native-limit] and [framing observations][native-frames]
+establish neither a maximum reassembled transaction size nor a budget shared by
+simultaneous transactions.
 
 For the documented mxd revision, the [codec and fixture record][mxd-limits]
 gives inclusive limits of 32 KiB of physical payload and 1 MiB of logical
