@@ -100,6 +100,14 @@ metadata.
 
 ### Move and alias distinctions
 
+Page 18 of the published 1.9 specification lists the same three request fields
+for move (208) and make alias (209), namely file name 201, file path 202 and
+new path
+212. Neither reply lists a result field. For a move, the specification places
+the source and destination on the same server. The native implementation also
+checks the volume, as described below.
+[Published request tables, p. 18][file-requests]
+
 Move handler 208 resolves source 201/202 and destination directory 212, then
 calls `1002c130`. That helper rejects a different volume reference, verifies
 the destination is a directory and calls `FSpCatMove`. It does not implement a
@@ -570,3 +578,5 @@ not turn those missing positive observations into absence, complete Trash
 persistence or restart-durability claims.
 
 [moves]: ../../evidence/gap-remediation/2026-11-13/native-move-01/manifest.json
+
+[file-requests]: https://github.com/jhalter/mobius/blob/472ec3556a66530e7d2255f75ced81cbbf3a1c74/docs/HLProtocol.pages.pdf
