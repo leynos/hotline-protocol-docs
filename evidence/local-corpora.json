@@ -100,6 +100,14 @@
     {
       "path": "evidence/protocol-gap-analysis/2026-11-25/revision-116",
       "reason": "Integrate the GAP-031 label observations in revision 109 with the register from revision 115."
+    },
+    {
+      "path": "evidence/gap-remediation/2026-12-04/shx-cap-dates-01",
+      "reason": "Offline shx date conversion and CAP metadata readback from the identified historical client."
+    },
+    {
+      "path": "evidence/protocol-gap-analysis/2026-12-04/revision-124",
+      "reason": "Document how the identified shx client stores and converts INFO date words."
     }
   ]
 }

@@ -13,6 +13,12 @@ This document belongs to the [Hotline 1.9 wire protocol](README.md) set; the
 
 ## Byte grammar, units and range
 
+The published specification assigns the same eight-byte layout to file dates
+208 and 209 (page 35), the packed article-list timestamp (page 37) and the
+article date 330 (page 38). It labels the three parts year, milliseconds and
+seconds. Those field descriptions give neither a timezone nor a rule for adding
+an offset. [Hotsprings Hotline Network Protocol 1.9][hotsprings-dates].
+
 The retained [builder `10058070`][file-builder] writes exactly eight bytes:
 
 | Offset | Width | Source-derived output                                                  |
@@ -61,6 +67,47 @@ comparison needs a separately measured timezone basis.
 _Table 2: Producers and consumers of the eight-byte date fields, with the
 evidence for each._
 
+The identified shx 0.1.48 download reader supplies a consumer for INFO dates.
+With HFS support enabled, it takes the four bytes at offsets 56 and 64, the
+seconds portion of each eight-byte date. It converts each to a big-endian Apple
+header date by subtracting 3,029,529,600 modulo 2³². The year and milliseconds
+at offsets 52/54 and 60/62 do not enter that calculation. This describes the
+file download reader for this client profile.
+[Download reader][shx-download-dates] and [conversion macro][shx-header-time].
+
+On upload, the same shx profile reads its stored creation and modification
+times and adds the offset back into the two INFO seconds slots. The upload
+template sets both year words to 1904 and both millisecond words to zero.
+[Upload writer][shx-upload-dates].
+
+An isolated build of the two conversion macros produced the words below.
+Converting each result back with the upload macro recovered its original input.
+The word immediately before the header epoch maps to all ones, and the epoch
+itself maps to zero.
+
+| Input Mac seconds | Output header seconds |
+| ----------------- | --------------------- |
+| `00000000`        | `4b6d0c00`            |
+| `7fffffff`        | `cb6d0bff`            |
+| `80000000`        | `cb6d0c00`            |
+| `b492f3ff`        | `ffffffff`            |
+| `b492f400`        | `00000000`            |
+| `fffffffe`        | `4b6d0bfe`            |
+| `ffffffff`        | `4b6d0bff`            |
+
+_Table 3: shx HFS macro outputs for seven input words._
+
+The file metadata adds an exception at the header epoch. In the shx CAP
+metadata reader, a zero creation or modification word triggers a fallback to
+the local file's modification time. This applies to each word independently. An
+offline run of the pinned CAP writer and reader fixed the local file's
+modification time at Unix second 946,684,842 (header second 42). A stored pair
+of `ffffffff/00000001` read back unchanged. The pairs `0/1`, `1/0` and `0/0`
+read back as `42/1`, `1/42` and `42/42` respectively. Thus a wire date at
+header second zero can change on a later upload even though the two conversion
+macros round-trip the word. [CAP reader and fallback][shx-cap-reader] and
+[offline reproduction][shx-date-replay].
+
 Board request 103 formats a human-readable `From` line using a separate
 date/time path; it does not emit one of these eight-byte date fields. GUI log
 seconds and the request limiter likewise make separate `GetDateTime` calls;
@@ -83,7 +130,7 @@ clock is outside this document's authority.
 | Signed edge and wrap              | Under a separately approved disposable clock/catalogue arrangement, compare `7fffffff`, `80000000`, `fffffffe`, `ffffffff` and the next tick for 206/INFO and native-created 321/330. Retain full eight bytes, guest date display, clock-setting and timezone receipts, stored words and output/status. If the OS refuses or normalizes a value, record that boundary rather than claim native wrap.                                           |
 | Timezone                          | Repeat one ordinary-file and one article comparison in two independently recorded guest timezone configurations while holding the intended instant and catalogue words explicit. Compare raw seconds and rendered dates; a displayed hour alone cannot establish the offset used by the server. This is separate from the source-level fixed-1904 byte grammar.                                                                                |
 
-_Table 3: Future controlled fixtures for the open date questions, with their
+_Table 4: Future controlled fixtures for the open date questions, with their
 decisive comparisons and stop rules._
 
 GAP-020 remains open for native timezone, nonzero millisecond/other-year
@@ -101,3 +148,14 @@ dates. No mxd date-policy conclusion is made here.
 [news-read]: ../../evidence/gap-remediation/2026-11-13/native-news-01/oracle-queries/NW-D-10005ac0.c
 [apple-time]: https://leopard-adc.pepas.com/documentation/mac/OSUtilities/OSUtilities-105.html
 [apple-file]: https://leopard-adc.pepas.com/documentation/Carbon/Reference/File_Manager/Reference/reference.html
+
+[hotsprings-dates]: https://github.com/jhalter/mobius/blob/472ec3556a66530e7d2255f75ced81cbbf3a1c74/docs/HLProtocol.pages.pdf
+
+[shx-download-dates]: https://github.com/leynos/synhx-client/blob/adb1bf8c8cb12f7eb2fa2c01673295a6312f262b/hx_commands.c#L4326-L4336
+[shx-header-time]: https://github.com/leynos/synhx-client/blob/adb1bf8c8cb12f7eb2fa2c01673295a6312f262b/hfs.h#L13-L26
+
+[shx-upload-dates]: https://github.com/leynos/synhx-client/blob/adb1bf8c8cb12f7eb2fa2c01673295a6312f262b/hx_commands.c#L4452-L4468
+
+[shx-cap-reader]: https://github.com/leynos/synhx-client/blob/adb1bf8c8cb12f7eb2fa2c01673295a6312f262b/hfs.c#L341-L426
+
+[shx-date-replay]: ../../evidence/gap-remediation/2026-12-04/shx-cap-dates-01/README.md

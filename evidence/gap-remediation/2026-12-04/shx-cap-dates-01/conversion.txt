@@ -1,0 +1,7 @@
+00000000 4b6d0c00 00000000
+7fffffff cb6d0bff 7fffffff
+80000000 cb6d0c00 80000000
+b492f3ff ffffffff b492f3ff
+b492f400 00000000 b492f400
+fffffffe 4b6d0bfe fffffffe
+ffffffff 4b6d0bff ffffffff
