@@ -346,7 +346,7 @@ This captures position-based processing, including repeated and unknown IDs.
 | 105          | Complemented new login, copied up to 32 bytes; presence also distinguishes update from deletion         |
 | 106          | Encoded password, copied up to 32 bytes; one NUL preserves up to 31 old bytes only when 101 is nonempty |
 | 110          | Eight-byte access bitmap copied into the cleared replacement record                                     |
-| 111          | Opaque attribute, copied up to 64 bytes; human meaning remains unresolved                               |
+| 111          | User Alias, copied up to 64 bytes. Its effect on account lookup remains unknown.                        |
 
 _Table 7: Input rule for each nested field of a request 349 account record._
 
@@ -431,8 +431,8 @@ Trash. A separate publisher corroborates them and is removed with wire
 controls. No restart/power-loss or arbitrary write-failure guarantee is
 inferred. This closes GAP-078's original batch framing/permission/default/
 partial-error/mixed-fixture criterion; protected/self-delete remains GAP-072,
-attribute meaning remains GAP-071, and general exception translation remains
-GAP-003.
+native use of User Alias remains GAP-071, and general exception translation
+remains GAP-003.
 
 [batch-accounts]: ../../evidence/gap-remediation/2026-11-13/native-account-batch-01/manifest.json
 
