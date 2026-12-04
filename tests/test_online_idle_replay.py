@@ -3,6 +3,7 @@
 import json
 import shutil
 import subprocess  # ruff: ignore[suspicious-subprocess-import]  # local jq with a fixed argument list
+import typing as typ
 from pathlib import Path
 
 import pytest
@@ -12,19 +13,41 @@ CORPUS = (
     / "evidence/gap-remediation/2026-12-04/native-online-idle-01"
 )
 
+EXPECTED_EXCHANGES = [
+    ("send", 107, 1, None, None),
+    ("receive", 0, 1, 1, 0),
+    ("receive", 354, 1, 0, 0),
+    ("receive", 109, 2, 0, 0),
+    ("send", 300, 2, None, None),
+    ("receive", 0, 2, 1, 0),
+    ("send", 500, 3, None, None),
+    ("receive", 0, 3, 1, 0),
+]
 
-def test_retained_online_idle_observation() -> None:
-    """Both packet projections show 610 seconds of application idle and client FIN."""
+
+def run_replay(source: Path) -> dict[str, typ.Any]:
+    """Run the published filter on a retained or disposable packet projection.
+
+    Returns
+    -------
+    dict[str, Any]
+        Timing and close-order results from both capture views.
+    """
     jq = shutil.which("jq")
     assert jq is not None, "the online idle replay requires jq"
     result = subprocess.run(  # ruff: ignore[subprocess-without-shell-equals-true]  # fixed local argv
-        [jq, "-f", "replay.jq", "observation.json"],
+        [jq, "-f", "replay.jq", str(source)],
         cwd=CORPUS,
         check=True,
         capture_output=True,
         text=True,
     )
-    replay = json.loads(result.stdout)
+    return json.loads(result.stdout)
+
+
+def test_retained_online_idle_observation() -> None:
+    """Both packet projections show 610 seconds of application idle and client FIN."""
+    replay = run_replay(CORPUS / "observation.json")
     assert replay["host_control_packets"] == 0, "the host recorder saw control traffic"
     for view, seconds in (("guest", 610.011416), ("namespace", 610.011436)):
         observed = replay[view]
@@ -51,3 +74,73 @@ def test_retained_online_idle_observation() -> None:
             < observed["final_reply_us"]
             < first_close["time_us"]
         ), f"{view}: the reply must follow the request and precede the first close"
+
+
+def test_guest_server_payload_breaks_only_guest_silence(tmp_path: Path) -> None:
+    """Give the guest's idle server ACK a payload in the copied projection."""
+    observation = json.loads((CORPUS / "observation.json").read_text())
+    idle_start = observation["idle_start_us"]
+    packets = observation["packet_views"]["guest"]
+    final_request = max(
+        row["time_us"]
+        for row in packets
+        if row["direction"] == "from_client" and row["payload_bytes"]
+    )
+    [idle_ack] = [
+        row
+        for row in packets
+        if row["direction"] == "from_server"
+        and idle_start <= row["time_us"] < final_request
+    ]
+    assert idle_ack["payload_bytes"] == 0, "expected the captured idle ACK"
+    idle_ack["payload_bytes"] = 1
+    copied = tmp_path / "server-payload.json"
+    copied.write_text(json.dumps(observation))
+    result = run_replay(copied)
+    assert result["guest"]["idle_server_payload_packets"] == 1, (
+        "idle server data was missed"
+    )
+    assert result["namespace"]["idle_server_payload_packets"] == 0, "namespace changed"
+
+
+def test_second_namespace_syn_changes_only_namespace_count(tmp_path: Path) -> None:
+    """Introduce a second initial SYN in the copied namespace projection."""
+    observation = json.loads((CORPUS / "observation.json").read_text())
+    packets = observation["packet_views"]["ns"]
+    first = packets[0]
+    assert first["flags"] == 2, "expected an initial SYN at connection start"
+    packets.insert(
+        1, {**first, "sequence": first["sequence"] + 1, "time_us": first["time_us"] + 1}
+    )
+    copied = tmp_path / "second-syn.json"
+    copied.write_text(json.dumps(observation))
+    result = run_replay(copied)
+    assert result["namespace"]["single_connection"] is False, (
+        "second initial SYN was missed"
+    )
+    assert result["guest"]["single_connection"] is True, (
+        "guest connection count changed"
+    )
+
+
+def test_transcript_correlates_successful_login_roster_and_liveness() -> None:
+    """Each recorded request receives its successful reply on the online session."""
+    events = json.loads((CORPUS / "observation.json").read_text())["application_events"]
+    exchanges = [
+        (
+            row["name"],
+            row["kind"],
+            row["identifier"],
+            row.get("reply"),
+            row.get("error"),
+        )
+        for row in events
+        if row["name"] in {"send", "receive"}
+    ]
+    assert exchanges == EXPECTED_EXCHANGES, (
+        "login, online roster or final liveness reply failed to correlate"
+    )
+    [liveness] = [
+        row for row in events if row["name"] == "receive" and row["identifier"] == 3
+    ]
+    assert liveness["body_size"] == 2, "liveness reply body size changed"

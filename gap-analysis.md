@@ -1,6 +1,6 @@
 # Hotline 1.9 protocol documentation gap analysis
 
-Reviewed on 2026-11-25: the corrected protocol guide, compatibility matrix and
+Reviewed on 2026-12-04: the corrected protocol guide, compatibility matrix and
 correction map. This register tracks gaps in the specification after the
 validity-ledger corrections. It does not reopen corrected findings or claim to
 resolve the remaining unknowns.

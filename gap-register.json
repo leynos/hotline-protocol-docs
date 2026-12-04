@@ -2,7 +2,7 @@
   "schema_version": 1,
   "title": "Hotline 1.9 protocol documentation gap register",
   "audited_at_utc": "2026-11-12T12:55:29.155796+00:00",
-  "last_updated": "2026-11-25",
+  "last_updated": "2026-12-04",
   "source_manifest": "evidence/protocol-gap-analysis/2026-11-25/revision-116/manifest.json",
   "source_sections": "evidence/protocol-gap-analysis/2026-11-25/revision-116/sections.json",
   "validity_ledger": "docs/baseline-validity-ledger.md",
