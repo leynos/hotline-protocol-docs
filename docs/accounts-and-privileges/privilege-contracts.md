@@ -19,7 +19,9 @@ they do not implement inherited rights or a universal administrator override.
 Unknown entries below are **unknown**, not declared reserved, rejected or safe
 to clear. The table covers the full 0–63 numbering space. The
 [per-bit evidence index](privilege-bits.md) gives all 64 bitmap values and
-native readback IDs.
+native readback IDs. It also compares the published assignments for bits 12,
+13, 18 and 19 with the native evidence. The published private-message
+assignment is bit 19. The inspected native request-108 handler checks bit 40.
 
 | Bit   | Observed native use                                        | Evidence / condition                                  |
 | ----: | ---------------------------------------------------------- | ----------------------------------------------------- |
@@ -35,7 +37,7 @@ native readback IDs.
 | 9     | Receive chat                                               | 105, `1000fc20`; room-message helper `10004790`       |
 | 10    | Send chat                                                  | 105, `1000fc20`                                       |
 | 11    | Create private chat                                        | 112, `10017f30`                                       |
-| 12–13 | Unknown in this review                                     | No normative open/close-chat interpretation assigned  |
+| 12–13 | Unknown in this review                                     | Account readback; native use unverified               |
 | 14    | Create account                                             | Inline byte-1 mask `0x02` in 350 and batch 349        |
 | 15    | Delete account                                             | Inline byte-1 mask `0x01` in 351 and batch 349        |
 | 16    | Read/enumerate accounts                                    | Inline byte-2 high-bit test in 352 and 348            |

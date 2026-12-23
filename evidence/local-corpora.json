@@ -100,6 +100,10 @@
     {
       "path": "evidence/protocol-gap-analysis/2026-11-25/revision-116",
       "reason": "Integrate the GAP-031 label observations in revision 109 with the register from revision 115."
+    },
+    {
+      "path": "evidence/protocol-gap-analysis/2026-12-04/revision-121",
+      "reason": "Distinguish the Hotsprings privilege assignments from native observed uses for GAP-031."
     }
   ]
 }
