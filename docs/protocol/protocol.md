@@ -347,20 +347,22 @@ specifies case/high-byte/NUL handling, native account-length failures and
 guest permissions with configuration provenance.
 
 **ACK:** on success, the inspected handler writes server version **190** in
-160, unnamed numeric value 161 and server name 162. These additions are not
-gated by client kind or saved client version in this handler. Do not infer that
+160, Community Banner ID 161 and server name 162. These additions are not gated
+by client kind or saved client version in this handler. Do not infer that
 clients of the SynHX family or unknown clients require their omission. Failure
 paths reply with nonzero status and field 100 text; delayed closure can follow.
 The
 [login extras and content sources](../presence-and-messaging/presence-messaging-contracts.md#login-extras-and-configured-content)
-separate field 161's unknown meaning from banner types and server-name
-loading. The [configured login-extra fixtures][login-extra-fixtures] confirm
-that a nonempty 162 is emitted even for absent/zero client version. Empty name
-omits 162; the native configuration destination retains at most 31 bytes,
-including the tested high byte `9a`. A saved name change affects a fresh login;
-no new 161/162 refresh is observed for the existing online/waiting sessions in
-the accepted 20-second sequence. Field 161 stays two zero bytes across these
-name and banner modes, but its purpose remains unresolved.
+describe the native banner fields and server-name loading. The
+[Hotsprings specification][hotsprings-fields] (pages 9 and 34) defines 161 as
+an integer that identifies the banner to retrieve over HTTP. The
+[configured login-extra fixtures][login-extra-fixtures] confirm that a nonempty
+162 is emitted even for absent/zero client version. Empty name omits 162; the
+native configuration destination retains at most 31 bytes, including the tested
+high byte `9a`. A saved name change affects a fresh login; no new 161/162
+refresh is observed for the existing online/waiting sessions in the accepted
+20-second sequence. Field 161 stays two zero bytes across these name and banner
+modes. The fixtures leave its native update rules unresolved.
 
 A [scan of the server image][field161-readers] found one direct load
 overlapping the four-byte field at offset `0x41c` among the displacement-based
@@ -374,6 +376,8 @@ and passes it to startup. The scan found no `addi` instruction with a nonzero
 base register and an immediate from `0x41c` to `0x41f`. Indexed accesses,
 aliases and address calculations in multiple instructions remain unmeasured.
 
+[hotsprings-fields]: https://github.com/jhalter/mobius/blob/472ec3556a66530e7d2255f75ced81cbbf3a1c74/docs/HLProtocol.pages.pdf
+
 [field161-readers]: ../../evidence/gap-remediation/2026-11-24/field161-readers-01/manifest.json
 
 The [pinned Classic client baseline](../peers/classic-native-baseline.md)
@@ -381,7 +385,7 @@ accepted the unchanged two-zero-byte 161, completed 121 and roster 300, and
 received 58 banner bytes. A separate
 [three-case matrix](../peers/classic-field161-matrix.md) reached those stages
 with 161 omitted, one zero byte, or four zero bytes. These finite observations
-do not establish 161's meaning or nonzero values. The
+leave HTTP retrieval and the handling of nonzero identifiers unverified. The
 [one ASCII server-name case](../peers/classic-server-name-162.md) also reaches
 those stages after appending 162=`fixture-native` to the unchanged native login
 ACK. It establishes tolerance of that value, not its UI rendering or a general
@@ -1267,7 +1271,8 @@ These are request/reply operations with permission checks:
 _Table 14: Input fields of account transactions 350 to 353, with the reply
 behaviour of each._
 
-The meaning of extra field **111** is unresolved. The inspected
+Page 32 of the [specification][hotsprings-fields] names field **111** User
+Alias. Its use in native account lookup remains unresolved. The inspected
 [Classic account constructors](../accounts-and-privileges/classic-account-constructors.md)
 omit it; that bounded client trace does not establish a reserved or unused
 field. Account credentials, copy limits and update defaults are now traced in

@@ -43,7 +43,7 @@ Duplicate-field selection is not a general first/last rule (GAP-017).
 | 107 requested name **102** | Missing/empty name prevents early completion even with icon.                                                                                  | `00` is a nonzero byte count, but effective session naming and early-completion outcome for it are unmeasured. Numeric zero is inapplicable to B.                                           | **S+N:** [login presence fixtures](presence-messaging-contracts.md#captured-configured-login-states-and-visibility) show name-only/icon-only and delayed 121.                                                                            |
 | 107 icon **104**           | Missing/empty numeric read yields zero, preventing early completion.                                                                          | `00`, `N0` and `00010000` narrowed to zero have the same early-completion condition.                                                                                                        | **S+N:** [login matrix](../protocol/core-field-schemas.md#login-width-and-feature-condition-matrix), [icon widths](../protocol/native-wire-details.md#captured-tlv-and-scalar-boundaries).                                               |
 | 121/304 name **102**       | Both request `***`; account naming privilege can replace the effective display name. These are session assignments, not sparse account edits. | `00` has length one, so the absent/empty fallback is not source-proven for it; native output unmeasured.                                                                                    | **S+N:** [eight 304 transitions](../native-evidence/native-settings-transition-witness.md) and [settings helper](presence-messaging-contracts.md#settings-and-login-visibility).                                                         |
-| 121/304 icon **104**       | Both replace prior icon with zero.                                                                                                            | `00` and `N0` also store zero; high16 bits are discarded.                                                                                                                                   | **S+N:** native 304 reset and [icon width cases](../protocol/native-wire-details.md#captured-tlv-and-scalar-boundaries). Separate 121 zero-value fixture is unmeasured.                                                                  |
+| 121/304 icon **104**       | Both replace prior icon with zero.                                                                                                            | `00` and `N0` also store zero; high16 bits are discarded.                                                                                                                                   | **S+N:** native 304 reset and [icon width cases](../protocol/native-wire-details.md#captured-tlv-and-scalar-boundaries). The [121 fixtures][delayed-settings] include a two-byte zero.                                                   |
 | 121/304 options **113**    | Both clear PM refusal, invitation refusal and automatic response.                                                                             | `00`/`N0` clear; enabled bits 0/1/2 have separate effects.                                                                                                                                  | **S+N:** [ten 304 cases](../native-evidence/native-settings-witness.md) and [transition witness](../native-evidence/native-settings-transition-witness.md). A 121 full width matrix is unmeasured.                                       |
 | 121/304 auto text **215**  | When auto response is enabled, both choose the fixed 52-byte default; when disabled, saved text length clears.                                | `00` is distinct nonempty input; its resulting feedback is unmeasured.                                                                                                                      | **S+N:** [304 transitions](../native-evidence/native-settings-transition-witness.md) and [two delayed 121 defaults](../native-evidence/native-121-default-witness.md). This is not an encoding policy.                                   |
 
@@ -117,21 +117,60 @@ give the actual variant/recipient contexts. In particular, PM delivery 104,
 refusal feedback 104, console data-only 104 and kick notice 104 cannot share
 one 101/103/113 default table (GAP-044).
 
+Page 44 of the published 1.9 specification describes the agreement sequence as
+login (107), agreement (109), acceptance (121), then roster request (300). For
+server versions below 151 it describes a client sending 304 with name and icon
+before requesting the roster. The ten sessions below exercise the agreement
+sequence on HLserver 1.9. [Published login sequence][login-sequence]
+
+Ten delayed-login sessions exercised request 121 on HLserver 1.9. Each login
+omitted the name and icon in 107 and waited for the agreement. Two controls,
+first and last, set name 102 to `RosterCase`, icon 104 to 7 and options 113 to
+a two-byte zero. Seven intervening sessions changed one input. The explicit
+options-zero session repeated the control bytes. The subject read its own
+packed user record with request 300.
+
+| Input varied in 121 | Encodings compared            | Observed roster result                        |
+| ------------------- | ----------------------------- | --------------------------------------------- |
+| Name 102            | Omitted, empty                | Name `***`, icon 7                            |
+| Icon 104            | Omitted, empty, two-byte zero | Icon 0, name `RosterCase`                     |
+| Options 113         | Omitted, empty, two-byte zero | Colour word `0012`, icon 7, name `RosterCase` |
+
+_Table 5: Roster values returned after the delayed-login settings request._
+
+The controls returned name `RosterCase`, icon 7 and colour word `0012`. Each
+session received an empty success reply to 121 and to a subsequent liveness
+request. A roster read observes the displayed settings. Message refusal,
+invitation refusal and automatic replies require separate recipient
+observations. [Delayed-login settings fixtures][delayed-settings].
+
+In the direct-message capture, request 108 (ID 66) addressed the online peer
+with option 1 and an explicitly empty text field 101. The sender received an
+empty success reply. Both peers then received replies to their control
+requests. Neither recorded a message notification during the following
+two-second quiet check on each connection.
+[Private-message report, actions 127–134][pm-empty].
+
+[pm-empty]: https://github.com/leynos/hotline-protocol-docs/blob/7e85eae6f722b7f8fc918ee4fe00912367b33146/evidence/gap-remediation/2026-11-13/native-pm-01/observe/report.json
+
 ## Explicitly unmeasured cells
 
 Existing native fixtures cover the high-priority credentials, 304 settings, 353
 replacement and bitmap contrasts above; they do **not** constitute a four-case
 matrix for every core field. Finite remaining groups are:
 
-1. 107 password and name with one decoded NUL; 107 version absent/E/zero on
-   the same account; separate 121 `102/104/113` E/zero width controls and
-   one-NUL 215 feedback. 304 one-NUL 102/215 and present one-byte-zero 104/113.
+1. 107 password and name with one decoded NUL, and the same-account 107 version
+   comparisons. For delayed 121, the remaining cases include one-NUL name 102,
+   one-byte-zero icon 104 and options 113, option-specific recipient effects
+   and one-NUL 215 feedback. For 304, they include one-NUL 102/215 and present
+   one-byte-zero 104/113.
 2. 350 create and 353 account-key 105 absent/E/NUL; 351/352 key 105
    absent/E/NUL; 353 name102/attribute111 one-NUL. Nested 349 one-NUL old/new
    key/name and E/zero repeated-value contrasts are not a complete matrix.
-3. 105 text101 one-NUL/zero-byte delivery, 108 text101 and quote214 E/NUL,
-   108 option113/target103 explicit zeros, and 110 reason101 E/NUL with stored
-   option-2 outcome. The exact notification variant must be retained.
+3. Main-chat delivery of empty or omitted 105 text101, and one-NUL delivery;
+   108 text101 with one NUL, quote214 E/NUL, option113/target103 explicit
+   zeros, and 110 reason101 E/NUL with stored option-2 outcome. The exact
+   notification variant must be retained.
 4. 112/113 repeated target103 E/zero/NUL, room114 E/zero per 113–116/120,
    and subject115 one-NUL. Source may predict accessor defaults, while native
    missing-object reply/close and recipient effects are distinct observations.
@@ -144,3 +183,7 @@ matrix for every core field. Finite remaining groups are:
 These groups are the remaining GAP-016 fixture obligation; the source rows
 already state the known effective values. They do not reopen the completed
 GAP-015 wire-width question or prescribe mxd's stricter input policy.
+
+[delayed-settings]: ../../evidence/gap-remediation/2026-12-04/delayed-settings-01/observations.json
+
+[login-sequence]: https://github.com/jhalter/mobius/blob/472ec3556a66530e7d2255f75ced81cbbf3a1c74/docs/HLProtocol.pages.pdf

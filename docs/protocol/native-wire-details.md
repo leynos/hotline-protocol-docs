@@ -69,7 +69,7 @@ rule is the frozen [numeric writer][numeric-writer].
 | 110 in account 350/353 and nested 349 mutations; 348/352 replies and 354 push                                                                                                 | `A8`: eight MSB-first bitmap bytes, effective bit positions 0–63                                                                                                         | In 353 an absent/empty value gives eight zeros; short values zero-fill, and nine bytes truncate to eight. The [six native width controls](bitmap-boundaries.md#field-110-presence-and-width) prove lengths 0/1/7/8/9; [batch handler 10015500](../../evidence/hotline-server-1.9/queries/D-10015500.c) also copies nested 110 into eight cleared bytes. [348 builder 10015160](../../evidence/hotline-server-1.9/queries/D-10015160.c) emits exactly eight nested bytes, as 352/354 do; this is not `N` or a scalar integer.                                |
 | 107 in transfer replies and request 214                                                                                                                                       | Generated references are four BE bytes; 214 copies at most four input bytes into a zero-initialized word                                                                 | Absent/zero skips cleanup. Short input zero-fills and overlong input is capped at four by [request 214's reader](../files-and-transfers/transfer-contracts.md#reference-allocation-and-request-214); its ACK does not establish a match. Do not apply the generic three-byte-to-zero rule to this direct-copy path.                                                                                                                                                                                                                                         |
 | 204 transfer option in 202/203/210/213; 108 size in 203/213; 220 item count in 213                                                                                            | Each is an outer `N` input with unsigned accessor range `0..ffffffff`; options 2 for download preview and 1 for upload resume are handler-specific, not global bit flags | Absent/empty/three bytes yield zero; overlong input uses its first four. Frozen [download 202](../../evidence/hotline-server-1.9/queries/D-100121a0.c), [upload 203](../../evidence/hotline-server-1.9/queries/D-100130f0.c) and [folder upload 213](../../evidence/hotline-server-1.9/queries/D-10013930.c) handlers call the numeric reader for these IDs. Field 203 resume data is a separate `RFLT` byte record, not a scalar.                                                                                                                          |
-| 160/161 in successful 107 ACK, 154 in agreement 109, and 152 in conditional banner 122                                                                                        | Sender values: 160 is 190 (`00be`); captured 161 is zero (`0000`); 154 is one (`0001`); banner 152 is an explicitly four-byte tag                                        | Invalid client width is inapplicable to these server-only fields. [Captured login extras](#captured-login-extras-configuration-bytes-and-refresh), [agreement fixtures](#captured-agreement-configurations-and-partial-login-failures), and the [banner schema](core-field-schemas.md#login-and-presence-outputs) establish the measured widths/conditions; 161's human meaning remains GAP-026.                                                                                                                                                            |
+| 160/161 in successful 107 ACK, 154 in agreement 109, and 152 in conditional banner 122                                                                                        | Sender values: 160 is 190 (`00be`); captured 161 is zero (`0000`); 154 is one (`0001`); banner 152 is an explicitly four-byte tag                                        | Invalid client width is inapplicable to these server-only fields. [Captured login extras](#captured-login-extras-configuration-bytes-and-refresh), [agreement fixtures](#captured-agreement-configurations-and-partial-login-failures), and the [banner schema](core-field-schemas.md#login-and-presence-outputs) establish the measured widths/conditions; GAP-026 tracks changes to the Community Banner ID.                                                                                                                                              |
 | 108 transfer size and 220 item count in transfer ACKs; 207 file size in transfer ACKs and file-info 206 replies                                                               | Sender `uint32` values use the BE16/BE32 [numeric writer][numeric-writer] for `0..ffffffff`; reference 107 remains the fixed four-byte exception                         | Invalid client width is inapplicable to these reply fields. Frozen [download 202](../../evidence/hotline-server-1.9/queries/D-100121a0.c), [folder download 210](../../evidence/hotline-server-1.9/queries/D-10012850.c), and [file-info 206](../../evidence/hotline-server-1.9/queries/D-10016ba0.c) builders pass these words to the writer. [Captured file/folder sizes and counts](../files-and-transfers/transfer-contracts.md#captured-folder-downloads) establish finite values, not a 64-bit file size or every overflow path.                      |
 | 326 article ID in news 400/410/411; 334 flags in 410; 337 recursive option in 411                                                                                             | Outer `N` inputs, unsigned accessor `0..ffffffff`; 334 stores the resulting raw word, and 337 converts zero to false and any nonzero to true                             | Absent/empty/three bytes yield zero; overlong input uses its first four. [Post handler 10010470](../../evidence/hotline-server-1.9/queries/D-10010470.c), [read handler 10011580](../../evidence/hotline-server-1.9/queries/D-10011580.c) and [delete handler 100108a0](../../evidence/hotline-server-1.9/queries/D-100108a0.c) read those IDs; [14 captured 337 controls](../news/news-contracts.md#captured-article-deletion-and-index-effects) prove its boolean width outcomes. Unresolved 326 can select root posting but is an error for read/delete. |
 | 331/332/335/336 navigation in article 400 replies                                                                                                                             | Sender numeric public IDs, using BE16 for `0..65535` and BE32 above; absent links are explicit BE16 zero                                                                 | Client invalid-width handling is inapplicable to these reply-only IDs. [Captured body graph](../news/news-contracts.md#captured-threaded-article-lists-and-partial-posts) proves zero/small values, not every 32-bit ID allocation boundary.                                                                                                                                                                                                                                                                                                                |
@@ -156,13 +156,13 @@ The account reader requests a 734-byte (`0x2de`) record and checks its leading
 big-endian 16-bit version against 1. The offsets below describe the internal
 account record, **not** a new on-wire struct. Wire values remain ordinary TLVs.
 
-| Wire field | Stored length offset | Stored bytes offset | Handler copy cap | Meaning                                                     |
-| ---------: | -------------------: | ------------------: | ---------------: | ----------------------------------------------------------- |
-| 102        | `0x210`              | `0x212`             | 64 bytes         | Account display name                                        |
-| 111        | `0x254`              | `0x256`             | 64 bytes         | Opaque account attribute; its human meaning remains GAP-071 |
-| 105        | `0x298`              | `0x29a`             | 32 bytes         | Login; complemented on input before storage                 |
-| 106        | `0x2bc`              | `0x2be`             | 32 bytes         | Password in complemented representation                     |
-| 110        | None                 | `0x004`             | 8 bytes          | MSB-first access bitmap                                     |
+| Wire field | Stored length offset | Stored bytes offset | Handler copy cap | Meaning                                                       |
+| ---------: | -------------------: | ------------------: | ---------------: | ------------------------------------------------------------- |
+| 102        | `0x210`              | `0x212`             | 64 bytes         | Account display name                                          |
+| 111        | `0x254`              | `0x256`             | 64 bytes         | User Alias; its role in native account lookup remains GAP-071 |
+| 105        | `0x298`              | `0x29a`             | 32 bytes         | Login; complemented on input before storage                   |
+| 106        | `0x2bc`              | `0x2be`             | 32 bytes         | Password in complemented representation                       |
+| 110        | None                 | `0x004`             | 8 bytes          | MSB-first access bitmap                                       |
 
 _Table 4: Stored offsets, handler copy caps and meaning of each account record
 field._
@@ -197,9 +197,9 @@ Restart persistence and failed writes still need runtime checks.
 Field 111 is stored by create/update handlers but is not included in the
 inspected 352 retrieval or 348 enumeration output. The newly inspected native
 UI range `10018c60`–`10019690` concerns ban editing and does not supply an
-account label. The identified shx account constants also do not name 111. Its
-meaning remains opaque; these bounded negatives are not proof of no use
-anywhere.
+account label. The identified shx account constants also do not name 111. The
+specification names it User Alias. Its role in native account lookup remains
+unresolved.
 
 ### Account lookup name encodings
 
@@ -733,7 +733,7 @@ This replacement corpus alone does not establish rename/conflict,
 protected/self-deletion, live propagation, interrupted writes or restart
 persistence. The separate live-account corpus below supplies propagation and
 normal server-restart evidence. Other identity/protection/write-failure cases
-remain GAP-072, and field 111's meaning remains GAP-071. These replacement
+remain GAP-072, and field 111's native use remains GAP-071. These replacement
 fixtures change no existing account, server configuration or application and do
 not claim historical-client parity.
 
@@ -835,7 +835,7 @@ cases. Single-operation failed-write atomicity remains GAP-072; the
 the normal call order and its limits. The
 [roster-ordering contract](../presence-and-messaging/presence-messaging-contracts.md#roster-snapshots-and-concurrent-updates)
 adds the bounded snapshot-race trace. Broader teardown remains GAP-036, and
-field 111's meaning remains GAP-071.
+field 111's native use remains GAP-071.
 
 [live-accounts]: ../../evidence/gap-remediation/2026-11-13/native-live-accounts-01/manifest.json
 

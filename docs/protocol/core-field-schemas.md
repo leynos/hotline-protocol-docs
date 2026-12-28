@@ -42,6 +42,16 @@ MSB-first privilege bitmap. **U** is the packed roster record
 is-reply set, type zero and the request ID. Native empty ACK payload is
 `00 00`. Notifications are server-to-client messages with their own type/ID.
 
+Page 32 of the Hotline 1.9 specification describes string fields as “8-bit
+ASCII”. It gives no character mapping for bytes 0x80 through 0xff. It also says
+that some binary fields carry strings, so the field ID and operation determine
+how to interpret a value. In one native chat exchange, the identified shx peer
+received the test bytes `80`, `9a`, `c3 b6` and `ff` unchanged in its terminal
+output. This establishes byte preservation for that path. Rendering those bytes
+as characters requires a peer-specific encoding decision.
+[Hotline 1.9 specification][wire-text] and
+[shx chat observation](../peers/identified-client-source.md#full-native-peer-acceptance-matrix).
+
 ## Login and settings requests
 
 All request rows are client-to-server. Fields are scalar unless marked
@@ -190,3 +200,5 @@ An operation's success ACK is not proof of downstream receipt, durability or
 idempotency. Error status/fields and disconnect outcomes still need GAP-003/021
 native fixtures. This registry provides the core field contract without closing
 those separate acceptance criteria.
+
+[wire-text]: https://github.com/jhalter/mobius/blob/472ec3556a66530e7d2255f75ced81cbbf3a1c74/docs/HLProtocol.pages.pdf

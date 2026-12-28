@@ -104,6 +104,10 @@
     {
       "path": "evidence/gap-remediation/2026-12-04/delayed-settings-01",
       "reason": "Native delayed-login settings recorded on December 4, 2026. Ten ordinary sessions compare the displayed name, icon and colour after transaction 121."
+    },
+    {
+      "path": "evidence/protocol-gap-analysis/2026-12-04/revision-125",
+      "reason": "Refresh the Hotline guides after reconciling the published field, file, news and login definitions with the retained native settings observations."
     }
   ]
 }

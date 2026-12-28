@@ -116,6 +116,13 @@ cached-versus-rebuilt equivalence for the observed native storage profile.
 
 ## Reading bodies and navigation
 
+Page 28 of the published 1.9 specification calls fields 331 and 332 the
+previous and next article IDs. The native record links below identify which
+articles those terms select in a branching thread. The same page lists
+`text/plain` for field 327 and makes field 333 optional. For a client choosing
+a flavour, the native lookup and captures below give the observed matching
+rules. [Published 1.9 specification, p. 28][hotsprings-article-read]
+
 Handler 400 reads path 325, numeric article ID 326 and a NUL-terminated flavour
 string from 327. Helper `100233e0` locates the article, then searches at most
 30 flavour links. Flavour matching compares length and exact bytes; no
@@ -597,3 +604,5 @@ and forks, including the index/count/cache mismatch. Its helper is then removed
 with wire controls. Restart durability remains unproved.
 
 [news-boundary]: ../../evidence/gap-remediation/2026-11-13/native-news-boundary-01/manifest.json
+
+[hotsprings-article-read]: https://github.com/jhalter/mobius/blob/472ec3556a66530e7d2255f75ced81cbbf3a1c74/docs/HLProtocol.pages.pdf

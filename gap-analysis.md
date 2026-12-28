@@ -1,6 +1,6 @@
 # Hotline 1.9 protocol documentation gap analysis
 
-Reviewed on 2026-11-25: the corrected protocol guide, compatibility matrix and
+Reviewed on 2026-12-04: the corrected protocol guide, compatibility matrix and
 correction map. This register tracks gaps in the specification after the
 validity-ledger corrections. It does not reopen corrected findings or claim to
 resolve the remaining unknowns.
@@ -129,24 +129,24 @@ they do not imply the unknown question has already been answered.
 
 ## Input provenance
 
-Audit captured at `2026-11-25T14:06:26.779715+00:00`. The source checkout has
-Git HEAD `9b3a35403a9706a606fa90a4f714678f2a53d6d2`. The audit manifest
+Audit captured at `2026-12-04T18:40:24.541027+00:00`. The source checkout has
+Git HEAD `747d6719bc6ce78087756aff007b0db870f01e68`. The audit manifest
 records its worktree status. The hashes below identify the actual reviewed
 worktree contents; HEAD alone does not. Source line ranges in entries refer to
 the frozen snapshots, while section links point to the current documents.
 
 | Reviewed input | SHA-256 | Frozen copy |
 | --- | --- | --- |
-| [docs/protocol/protocol.md](docs/protocol/protocol.md) | `f60fea022ad4095ad1c2f9872653714d2271748b636b49186c718e0d05934116` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/protocol/protocol.md.txt) |
+| [docs/protocol/protocol.md](docs/protocol/protocol.md) | `e12bcbac6ef262b7ebf5bc3f722d22e3e74402aca1adb36317ce8167d4d79c58` | [Snapshot](evidence/protocol-gap-analysis/2026-12-04/revision-125/inputs/docs/protocol/protocol.md.txt) |
 | [docs/provenance/baseline-correction-map.md](docs/provenance/baseline-correction-map.md) | `3ae06d48d8e2cea562b4f509ee196534dbe5c907a5c274ff2f4840e473a671be` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/provenance/baseline-correction-map.md.txt) |
-| [docs/protocol/native-wire-details.md](docs/protocol/native-wire-details.md) | `02ea2c1ea057e77370990e6129b235b32f49f4c4af95de05b41588aed3df0345` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/protocol/native-wire-details.md.txt) |
-| [docs/protocol/operation-contracts.md](docs/protocol/operation-contracts.md) | `afec21f416ebc6e995c741c64fe8b332490e90fea9eda165014c06dcbf1211fb` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/protocol/operation-contracts.md.txt) |
+| [docs/protocol/native-wire-details.md](docs/protocol/native-wire-details.md) | `f3aab200493173923089b267914451e2880f122f32e95128423672cd582f2cf8` | [Snapshot](evidence/protocol-gap-analysis/2026-12-04/revision-125/inputs/docs/protocol/native-wire-details.md.txt) |
+| [docs/protocol/operation-contracts.md](docs/protocol/operation-contracts.md) | `9adbee86d41580d9625705d008b188bbe8b26a8ebfcdd1672b773dcc4bea8047` | [Snapshot](evidence/protocol-gap-analysis/2026-12-04/revision-125/inputs/docs/protocol/operation-contracts.md.txt) |
 | [docs/files-and-transfers/transfer-contracts.md](docs/files-and-transfers/transfer-contracts.md) | `82be8f08bcaaebc554a96b19809f1ef7c16d1f67a2c1f4e60bf0b5356213259a` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/files-and-transfers/transfer-contracts.md.txt) |
-| [docs/news/news-contracts.md](docs/news/news-contracts.md) | `2ff680175aab822b72e63f37f4daa1780f59c4ff54b77d23fdf5f104fe0e40d5` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/news/news-contracts.md.txt) |
+| [docs/news/news-contracts.md](docs/news/news-contracts.md) | `29dfe9d71285fc12ee2defa17be402f78775c1771d11bac8269d584511b80e5a` | [Snapshot](evidence/protocol-gap-analysis/2026-12-04/revision-125/inputs/docs/news/news-contracts.md.txt) |
 | [docs/presence-and-messaging/presence-messaging-contracts.md](docs/presence-and-messaging/presence-messaging-contracts.md) | `f7f0a6e11d8ad4351a6f172ef88c43e2dcfa877b48ad271e62e3cbc8a9820023` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/presence-and-messaging/presence-messaging-contracts.md.txt) |
-| [docs/protocol/core-field-schemas.md](docs/protocol/core-field-schemas.md) | `0c5e88da1454eb496e97170c13c3fff37861f8b046fee745868f7ec9c64996a6` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/protocol/core-field-schemas.md.txt) |
+| [docs/protocol/core-field-schemas.md](docs/protocol/core-field-schemas.md) | `3714bf276bc3273fee8eae41e64573f0c70c33a074d9e47e771e8ef381d952cf` | [Snapshot](evidence/protocol-gap-analysis/2026-12-04/revision-125/inputs/docs/protocol/core-field-schemas.md.txt) |
 | [docs/protocol/session-transport-contracts.md](docs/protocol/session-transport-contracts.md) | `c5f8dcf88343377c06f0f1cba9e4bee6ee2f85e2d81a48562ab934d60fcd7eec` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/protocol/session-transport-contracts.md.txt) |
-| [docs/files-and-transfers/filesystem-and-board-contracts.md](docs/files-and-transfers/filesystem-and-board-contracts.md) | `56261a8b2ddfcd57828f69c1711265591b3cc56f2fa9ec94bd8cf2336d50de36` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/files-and-transfers/filesystem-and-board-contracts.md.txt) |
+| [docs/files-and-transfers/filesystem-and-board-contracts.md](docs/files-and-transfers/filesystem-and-board-contracts.md) | `6f7ffb891f6aa8cb61e12062d03d3d252705581678e44c989d60ca75554c06e6` | [Snapshot](evidence/protocol-gap-analysis/2026-12-04/revision-125/inputs/docs/files-and-transfers/filesystem-and-board-contracts.md.txt) |
 | [docs/provenance/evidence-portability.md](docs/provenance/evidence-portability.md) | `e8a285b9254614a0e6a00d0e585416f8ae58ccdb13bf271163a12c7f83cf4b99` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/provenance/evidence-portability.md.txt) |
 | [docs/protocol/error-outcomes.md](docs/protocol/error-outcomes.md) | `4ae8dcd5eeba2074a0614aedffec0d48264a4bdcb1fda36818607c23934b880b` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/protocol/error-outcomes.md.txt) |
 | [docs/peers/identified-client-source.md](docs/peers/identified-client-source.md) | `1bd44dcbe7de014e613e3550ca0742711143be4db2f8dd60a593f75bd6e46af6` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/peers/identified-client-source.md.txt) |
@@ -228,7 +228,7 @@ the frozen snapshots, while section links point to the current documents.
 | [docs/native-evidence/native-missing-alias-preparation.md](docs/native-evidence/native-missing-alias-preparation.md) | `328f0f270e27330a6612301eeb5d88fd480acac6bd4606126363533a659d9cf2` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/native-evidence/native-missing-alias-preparation.md.txt) |
 | [docs/files-and-transfers/alias-record-v2.md](docs/files-and-transfers/alias-record-v2.md) | `72d7ba565e31ffe08851f3da1491d4559f0b21293da20ce7cca861598b7e3148` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/files-and-transfers/alias-record-v2.md.txt) |
 | [docs/protocol/date-contracts.md](docs/protocol/date-contracts.md) | `86680c4234cec5ae23374a593237d272118eee5e383448550ce077ba6a7dfd84` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/protocol/date-contracts.md.txt) |
-| [docs/presence-and-messaging/presence-defaults.md](docs/presence-and-messaging/presence-defaults.md) | `496c927e11dbd8e41952b4d6f3e1a0c91a5e9c5f44a503e451fa5a7d49f21fe2` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/presence-and-messaging/presence-defaults.md.txt) |
+| [docs/presence-and-messaging/presence-defaults.md](docs/presence-and-messaging/presence-defaults.md) | `4a88356d37328d3ffa2a5af60e70dce60e2aa5f7cc03864a8dc55af298839f63` | [Snapshot](evidence/protocol-gap-analysis/2026-12-04/revision-125/inputs/docs/presence-and-messaging/presence-defaults.md.txt) |
 | [docs/native-evidence/native-diagnostic-boundary-preparation.md](docs/native-evidence/native-diagnostic-boundary-preparation.md) | `7260932277dc61ad051dbdca47ccf55c4033c85866e1dc6cafd9f69d42421694` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/native-evidence/native-diagnostic-boundary-preparation.md.txt) |
 | [docs/accounts-and-privileges/privilege-bits.md](docs/accounts-and-privileges/privilege-bits.md) | `874d3cca22e6042d12c356de26b9804009d44ba53b77b2a085a37b72dc2d32b2` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/accounts-and-privileges/privilege-bits.md.txt) |
 | [docs/mxd/validation-status.md](docs/mxd/validation-status.md) | `677fbb1894b227c3de2a88cbde31dc26911431c71afe86af84366170fefde6b1` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/mxd/validation-status.md.txt) |
@@ -239,7 +239,7 @@ the frozen snapshots, while section links point to the current documents.
 | [docs/mxd/README.md](docs/mxd/README.md) | `83d9ea6a64c32a2985db9124d25f351dc256d3d6b921e89351e8f34b6e1b8c62` | [Snapshot](evidence/protocol-gap-analysis/2026-11-25/revision-116/inputs/docs/mxd/README.md.txt) |
 
 [Audit
-manifest](evidence/protocol-gap-analysis/2026-11-25/revision-116/manifest.json);
+manifest](evidence/protocol-gap-analysis/2026-12-04/revision-125/manifest.json);
 [machine-readable register](gap-register.json). No field or behaviour is
 silently made normative by being listed as a question.
 
@@ -389,10 +389,10 @@ silently made normative by being listed as a question.
   lines 129–182); [docs/protocol/protocol.md — Login (Transaction 107) –
   client
   initiates](docs/protocol/protocol.md#login-transaction-107--client-initiates)
-  (snapshot lines 336–406); [docs/protocol/protocol.md — User account
+  (snapshot lines 336–410); [docs/protocol/protocol.md — User account
   management – client initiates (admin) (Tx
   350–353)](docs/protocol/protocol.md#user-account-management--client-initiates-admin-tx-350353)
-  (snapshot lines 1256–1308)
+  (snapshot lines 1260–1313)
 - **Question:** For every in-scope request, reply and notification, which
   fields are required, optional, conditional or repeatable, with what widths
   and value domains?
@@ -429,7 +429,7 @@ silently made normative by being listed as a question.
   246–271); [docs/protocol/protocol.md — Disconnecting a user (Transaction 110
   & 111) – admin/server
   use](docs/protocol/protocol.md#disconnecting-a-user-transaction-110--111--adminserver-use)
-  (snapshot lines 1309–1357)
+  (snapshot lines 1314–1362)
 - **Question:** Which statuses, field-100 forms and connection outcomes apply
   to each failure, including errors in operations without a normal ACK?
 - **Implementation impact:** Implementations cannot distinguish recoverable
@@ -587,13 +587,13 @@ silently made normative by being listed as a question.
   246–271); [docs/protocol/protocol.md — Sending a chat message (Transaction
   105) – client
   initiates](docs/protocol/protocol.md#sending-a-chat-message-transaction-105--client-initiates)
-  (snapshot lines 677–688); [docs/protocol/protocol.md — Leaving a chat room
+  (snapshot lines 681–692); [docs/protocol/protocol.md — Leaving a chat room
   (Transaction 116) – client
   initiates](docs/protocol/protocol.md#leaving-a-chat-room-transaction-116--client-initiates)
-  (snapshot lines 711–720); [docs/protocol/protocol.md — Changing user
+  (snapshot lines 715–724); [docs/protocol/protocol.md — Changing user
   settings (Transaction 304) – client
   initiates](docs/protocol/protocol.md#changing-user-settings-transaction-304--client-initiates)
-  (snapshot lines 638–674)
+  (snapshot lines 642–678)
 - **Question:** Which operation/direction/session-state combinations are
   accepted, and what direct success/error replies or subsequent notifications
   belong to each? The current ACK/Push prose is not a complete catalogue.
@@ -634,13 +634,13 @@ silently made normative by being listed as a question.
   246–271); [docs/protocol/protocol.md — Sending an instant message
   (Transaction 108) – client
   initiates](docs/protocol/protocol.md#sending-an-instant-message-transaction-108--client-initiates)
-  (snapshot lines 767–801); [docs/protocol/protocol.md — Posting a news
+  (snapshot lines 771–805); [docs/protocol/protocol.md — Posting a news
   article (Transaction 410) – client
   initiates](docs/protocol/protocol.md#posting-a-news-article-transaction-410--client-initiates)
-  (snapshot lines 1195–1216); [docs/protocol/protocol.md — User account
+  (snapshot lines 1199–1220); [docs/protocol/protocol.md — User account
   management – client initiates (admin) (Tx
   350–353)](docs/protocol/protocol.md#user-account-management--client-initiates-admin-tx-350353)
-  (snapshot lines 1256–1308)
+  (snapshot lines 1260–1313)
 - **Question:** When an ACK precedes routing or mutation side effects, what
   has it committed to, and what can fail or be retried afterwards?
 - **Implementation impact:** A client may treat acceptance as
@@ -842,10 +842,10 @@ silently made normative by being listed as a question.
   semantics](docs/protocol/protocol.md#4-reply-semantics) (snapshot lines
   246–271); [docs/protocol/protocol.md — Login (Transaction 107) – client
   initiates](docs/protocol/protocol.md#login-transaction-107--client-initiates)
-  (snapshot lines 336–406); [docs/protocol/protocol.md — Additional observed
+  (snapshot lines 336–410); [docs/protocol/protocol.md — Additional observed
   requests and scope
   gaps](docs/protocol/protocol.md#additional-observed-requests-and-scope-gaps)
-  (snapshot lines 1382–1432)
+  (snapshot lines 1387–1437)
 - **Question:** What are the handshake, login, agreement, idle and
   partial-frame deadlines, and what traffic resets them?
 - **Implementation impact:** A client can wait forever or disconnect a
@@ -928,13 +928,13 @@ silently made normative by being listed as a question.
   (snapshot lines 48–98); [docs/protocol/protocol.md — Login (Transaction 107)
   – client
   initiates](docs/protocol/protocol.md#login-transaction-107--client-initiates)
-  (snapshot lines 336–406); [docs/protocol/protocol.md — Agreement acceptance
+  (snapshot lines 336–410); [docs/protocol/protocol.md — Agreement acceptance
   (Transaction 121) – client
   initiates](docs/protocol/protocol.md#agreement-acceptance-transaction-121--client-initiates)
-  (snapshot lines 442–487); [docs/protocol/protocol.md — Additional observed
+  (snapshot lines 446–491); [docs/protocol/protocol.md — Additional observed
   requests and scope
   gaps](docs/protocol/protocol.md#additional-observed-requests-and-scope-gaps)
-  (snapshot lines 1382–1432)
+  (snapshot lines 1387–1437)
 - **Question:** What can be sent before authentication, after login ACK, while
   agreement is pending, after early completion and during shutdown?
 - **Implementation impact:** The guide has transaction descriptions but no
@@ -1015,7 +1015,7 @@ silently made normative by being listed as a question.
   (snapshot lines 48–98); [docs/protocol/protocol.md — Transfer connection and
   reference
   cleanup](docs/protocol/protocol.md#transfer-connection-and-reference-cleanup)
-  (snapshot lines 1097–1117)
+  (snapshot lines 1101–1121)
 - **Question:** When does the TRTP sub-version-3 path apply, on which
   endpoint, and how does it relate to a direct sixteen-byte HTXF header?
 - **Implementation impact:** An implementer could perform the wrong handshake
@@ -1057,10 +1057,10 @@ silently made normative by being listed as a question.
   investigation.
 - **Sources:** [docs/protocol/protocol.md — File services (files and
   folders)](docs/protocol/protocol.md#file-services-files-and-folders)
-  (snapshot lines 856–870); [docs/protocol/protocol.md — Transfer connection
+  (snapshot lines 860–874); [docs/protocol/protocol.md — Transfer connection
   and reference
   cleanup](docs/protocol/protocol.md#transfer-connection-and-reference-cleanup)
-  (snapshot lines 1097–1117)
+  (snapshot lines 1101–1121)
 - **Question:** How are control/data listeners selected and configured, and is
   the data port always the base port plus one in this build?
 - **Implementation impact:** File-transfer connection setup cannot be derived
@@ -1110,7 +1110,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Additional observed requests and
   scope
   gaps](docs/protocol/protocol.md#additional-observed-requests-and-scope-gaps)
-  (snapshot lines 1382–1432)
+  (snapshot lines 1387–1437)
 - **Question:** Is 500 a liveness operation or something else, who sends it
   and when, and does its ACK affect idle deadlines?
 - **Implementation impact:** Naming it a keepalive or scheduling it
@@ -1356,7 +1356,7 @@ silently made normative by being listed as a question.
   lines 129–182); [docs/protocol/protocol.md — Chat invitations (Transactions
   112, 113, 114) – private
   chats](docs/protocol/protocol.md#chat-invitations-transactions-112-113-114--private-chats)
-  (snapshot lines 733–755)
+  (snapshot lines 737–759)
 - **Question:** Beyond observed list/invitation cases, are duplicate scalars
   rejected, first-wins, last-wins or accumulated, and is order meaningful?
 - **Implementation impact:** Preserving repetitions is necessary but does not
@@ -1418,10 +1418,10 @@ silently made normative by being listed as a question.
   lines 129–182); [docs/protocol/protocol.md — User account management –
   client initiates (admin) (Tx
   350–353)](docs/protocol/protocol.md#user-account-management--client-initiates-admin-tx-350353)
-  (snapshot lines 1256–1308); [docs/protocol/protocol.md — Downloading a file
+  (snapshot lines 1260–1313); [docs/protocol/protocol.md — Downloading a file
   (Transaction 202) – client
   initiates](docs/protocol/protocol.md#downloading-a-file-transaction-202--client-initiates)
-  (snapshot lines 884–914)
+  (snapshot lines 888–918)
 - **Question:** Which numeric fields permit one/two/four bytes, which are
   fixed-width or signed, and how are booleans, sentinel values and invalid
   widths interpreted?
@@ -1508,10 +1508,10 @@ silently made normative by being listed as a question.
   (login)](docs/protocol/protocol.md#5-worked-example-login) (snapshot lines
   272–311); [docs/protocol/protocol.md — Login (Transaction 107) – client
   initiates](docs/protocol/protocol.md#login-transaction-107--client-initiates)
-  (snapshot lines 336–406); [docs/protocol/protocol.md — Changing user
+  (snapshot lines 336–410); [docs/protocol/protocol.md — Changing user
   settings (Transaction 304) – client
   initiates](docs/protocol/protocol.md#changing-user-settings-transaction-304--client-initiates)
-  (snapshot lines 638–674); [docs/presence-and-messaging/presence-defaults.md
+  (snapshot lines 642–678); [docs/presence-and-messaging/presence-defaults.md
   — Credentials and session
   settings](docs/presence-and-messaging/presence-defaults.md#credentials-and-session-settings)
   (snapshot lines 36–52); [docs/presence-and-messaging/presence-defaults.md —
@@ -1618,10 +1618,10 @@ silently made normative by being listed as a question.
   (snapshot lines 192–221); [docs/protocol/protocol.md — Receiving a chat
   message (Transaction 106) – server
   initiates](docs/protocol/protocol.md#receiving-a-chat-message-transaction-106--server-initiates)
-  (snapshot lines 689–699); [docs/protocol/protocol.md — Listing files in a
+  (snapshot lines 693–703); [docs/protocol/protocol.md — Listing files in a
   folder (Transaction 200) – client
   initiates](docs/protocol/protocol.md#listing-files-in-a-folder-transaction-200--client-initiates)
-  (snapshot lines 871–883)
+  (snapshot lines 875–887)
 - **Question:** Which charset, normalization, NUL handling and line-ending
   rules apply to credentials, names, paths, chat, news and error text?
 - **Implementation impact:** A generic UTF-8 or XOR heuristic can change valid
@@ -1719,13 +1719,13 @@ silently made normative by being listed as a question.
   lines 129–182); [docs/protocol/protocol.md — Changing user settings
   (Transaction 304) – client
   initiates](docs/protocol/protocol.md#changing-user-settings-transaction-304--client-initiates)
-  (snapshot lines 638–674); [docs/protocol/protocol.md — Sending a chat
+  (snapshot lines 642–678); [docs/protocol/protocol.md — Sending a chat
   message (Transaction 105) – client
   initiates](docs/protocol/protocol.md#sending-a-chat-message-transaction-105--client-initiates)
-  (snapshot lines 677–688); [docs/protocol/protocol.md — User account
+  (snapshot lines 681–692); [docs/protocol/protocol.md — User account
   management – client initiates (admin) (Tx
   350–353)](docs/protocol/protocol.md#user-account-management--client-initiates-admin-tx-350353)
-  (snapshot lines 1256–1308);
+  (snapshot lines 1260–1313);
   [docs/native-evidence/native-diagnostic-boundary-preparation.md — Evidence
   and
   prediction](docs/native-evidence/native-diagnostic-boundary-preparation.md#evidence-and-prediction)
@@ -1855,7 +1855,7 @@ silently made normative by being listed as a question.
   183–211); [docs/protocol/protocol.md — Reading a news article (Transaction
   400) – client
   initiates](docs/protocol/protocol.md#reading-a-news-article-transaction-400--client-initiates)
-  (snapshot lines 1164–1194); [docs/protocol/date-contracts.md — Byte grammar,
+  (snapshot lines 1168–1198); [docs/protocol/date-contracts.md — Byte grammar,
   units and
   range](docs/protocol/date-contracts.md#byte-grammar-units-and-range)
   (snapshot lines 14–49); [docs/protocol/date-contracts.md — Producer and
@@ -1920,12 +1920,12 @@ silently made normative by being listed as a question.
   investigation.
 - **Sources:** [docs/protocol/protocol.md — Login (Transaction 107) – client
   initiates](docs/protocol/protocol.md#login-transaction-107--client-initiates)
-  (snapshot lines 336–406); [docs/protocol/protocol.md — 5 Worked example
+  (snapshot lines 336–410); [docs/protocol/protocol.md — 5 Worked example
   (login)](docs/protocol/protocol.md#5-worked-example-login) (snapshot lines
   272–311); [docs/protocol/protocol.md — User account management – client
   initiates (admin) (Tx
   350–353)](docs/protocol/protocol.md#user-account-management--client-initiates-admin-tx-350353)
-  (snapshot lines 1256–1308); [docs/mxd/compatibility-matrix.md — Credential
+  (snapshot lines 1260–1313); [docs/mxd/compatibility-matrix.md — Credential
   obfuscation and text
   compatibility](docs/mxd/compatibility-matrix.md#credential-obfuscation-and-text-compatibility)
   (snapshot lines 192–221)
@@ -1981,10 +1981,10 @@ silently made normative by being listed as a question.
   investigation.
 - **Sources:** [docs/protocol/protocol.md — Login (Transaction 107) – client
   initiates](docs/protocol/protocol.md#login-transaction-107--client-initiates)
-  (snapshot lines 336–406); [docs/protocol/protocol.md — User account
+  (snapshot lines 336–410); [docs/protocol/protocol.md — User account
   management – client initiates (admin) (Tx
   350–353)](docs/protocol/protocol.md#user-account-management--client-initiates-admin-tx-350353)
-  (snapshot lines 1256–1308)
+  (snapshot lines 1260–1313)
 - **Question:** Are absent, empty, NUL-containing or differently cased logins
   equivalent; how are complemented bytes normalized and guest permissions
   chosen?
@@ -2025,7 +2025,7 @@ silently made normative by being listed as a question.
   investigation.
 - **Sources:** [docs/protocol/protocol.md — Login (Transaction 107) – client
   initiates](docs/protocol/protocol.md#login-transaction-107--client-initiates)
-  (snapshot lines 336–406); [docs/protocol/protocol.md — 2.1 Parameter list
+  (snapshot lines 336–410); [docs/protocol/protocol.md — 2.1 Parameter list
   (payload block)](docs/protocol/protocol.md#21-parameter-list-payload-block)
   (snapshot lines 129–182); [docs/mxd/compatibility-matrix.md — Compatibility
   matrix](docs/mxd/compatibility-matrix.md#compatibility-matrix) (snapshot
@@ -2064,13 +2064,13 @@ silently made normative by being listed as a question.
   investigation.
 - **Sources:** [docs/protocol/protocol.md — Login (Transaction 107) – client
   initiates](docs/protocol/protocol.md#login-transaction-107--client-initiates)
-  (snapshot lines 336–406); [docs/protocol/protocol.md — Server agreement
+  (snapshot lines 336–410); [docs/protocol/protocol.md — Server agreement
   (Transaction 109) – server
   initiates](docs/protocol/protocol.md#server-agreement-transaction-109--server-initiates)
-  (snapshot lines 407–441); [docs/protocol/protocol.md — Agreement acceptance
+  (snapshot lines 411–445); [docs/protocol/protocol.md — Agreement acceptance
   (Transaction 121) – client
   initiates](docs/protocol/protocol.md#agreement-acceptance-transaction-121--client-initiates)
-  (snapshot lines 442–487)
+  (snapshot lines 446–491)
 - **Question:** What are the exact ACK, 109, 354, 122 and 301 ordering and
   state transitions for early completion, ordinary acceptance, no agreement,
   repeated 121 and delayed acceptance?
@@ -2117,7 +2117,7 @@ silently made normative by being listed as a question.
   investigation.
 - **Sources:** [docs/protocol/protocol.md — Login (Transaction 107) – client
   initiates](docs/protocol/protocol.md#login-transaction-107--client-initiates)
-  (snapshot lines 336–406); [docs/mxd/compatibility-matrix.md — Login reply
+  (snapshot lines 336–410); [docs/mxd/compatibility-matrix.md — Login reply
   and banner
   policy](docs/mxd/compatibility-matrix.md#login-reply-and-banner-policy)
   (snapshot lines 105–191)
@@ -2195,10 +2195,10 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Server agreement (Transaction 109)
   – server
   initiates](docs/protocol/protocol.md#server-agreement-transaction-109--server-initiates)
-  (snapshot lines 407–441); [docs/protocol/protocol.md — Agreement acceptance
+  (snapshot lines 411–445); [docs/protocol/protocol.md — Agreement acceptance
   (Transaction 121) – client
   initiates](docs/protocol/protocol.md#agreement-acceptance-transaction-121--client-initiates)
-  (snapshot lines 442–487)
+  (snapshot lines 446–491)
 - **Question:** When is 154 emitted, how do absent/empty/unreadable agreement
   text and account bypass privileges behave, and must a client send 121 after
   early completion?
@@ -2245,10 +2245,10 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Banner metadata (Transaction 122)
   – server
   initiates](docs/protocol/protocol.md#banner-metadata-transaction-122--server-initiates)
-  (snapshot lines 488–502); [docs/protocol/protocol.md — Banner download
+  (snapshot lines 492–506); [docs/protocol/protocol.md — Banner download
   (Transaction 212) – client
   initiates](docs/protocol/protocol.md#banner-download-transaction-212--client-initiates)
-  (snapshot lines 1078–1096)
+  (snapshot lines 1082–1100)
 - **Question:** Which four-byte type tags and field-153 representations are
   valid, when are they required, and how does an early-completed session
   obtain metadata without a later 121?
@@ -2282,10 +2282,10 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Changing user settings
   (Transaction 304) – client
   initiates](docs/protocol/protocol.md#changing-user-settings-transaction-304--client-initiates)
-  (snapshot lines 638–674); [docs/protocol/protocol.md — Agreement acceptance
+  (snapshot lines 642–678); [docs/protocol/protocol.md — Agreement acceptance
   (Transaction 121) – client
   initiates](docs/protocol/protocol.md#agreement-acceptance-transaction-121--client-initiates)
-  (snapshot lines 442–487)
+  (snapshot lines 446–491)
 - **Question:** Which omitted/empty 102/104/113/215 values reset, preserve or
   derive state, and what changes are session-only or durable?
 - **Implementation impact:** The warning against patch semantics still leaves
@@ -2344,13 +2344,13 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Agreement acceptance (Transaction
   121) – client
   initiates](docs/protocol/protocol.md#agreement-acceptance-transaction-121--client-initiates)
-  (snapshot lines 442–487); [docs/protocol/protocol.md — Changing user
+  (snapshot lines 446–491); [docs/protocol/protocol.md — Changing user
   settings (Transaction 304) – client
   initiates](docs/protocol/protocol.md#changing-user-settings-transaction-304--client-initiates)
-  (snapshot lines 638–674); [docs/protocol/protocol.md — Sending an instant
+  (snapshot lines 642–678); [docs/protocol/protocol.md — Sending an instant
   message (Transaction 108) – client
   initiates](docs/protocol/protocol.md#sending-an-instant-message-transaction-108--client-initiates)
-  (snapshot lines 767–801)
+  (snapshot lines 771–805)
 - **Question:** How are unknown 113 bits, auto-response enable/disable
   transitions, missing 215 and default-response text handled across 121 and
   304?
@@ -2401,7 +2401,7 @@ silently made normative by being listed as a question.
   investigation.
 - **Sources:** [docs/protocol/protocol.md — Access privilege bits (Field
   110)](docs/protocol/protocol.md#access-privilege-bits-field-110) (snapshot
-  lines 512–562); [docs/accounts-and-privileges/privilege-bits.md — Native 1.9
+  lines 516–566); [docs/accounts-and-privileges/privilege-bits.md — Native 1.9
   access bitmap: per-bit evidence
   index](docs/accounts-and-privileges/privilege-bits.md#native-19-access-bitmap-per-bit-evidence-index)
   (snapshot lines 1–119)
@@ -2506,12 +2506,12 @@ silently made normative by being listed as a question.
   investigation.
 - **Sources:** [docs/protocol/protocol.md — Access privilege bits (Field
   110)](docs/protocol/protocol.md#access-privilege-bits-field-110) (snapshot
-  lines 512–562); [docs/protocol/protocol.md — File services (files and
+  lines 516–566); [docs/protocol/protocol.md — File services (files and
   folders)](docs/protocol/protocol.md#file-services-files-and-folders)
-  (snapshot lines 856–870); [docs/protocol/protocol.md — Managing news
+  (snapshot lines 860–874); [docs/protocol/protocol.md — Managing news
   structure (Transactions 380, 381, 382) – client initiates
   (admin/mods)](docs/protocol/protocol.md#managing-news-structure-transactions-380-381-382--client-initiates-adminmods)
-  (snapshot lines 1233–1253)
+  (snapshot lines 1237–1257)
 - **Question:** How do general, folder and news helpers combine account
   rights, path-specific rules, inheritance and administrator overrides?
 - **Implementation impact:** Knowing a bit number does not establish which
@@ -2545,13 +2545,13 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Retrieving the user list
   (Transaction 300) – client
   initiates](docs/protocol/protocol.md#retrieving-the-user-list-transaction-300--client-initiates)
-  (snapshot lines 563–600); [docs/protocol/protocol.md — Chat invitations
+  (snapshot lines 567–604); [docs/protocol/protocol.md — Chat invitations
   (Transactions 112, 113, 114) – private
   chats](docs/protocol/protocol.md#chat-invitations-transactions-112-113-114--private-chats)
-  (snapshot lines 733–755); [docs/protocol/protocol.md — Transfer connection
+  (snapshot lines 737–759); [docs/protocol/protocol.md — Transfer connection
   and reference
   cleanup](docs/protocol/protocol.md#transfer-connection-and-reference-cleanup)
-  (snapshot lines 1097–1117)
+  (snapshot lines 1101–1121)
 - **Question:** What are each ID's wire width, allocation scope, sentinel
   values, wrap/reuse rules and persistence across reconnects or restart?
 - **Implementation impact:** A shared numeric value can be misinterpreted
@@ -2614,10 +2614,10 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Retrieving the user list
   (Transaction 300) – client
   initiates](docs/protocol/protocol.md#retrieving-the-user-list-transaction-300--client-initiates)
-  (snapshot lines 563–600); [docs/protocol/protocol.md — User appearance and
+  (snapshot lines 567–604); [docs/protocol/protocol.md — User appearance and
   updates (Transaction 301 & 302) – server
   initiates](docs/protocol/protocol.md#user-appearance-and-updates-transaction-301--302--server-initiates)
-  (snapshot lines 601–619)
+  (snapshot lines 605–623)
 - **Question:** What does each field-112/packed-roster status bit represent
   and when does it change relative to settings, privileges or away state?
 - **Implementation impact:** Clients can decode record lengths yet display or
@@ -2650,13 +2650,13 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Retrieving the user list
   (Transaction 300) – client
   initiates](docs/protocol/protocol.md#retrieving-the-user-list-transaction-300--client-initiates)
-  (snapshot lines 563–600); [docs/protocol/protocol.md — User appearance and
+  (snapshot lines 567–604); [docs/protocol/protocol.md — User appearance and
   updates (Transaction 301 & 302) – server
   initiates](docs/protocol/protocol.md#user-appearance-and-updates-transaction-301--302--server-initiates)
-  (snapshot lines 601–619); [docs/protocol/protocol.md — Login (Transaction
+  (snapshot lines 605–623); [docs/protocol/protocol.md — Login (Transaction
   107) – client
   initiates](docs/protocol/protocol.md#login-transaction-107--client-initiates)
-  (snapshot lines 336–406)
+  (snapshot lines 336–410)
 - **Question:** Does 301 include the subject user, when is a session visible
   in 300, and how are snapshots ordered against concurrent changes and 354?
 - **Implementation impact:** A client can miss or double-apply a user when
@@ -2739,13 +2739,13 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — User appearance and updates
   (Transaction 301 & 302) – server
   initiates](docs/protocol/protocol.md#user-appearance-and-updates-transaction-301--302--server-initiates)
-  (snapshot lines 601–619); [docs/protocol/protocol.md — Leaving a chat room
+  (snapshot lines 605–623); [docs/protocol/protocol.md — Leaving a chat room
   (Transaction 116) – client
   initiates](docs/protocol/protocol.md#leaving-a-chat-room-transaction-116--client-initiates)
-  (snapshot lines 711–720); [docs/protocol/protocol.md — Disconnecting a user
+  (snapshot lines 715–724); [docs/protocol/protocol.md — Disconnecting a user
   (Transaction 110 & 111) – admin/server
   use](docs/protocol/protocol.md#disconnecting-a-user-transaction-110--111--adminserver-use)
-  (snapshot lines 1309–1357)
+  (snapshot lines 1314–1362)
 - **Question:** Which teardown paths emit 302, which fields/recipients are
   used, and when are rooms, queued transfers and IDs cleaned up?
 - **Implementation impact:** The known explicit-leave path does not specify
@@ -2836,7 +2836,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Viewing user info (Transaction
   303) – client
   initiates](docs/protocol/protocol.md#viewing-user-info-transaction-303--client-initiates)
-  (snapshot lines 620–637)
+  (snapshot lines 624–641)
 - **Question:** Are the 303 text labels, line endings, address representation
   and transfer summaries stable protocol content or
   build/configuration-dependent presentation?
@@ -2910,15 +2910,15 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Sending a chat message
   (Transaction 105) – client
   initiates](docs/protocol/protocol.md#sending-a-chat-message-transaction-105--client-initiates)
-  (snapshot lines 677–688); [docs/protocol/protocol.md — Joining a chat room
+  (snapshot lines 681–692); [docs/protocol/protocol.md — Joining a chat room
   (Transaction 115) – client
   initiates](docs/protocol/protocol.md#joining-a-chat-room-transaction-115--client-initiates)
-  (snapshot lines 700–710); [docs/protocol/protocol.md — Chat invitations
+  (snapshot lines 704–714); [docs/protocol/protocol.md — Chat invitations
   (Transactions 112, 113, 114) – private
   chats](docs/protocol/protocol.md#chat-invitations-transactions-112-113-114--private-chats)
-  (snapshot lines 733–755); [docs/protocol/protocol.md — Additional admin
+  (snapshot lines 737–759); [docs/protocol/protocol.md — Additional admin
   privileges note](docs/protocol/protocol.md#additional-admin-privileges-note)
-  (snapshot lines 1373–1381)
+  (snapshot lines 1378–1386)
 - **Question:** Is the main room implicit, and what authorizes join, send,
   invite, topic edit or administrative access to a private room?
 - **Implementation impact:** The presence of a room ID and bit-11 check does
@@ -2967,7 +2967,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Chat invitations (Transactions
   112, 113, 114) – private
   chats](docs/protocol/protocol.md#chat-invitations-transactions-112-113-114--private-chats)
-  (snapshot lines 733–755)
+  (snapshot lines 737–759)
 - **Question:** How are duplicate target UIDs, declined/expired invitations,
   repeated joins, disconnected invitees and mixed valid/invalid target lists
   handled?
@@ -3016,13 +3016,13 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Joining a chat room (Transaction
   115) – client
   initiates](docs/protocol/protocol.md#joining-a-chat-room-transaction-115--client-initiates)
-  (snapshot lines 700–710); [docs/protocol/protocol.md — Leaving a chat room
+  (snapshot lines 704–714); [docs/protocol/protocol.md — Leaving a chat room
   (Transaction 116) – client
   initiates](docs/protocol/protocol.md#leaving-a-chat-room-transaction-116--client-initiates)
-  (snapshot lines 711–720); [docs/protocol/protocol.md — Chat room
+  (snapshot lines 715–724); [docs/protocol/protocol.md — Chat room
   notifications (Transactions 117 & 118) – server
   initiates](docs/protocol/protocol.md#chat-room-notifications-transactions-117--118--server-initiates)
-  (snapshot lines 721–732)
+  (snapshot lines 725–736)
 - **Question:** When is subject 115 omitted versus empty, does the joining
   user appear in the returned roster, and how do 117/118 interleave with
   join/leave replies?
@@ -3070,7 +3070,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Chat subject management
   (Transactions 119 &
   120)](docs/protocol/protocol.md#chat-subject-management-transactions-119--120)
-  (snapshot lines 756–764)
+  (snapshot lines 760–768)
 - **Question:** Who may change a topic, what are the maximum length/encoding
   rules, and do absent and empty 115 both clear it?
 - **Implementation impact:** The current description establishes a setter/send
@@ -3116,10 +3116,10 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Sending a chat message
   (Transaction 105) – client
   initiates](docs/protocol/protocol.md#sending-a-chat-message-transaction-105--client-initiates)
-  (snapshot lines 677–688); [docs/protocol/protocol.md — Receiving a chat
+  (snapshot lines 681–692); [docs/protocol/protocol.md — Receiving a chat
   message (Transaction 106) – server
   initiates](docs/protocol/protocol.md#receiving-a-chat-message-transaction-106--server-initiates)
-  (snapshot lines 689–699)
+  (snapshot lines 693–703)
 - **Question:** What are option-109 values/defaults, exact server formatting,
   newline/NUL handling and recipient rules for main versus room chat?
 - **Implementation impact:** The delivered text cannot be reproduced from raw
@@ -3166,7 +3166,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Sending an instant message
   (Transaction 108) – client
   initiates](docs/protocol/protocol.md#sending-an-instant-message-transaction-108--client-initiates)
-  (snapshot lines 767–801)
+  (snapshot lines 771–805)
 - **Question:** How do options 1-4, both peers' refusal/automatic-response
   flags, empty text and quoted field 214 combine, including post-ACK rejection
   or automatic-response loops?
@@ -3198,13 +3198,13 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Receiving a private message
   (Transaction 104) – server
   initiates](docs/protocol/protocol.md#receiving-a-private-message-transaction-104--server-initiates)
-  (snapshot lines 802–830); [docs/protocol/protocol.md — Disconnecting a user
+  (snapshot lines 806–834); [docs/protocol/protocol.md — Disconnecting a user
   (Transaction 110 & 111) – admin/server
   use](docs/protocol/protocol.md#disconnecting-a-user-transaction-110--111--adminserver-use)
-  (snapshot lines 1309–1357); [docs/protocol/protocol.md — Sending a chat
+  (snapshot lines 1314–1362); [docs/protocol/protocol.md — Sending a chat
   message (Transaction 105) – client
   initiates](docs/protocol/protocol.md#sending-a-chat-message-transaction-105--client-initiates)
-  (snapshot lines 677–688)
+  (snapshot lines 681–692)
 - **Question:** Which fields identify user messages, server/admin notices,
   refusals and kick notices; are sender UID/name/options mandatory in each
   variant?
@@ -3300,16 +3300,16 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Sending a chat message
   (Transaction 105) – client
   initiates](docs/protocol/protocol.md#sending-a-chat-message-transaction-105--client-initiates)
-  (snapshot lines 677–688); [docs/protocol/protocol.md — Sending an instant
+  (snapshot lines 681–692); [docs/protocol/protocol.md — Sending an instant
   message (Transaction 108) – client
   initiates](docs/protocol/protocol.md#sending-an-instant-message-transaction-108--client-initiates)
-  (snapshot lines 767–801); [docs/protocol/protocol.md — Broadcasting a
+  (snapshot lines 771–805); [docs/protocol/protocol.md — Broadcasting a
   message (Transaction 355) – admin/server
   initiated](docs/protocol/protocol.md#broadcasting-a-message-transaction-355--adminserver-initiated)
-  (snapshot lines 1358–1372); [docs/protocol/protocol.md — Changing user
+  (snapshot lines 1363–1377); [docs/protocol/protocol.md — Changing user
   settings (Transaction 304) – client
   initiates](docs/protocol/protocol.md#changing-user-settings-transaction-304--client-initiates)
-  (snapshot lines 638–674)
+  (snapshot lines 642–678)
 - **Question:** What counters, windows, limits and reset conditions cause
   rejection, delayed handling, ACK-then-close or disconnection for each
   operation?
@@ -3414,7 +3414,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Legacy message board (Transactions
   101, 102,
   103)](docs/protocol/protocol.md#legacy-message-board-transactions-101-102-103)
-  (snapshot lines 831–855)
+  (snapshot lines 835–859)
 - **Question:** What are the aggregate 101 format, append/replace rules for
   103, post size limits, persistence and 102 update ordering/recipients?
 - **Implementation impact:** Keeping the old board in scope does not yet
@@ -3494,13 +3494,13 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Listing files in a folder
   (Transaction 200) – client
   initiates](docs/protocol/protocol.md#listing-files-in-a-folder-transaction-200--client-initiates)
-  (snapshot lines 871–883); [docs/protocol/protocol.md — Moving files/folders
+  (snapshot lines 875–887); [docs/protocol/protocol.md — Moving files/folders
   (Transaction 208) – client
   initiates](docs/protocol/protocol.md#moving-filesfolders-transaction-208--client-initiates)
-  (snapshot lines 1007–1022); [docs/protocol/protocol.md — Listing news
+  (snapshot lines 1011–1026); [docs/protocol/protocol.md — Listing news
   categories (Transaction 370) – client
   initiates](docs/protocol/protocol.md#listing-news-categories-transaction-370--client-initiates)
-  (snapshot lines 1129–1149)
+  (snapshot lines 1133–1153)
 - **Question:** What are the counts, component records, reserved bytes, root
   representation, limits and normalization rules for fields 202/212/325, and
   do those fields share a grammar?
@@ -3579,7 +3579,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Listing files in a folder
   (Transaction 200) – client
   initiates](docs/protocol/protocol.md#listing-files-in-a-folder-transaction-200--client-initiates)
-  (snapshot lines 871–883)
+  (snapshot lines 875–887)
 - **Question:** What are the exact field-200 offsets, metadata/tag meanings,
   size widths, entry kinds, sort order and empty-list representation?
 - **Implementation impact:** A client cannot render or navigate file listings
@@ -3622,7 +3622,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Getting file/folder info
   (Transaction 206) – client
   initiates](docs/protocol/protocol.md#getting-filefolder-info-transaction-206--client-initiates)
-  (snapshot lines 966–985)
+  (snapshot lines 970–989)
 - **Question:** Which fields and widths occur for files, folders, aliases and
   special items, including descriptive 205/206, raw 213 and size/date
   omissions?
@@ -3671,7 +3671,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Deleting a file (Transaction 204)
   – client
   initiates](docs/protocol/protocol.md#deleting-a-file-transaction-204--client-initiates)
-  (snapshot lines 931–946)
+  (snapshot lines 935–950)
 - **Question:** Can 204 remove nonempty folders, which errors apply to
   missing/root/protected targets, and what state/notifications follow a
   partial filesystem failure?
@@ -3726,7 +3726,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Creating a new folder (Transaction
   205) – client
   initiates](docs/protocol/protocol.md#creating-a-new-folder-transaction-205--client-initiates)
-  (snapshot lines 947–965)
+  (snapshot lines 951–969)
 - **Question:** How are name/path defaults, existing names, invalid names,
   missing parents and per-folder privilege checks handled by 205?
 - **Implementation impact:** An encoder can issue a valid TLV request but
@@ -3768,7 +3768,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Setting file/folder info
   (Transaction 207) – client
   initiates](docs/protocol/protocol.md#setting-filefolder-info-transaction-207--client-initiates)
-  (snapshot lines 986–1006)
+  (snapshot lines 990–1010)
 - **Question:** Do omitted/empty 210 and 211 preserve, clear or reject values,
   and what happens when one permitted sub-operation succeeds and another
   fails?
@@ -3807,7 +3807,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Moving files/folders (Transaction
   208) – client
   initiates](docs/protocol/protocol.md#moving-filesfolders-transaction-208--client-initiates)
-  (snapshot lines 1007–1022)
+  (snapshot lines 1011–1026)
 - **Question:** How do destination conflicts, aliases, cross-volume moves and
   interrupted filesystem operations affect 208 and its ACK/error result?
 - **Implementation impact:** The operation name does not establish overwrite,
@@ -3848,7 +3848,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Creating an alias (shortcut)
   (Transaction 209) – client
   initiates](docs/protocol/protocol.md#creating-an-alias-shortcut-transaction-209--client-initiates)
-  (snapshot lines 1023–1036);
+  (snapshot lines 1027–1040);
   [docs/native-evidence/native-missing-alias-preparation.md — R04: selection
   completed, parent checkpoint
   missed](docs/native-evidence/native-missing-alias-preparation.md#r04-selection-completed-parent-checkpoint-missed)
@@ -3929,10 +3929,10 @@ silently made normative by being listed as a question.
   investigation.
 - **Sources:** [docs/protocol/protocol.md — Transfer connection and reference
   cleanup](docs/protocol/protocol.md#transfer-connection-and-reference-cleanup)
-  (snapshot lines 1097–1117); [docs/protocol/protocol.md — Banner download
+  (snapshot lines 1101–1121); [docs/protocol/protocol.md — Banner download
   (Transaction 212) – client
   initiates](docs/protocol/protocol.md#banner-download-transaction-212--client-initiates)
-  (snapshot lines 1078–1096)
+  (snapshot lines 1082–1100)
 - **Question:** What are every offset/width, type value, reserved field and
   reference-matching rule, and how do unknown, expired or other-session
   references fail?
@@ -3975,13 +3975,13 @@ silently made normative by being listed as a question.
   investigation.
 - **Sources:** [docs/protocol/protocol.md — Transfer connection and reference
   cleanup](docs/protocol/protocol.md#transfer-connection-and-reference-cleanup)
-  (snapshot lines 1097–1117); [docs/protocol/protocol.md — Downloading a file
+  (snapshot lines 1101–1121); [docs/protocol/protocol.md — Downloading a file
   (Transaction 202) – client
   initiates](docs/protocol/protocol.md#downloading-a-file-transaction-202--client-initiates)
-  (snapshot lines 884–914); [docs/protocol/protocol.md — Uploading a file
+  (snapshot lines 888–918); [docs/protocol/protocol.md — Uploading a file
   (Transaction 203) – client
   initiates](docs/protocol/protocol.md#uploading-a-file-transaction-203--client-initiates)
-  (snapshot lines 915–930)
+  (snapshot lines 919–934)
 - **Question:** What are stream headers, metadata/fork records, lengths,
   padding, order and termination for ordinary Mac files versus raw/preview
   transfers?
@@ -4025,7 +4025,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Downloading a file (Transaction
   202) – client
   initiates](docs/protocol/protocol.md#downloading-a-file-transaction-202--client-initiates)
-  (snapshot lines 884–914)
+  (snapshot lines 888–918)
 - **Question:** Which 204 values/defaults choose each mode, how are 108/207
   calculated and when are 107/116 omitted or mandatory?
 - **Implementation impact:** A successful zero-size response or differing
@@ -4066,10 +4066,10 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Uploading a file (Transaction 203)
   – client
   initiates](docs/protocol/protocol.md#uploading-a-file-transaction-203--client-initiates)
-  (snapshot lines 915–930); [docs/protocol/protocol.md — Downloading a file
+  (snapshot lines 919–934); [docs/protocol/protocol.md — Downloading a file
   (Transaction 202) – client
   initiates](docs/protocol/protocol.md#downloading-a-file-transaction-202--client-initiates)
-  (snapshot lines 884–914)
+  (snapshot lines 888–918)
 - **Question:** What is the nested field-203 grammar, which forks/offsets it
   covers, and how are mismatch, completed and missing partial files handled?
 - **Implementation impact:** Neither upload nor download resume can be
@@ -4114,7 +4114,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Downloading an entire folder
   (Transaction 210) – client
   initiates](docs/protocol/protocol.md#downloading-an-entire-folder-transaction-210--client-initiates)
-  (snapshot lines 1037–1057)
+  (snapshot lines 1041–1061)
 - **Question:** What are entry/path records, actions, traversal order,
   aggregate counts/sizes, skips and resume transitions for 210?
 - **Implementation impact:** The known initiation fields do not describe a
@@ -4161,7 +4161,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Uploading an entire folder
   (Transaction 213) – client
   initiates](docs/protocol/protocol.md#uploading-an-entire-folder-transaction-213--client-initiates)
-  (snapshot lines 1058–1077)
+  (snapshot lines 1062–1081)
 - **Question:** How are directories/files framed, acknowledged, counted,
   resumed or rolled back in 213, and how do empty transfers complete?
 - **Implementation impact:** Assuming the inverse of download would invent
@@ -4210,13 +4210,13 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Downloading a file (Transaction
   202) – client
   initiates](docs/protocol/protocol.md#downloading-a-file-transaction-202--client-initiates)
-  (snapshot lines 884–914); [docs/protocol/protocol.md — Downloading an entire
+  (snapshot lines 888–918); [docs/protocol/protocol.md — Downloading an entire
   folder (Transaction 210) – client
   initiates](docs/protocol/protocol.md#downloading-an-entire-folder-transaction-210--client-initiates)
-  (snapshot lines 1037–1057); [docs/protocol/protocol.md — File services
+  (snapshot lines 1041–1061); [docs/protocol/protocol.md — File services
   (files and
   folders)](docs/protocol/protocol.md#file-services-files-and-folders)
-  (snapshot lines 856–870)
+  (snapshot lines 860–874)
 - **Question:** What fields/type/ordering does 211 use, how do queue positions
   and slots change, and when should the client connect, wait or retry?
 - **Implementation impact:** Queued transfers cannot make reliable progress
@@ -4261,7 +4261,7 @@ silently made normative by being listed as a question.
   investigation.
 - **Sources:** [docs/protocol/protocol.md — Transfer connection and reference
   cleanup](docs/protocol/protocol.md#transfer-connection-and-reference-cleanup)
-  (snapshot lines 1097–1117)
+  (snapshot lines 1101–1121)
 - **Question:** Does 214 cancel queued/active/completed transfers, who owns
   the reference, and how are zero, unknown, duplicate or racing requests
   acknowledged?
@@ -4310,10 +4310,10 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Banner download (Transaction 212)
   – client
   initiates](docs/protocol/protocol.md#banner-download-transaction-212--client-initiates)
-  (snapshot lines 1078–1096); [docs/protocol/protocol.md — Banner metadata
+  (snapshot lines 1082–1100); [docs/protocol/protocol.md — Banner metadata
   (Transaction 122) – server
   initiates](docs/protocol/protocol.md#banner-metadata-transaction-122--server-initiates)
-  (snapshot lines 488–502)
+  (snapshot lines 492–506)
 - **Question:** Is banner content raw or flattened, what exact bytes/size are
   transferred, and what happens if a configured banner changes or disappears
   after metadata delivery?
@@ -4361,13 +4361,13 @@ silently made normative by being listed as a question.
   investigation.
 - **Sources:** [docs/protocol/protocol.md — File services (files and
   folders)](docs/protocol/protocol.md#file-services-files-and-folders)
-  (snapshot lines 856–870); [docs/protocol/protocol.md — Transfer connection
+  (snapshot lines 860–874); [docs/protocol/protocol.md — Transfer connection
   and reference
   cleanup](docs/protocol/protocol.md#transfer-connection-and-reference-cleanup)
-  (snapshot lines 1097–1117); [docs/protocol/protocol.md — Uploading an entire
+  (snapshot lines 1101–1121); [docs/protocol/protocol.md — Uploading an entire
   folder (Transaction 213) – client
   initiates](docs/protocol/protocol.md#uploading-an-entire-folder-transaction-213--client-initiates)
-  (snapshot lines 1058–1077)
+  (snapshot lines 1062–1081)
 - **Question:** Which byte counts or markers prove completion, and what
   survives EOF, timeout, reconnect, disk-full, oversized files or an
   interrupted upload?
@@ -4476,9 +4476,9 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Listing news categories
   (Transaction 370) – client
   initiates](docs/protocol/protocol.md#listing-news-categories-transaction-370--client-initiates)
-  (snapshot lines 1129–1149); [docs/protocol/protocol.md — News
+  (snapshot lines 1133–1153); [docs/protocol/protocol.md — News
   hierarchy](docs/protocol/protocol.md#news-hierarchy) (snapshot lines
-  1120–1128)
+  1124–1132)
 - **Question:** What are nested 320/323 record layouts and kind/count fields,
   and what peers actually send version values around literal threshold 15?
 - **Implementation impact:** A known top-level field switch does not permit
@@ -4529,7 +4529,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Listing news articles (Transaction
   371) – client
   initiates](docs/protocol/protocol.md#listing-news-articles-transaction-371--client-initiates)
-  (snapshot lines 1150–1163)
+  (snapshot lines 1154–1167)
 - **Question:** What are field-321 headers, article records, counts, flags,
   dates, flavour records, ordering and size limits?
 - **Implementation impact:** The correction to one containing field still
@@ -4580,7 +4580,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Reading a news article
   (Transaction 400) – client
   initiates](docs/protocol/protocol.md#reading-a-news-article-transaction-400--client-initiates)
-  (snapshot lines 1164–1194); [docs/protocol/date-contracts.md — Producer and
+  (snapshot lines 1168–1198); [docs/protocol/date-contracts.md — Producer and
   consumer
   registry](docs/protocol/date-contracts.md#producer-and-consumer-registry)
   (snapshot lines 50–69)
@@ -4641,7 +4641,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Posting a news article
   (Transaction 410) – client
   initiates](docs/protocol/protocol.md#posting-a-news-article-transaction-410--client-initiates)
-  (snapshot lines 1195–1216)
+  (snapshot lines 1199–1220)
 - **Question:** How do omitted/zero 326, flags 334, supported flavours and
   body limits affect creation, and how is the resulting ID or update
   discovered after ACK?
@@ -4700,7 +4700,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Deleting a news article
   (Transaction 411) – client
   initiates](docs/protocol/protocol.md#deleting-a-news-article-transaction-411--client-initiates)
-  (snapshot lines 1217–1232)
+  (snapshot lines 1221–1236)
 - **Question:** What values/widths does 337 accept, and how are descendants,
   orphans, navigation IDs and notifications updated on success or partial
   failure?
@@ -4741,10 +4741,10 @@ silently made normative by being listed as a question.
   investigation.
 - **Sources:** [docs/protocol/protocol.md — News
   hierarchy](docs/protocol/protocol.md#news-hierarchy) (snapshot lines
-  1120–1128); [docs/protocol/protocol.md — Managing news structure
+  1124–1132); [docs/protocol/protocol.md — Managing news structure
   (Transactions 380, 381, 382) – client initiates
   (admin/mods)](docs/protocol/protocol.md#managing-news-structure-transactions-380-381-382--client-initiates-adminmods)
-  (snapshot lines 1233–1253)
+  (snapshot lines 1237–1257)
 - **Question:** What nesting/type/depth rules apply, how are paths and name
   fields interpreted, and what happens on create/delete conflicts or subtree
   failures?
@@ -4798,7 +4798,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — User account management – client
   initiates (admin) (Tx
   350–353)](docs/protocol/protocol.md#user-account-management--client-initiates-admin-tx-350353)
-  (snapshot lines 1256–1308)
+  (snapshot lines 1260–1313)
 - **Question:** What is field 111's wire type, presence/default rule, stored
   meaning and effect on 350/353?
 - **Implementation impact:** The documented account schema explicitly contains
@@ -4891,7 +4891,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — User account management – client
   initiates (admin) (Tx
   350–353)](docs/protocol/protocol.md#user-account-management--client-initiates-admin-tx-350353)
-  (snapshot lines 1256–1308)
+  (snapshot lines 1260–1313)
 - **Question:** How are target login, rename, absent/empty password, literal
   x, duplicate names, protected-account deletion and partial updates handled?
 - **Implementation impact:** Treating the 352 placeholder as an
@@ -4989,12 +4989,12 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — User account management – client
   initiates (admin) (Tx
   350–353)](docs/protocol/protocol.md#user-account-management--client-initiates-admin-tx-350353)
-  (snapshot lines 1256–1308); [docs/protocol/protocol.md — User access
+  (snapshot lines 1260–1313); [docs/protocol/protocol.md — User access
   privileges (Transaction 354) – server
   initiates](docs/protocol/protocol.md#user-access-privileges-transaction-354--server-initiates)
-  (snapshot lines 503–511); [docs/protocol/protocol.md — Additional admin
+  (snapshot lines 507–515); [docs/protocol/protocol.md — Additional admin
   privileges note](docs/protocol/protocol.md#additional-admin-privileges-note)
-  (snapshot lines 1373–1381)
+  (snapshot lines 1378–1386)
 - **Question:** When do edited privileges, names or passwords affect current
   sessions, does deletion disconnect them, and what 354/301 notifications
   occur?
@@ -5055,7 +5055,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Disconnecting a user (Transaction
   110 & 111) – admin/server
   use](docs/protocol/protocol.md#disconnecting-a-user-transaction-110--111--adminserver-use)
-  (snapshot lines 1309–1357)
+  (snapshot lines 1314–1362)
 - **Question:** What exactly do options 1 and 2 do, including identity
   matching, ranges/duration, optional data 101, reconnection and protected
   users?
@@ -5186,10 +5186,10 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Disconnecting a user (Transaction
   110 & 111) – admin/server
   use](docs/protocol/protocol.md#disconnecting-a-user-transaction-110--111--adminserver-use)
-  (snapshot lines 1309–1357); [docs/protocol/protocol.md — Additional observed
+  (snapshot lines 1314–1362); [docs/protocol/protocol.md — Additional observed
   requests and scope
   gaps](docs/protocol/protocol.md#additional-observed-requests-and-scope-gaps)
-  (snapshot lines 1382–1432)
+  (snapshot lines 1387–1437)
 - **Question:** Does any native producer actually emit 111, under which
   conditions, with what fields and delivery/closure ordering?
 - **Implementation impact:** A retained catalogue entry cannot yet be
@@ -5223,7 +5223,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Broadcasting a message
   (Transaction 355) – admin/server
   initiated](docs/protocol/protocol.md#broadcasting-a-message-transaction-355--adminserver-initiated)
-  (snapshot lines 1358–1372)
+  (snapshot lines 1363–1377)
 - **Question:** Does a console-generated broadcast use the same 355 schema,
   and which connected/logged-in/refusing users receive each origin's
   broadcast?
@@ -5268,7 +5268,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Additional observed requests and
   scope
   gaps](docs/protocol/protocol.md#additional-observed-requests-and-scope-gaps)
-  (snapshot lines 1382–1432)
+  (snapshot lines 1387–1437)
 - **Question:** What does 348 do, what fields and privileges apply, and how
   are its potentially nested account records serialized?
 - **Implementation impact:** An observed dispatcher entry cannot be advertised
@@ -5308,7 +5308,7 @@ silently made normative by being listed as a question.
 - **Sources:** [docs/protocol/protocol.md — Additional observed requests and
   scope
   gaps](docs/protocol/protocol.md#additional-observed-requests-and-scope-gaps)
-  (snapshot lines 1382–1432)
+  (snapshot lines 1387–1437)
 - **Question:** What indexed/transitive fields does 349 consume, how are batch
   entries delimited, and are failures atomic or per-entry?
 - **Implementation impact:** Implementing guessed batch semantics can mutate
@@ -5619,7 +5619,7 @@ silently made normative by being listed as a question.
   matrix](docs/mxd/compatibility-matrix.md#compatibility-matrix) (snapshot
   lines 49–67); [docs/protocol/protocol.md — References and correction
   traceability](docs/protocol/protocol.md#references-and-correction-traceability)
-  (snapshot lines 1433–1478)
+  (snapshot lines 1438–1483)
 - **Question:** Which release/client/server configurations do the selected RCS
   trunk snapshots represent, and how do the default vendor branch and build
   options differ?
@@ -6105,7 +6105,7 @@ silently made normative by being listed as a question.
   investigation.
 - **Sources:** [docs/protocol/protocol.md — References and correction
   traceability](docs/protocol/protocol.md#references-and-correction-traceability)
-  (snapshot lines 1433–1478); [docs/provenance/baseline-correction-map.md —
+  (snapshot lines 1438–1483); [docs/provenance/baseline-correction-map.md —
   Baseline correction
   map](docs/provenance/baseline-correction-map.md#baseline-correction-map)
   (snapshot lines 1–119); [docs/mxd/compatibility-matrix.md — Scope and status
@@ -6161,57 +6161,57 @@ of binary paths, clients or packet inputs.
 | docs/protocol/protocol.md | [6 Implementation checklist](docs/protocol/protocol.md#6-implementation-checklist) | 312–325 | [GAP-084](#gap-084) |
 | docs/protocol/protocol.md | [User login and presence](docs/protocol/protocol.md#user-login-and-presence) | 326–327 | 25 gaps; see section-specific rows and JSON register |
 | docs/protocol/protocol.md | [Session handshake (before transactions begin)](docs/protocol/protocol.md#session-handshake-before-transactions-begin) | 328–335 | [GAP-007](#gap-007), [GAP-008](#gap-008) |
-| docs/protocol/protocol.md | [Login (Transaction 107) – client initiates](docs/protocol/protocol.md#login-transaction-107--client-initiates) | 336–406 | 10 gaps; see section-specific rows and JSON register |
-| docs/protocol/protocol.md | [Server agreement (Transaction 109) – server initiates](docs/protocol/protocol.md#server-agreement-transaction-109--server-initiates) | 407–441 | [GAP-025](#gap-025), [GAP-027](#gap-027) |
-| docs/protocol/protocol.md | [Agreement acceptance (Transaction 121) – client initiates](docs/protocol/protocol.md#agreement-acceptance-transaction-121--client-initiates) | 442–487 | [GAP-007](#gap-007), [GAP-025](#gap-025), [GAP-027](#gap-027), [GAP-029](#gap-029), [GAP-030](#gap-030) |
-| docs/protocol/protocol.md | [Banner metadata (Transaction 122) – server initiates](docs/protocol/protocol.md#banner-metadata-transaction-122--server-initiates) | 488–502 | [GAP-028](#gap-028), [GAP-063](#gap-063) |
-| docs/protocol/protocol.md | [User access privileges (Transaction 354) – server initiates](docs/protocol/protocol.md#user-access-privileges-transaction-354--server-initiates) | 503–511 | [GAP-031](#gap-031), [GAP-032](#gap-032), [GAP-073](#gap-073) |
-| docs/protocol/protocol.md | [Access privilege bits (Field 110)](docs/protocol/protocol.md#access-privilege-bits-field-110) | 512–562 | [GAP-031](#gap-031), [GAP-032](#gap-032) |
-| docs/protocol/protocol.md | [Retrieving the user list (Transaction 300) – client initiates](docs/protocol/protocol.md#retrieving-the-user-list-transaction-300--client-initiates) | 563–600 | [GAP-033](#gap-033), [GAP-034](#gap-034), [GAP-035](#gap-035) |
-| docs/protocol/protocol.md | [User appearance and updates (Transaction 301 & 302) – server initiates](docs/protocol/protocol.md#user-appearance-and-updates-transaction-301--302--server-initiates) | 601–619 | [GAP-034](#gap-034), [GAP-035](#gap-035), [GAP-036](#gap-036) |
-| docs/protocol/protocol.md | [Viewing user info (Transaction 303) – client initiates](docs/protocol/protocol.md#viewing-user-info-transaction-303--client-initiates) | 620–637 | [GAP-037](#gap-037) |
-| docs/protocol/protocol.md | [Changing user settings (Transaction 304) – client initiates](docs/protocol/protocol.md#changing-user-settings-transaction-304--client-initiates) | 638–674 | [GAP-006](#gap-006), [GAP-016](#gap-016), [GAP-019](#gap-019), [GAP-029](#gap-029), [GAP-030](#gap-030), [GAP-045](#gap-045) |
-| docs/protocol/protocol.md | [Chat (public and private chat rooms)](docs/protocol/protocol.md#chat-public-and-private-chat-rooms) | 675–676 | 13 gaps; see section-specific rows and JSON register |
-| docs/protocol/protocol.md | [Sending a chat message (Transaction 105) – client initiates](docs/protocol/protocol.md#sending-a-chat-message-transaction-105--client-initiates) | 677–688 | [GAP-006](#gap-006), [GAP-019](#gap-019), [GAP-038](#gap-038), [GAP-042](#gap-042), [GAP-044](#gap-044), [GAP-045](#gap-045) |
-| docs/protocol/protocol.md | [Receiving a chat message (Transaction 106) – server initiates](docs/protocol/protocol.md#receiving-a-chat-message-transaction-106--server-initiates) | 689–699 | [GAP-018](#gap-018), [GAP-042](#gap-042) |
-| docs/protocol/protocol.md | [Joining a chat room (Transaction 115) – client initiates](docs/protocol/protocol.md#joining-a-chat-room-transaction-115--client-initiates) | 700–710 | [GAP-038](#gap-038), [GAP-040](#gap-040) |
-| docs/protocol/protocol.md | [Leaving a chat room (Transaction 116) – client initiates](docs/protocol/protocol.md#leaving-a-chat-room-transaction-116--client-initiates) | 711–720 | [GAP-006](#gap-006), [GAP-036](#gap-036), [GAP-040](#gap-040) |
-| docs/protocol/protocol.md | [Chat room notifications (Transactions 117 & 118) – server initiates](docs/protocol/protocol.md#chat-room-notifications-transactions-117--118--server-initiates) | 721–732 | [GAP-040](#gap-040) |
-| docs/protocol/protocol.md | [Chat invitations (Transactions 112, 113, 114) – private chats](docs/protocol/protocol.md#chat-invitations-transactions-112-113-114--private-chats) | 733–755 | [GAP-017](#gap-017), [GAP-033](#gap-033), [GAP-038](#gap-038), [GAP-039](#gap-039) |
-| docs/protocol/protocol.md | [Chat subject management (Transactions 119 & 120)](docs/protocol/protocol.md#chat-subject-management-transactions-119--120) | 756–764 | [GAP-041](#gap-041) |
-| docs/protocol/protocol.md | [Private messaging (instant messages)](docs/protocol/protocol.md#private-messaging-instant-messages) | 765–766 | [GAP-021](#gap-021), [GAP-030](#gap-030), [GAP-043](#gap-043), [GAP-044](#gap-044), [GAP-045](#gap-045), [GAP-046](#gap-046) |
-| docs/protocol/protocol.md | [Sending an instant message (Transaction 108) – client initiates](docs/protocol/protocol.md#sending-an-instant-message-transaction-108--client-initiates) | 767–801 | [GAP-021](#gap-021), [GAP-030](#gap-030), [GAP-043](#gap-043), [GAP-045](#gap-045) |
-| docs/protocol/protocol.md | [Receiving a private message (Transaction 104) – server initiates](docs/protocol/protocol.md#receiving-a-private-message-transaction-104--server-initiates) | 802–830 | [GAP-044](#gap-044) |
-| docs/protocol/protocol.md | [Legacy message board (Transactions 101, 102, 103)](docs/protocol/protocol.md#legacy-message-board-transactions-101-102-103) | 831–855 | [GAP-046](#gap-046) |
-| docs/protocol/protocol.md | [File services (files and folders)](docs/protocol/protocol.md#file-services-files-and-folders) | 856–870 | 25 gaps; see section-specific rows and JSON register |
-| docs/protocol/protocol.md | [Listing files in a folder (Transaction 200) – client initiates](docs/protocol/protocol.md#listing-files-in-a-folder-transaction-200--client-initiates) | 871–883 | [GAP-018](#gap-018), [GAP-047](#gap-047), [GAP-048](#gap-048) |
-| docs/protocol/protocol.md | [Downloading a file (Transaction 202) – client initiates](docs/protocol/protocol.md#downloading-a-file-transaction-202--client-initiates) | 884–914 | [GAP-015](#gap-015), [GAP-056](#gap-056), [GAP-057](#gap-057), [GAP-058](#gap-058), [GAP-061](#gap-061) |
-| docs/protocol/protocol.md | [Uploading a file (Transaction 203) – client initiates](docs/protocol/protocol.md#uploading-a-file-transaction-203--client-initiates) | 915–930 | [GAP-056](#gap-056), [GAP-058](#gap-058) |
-| docs/protocol/protocol.md | [Deleting a file (Transaction 204) – client initiates](docs/protocol/protocol.md#deleting-a-file-transaction-204--client-initiates) | 931–946 | [GAP-050](#gap-050) |
-| docs/protocol/protocol.md | [Creating a new folder (Transaction 205) – client initiates](docs/protocol/protocol.md#creating-a-new-folder-transaction-205--client-initiates) | 947–965 | [GAP-051](#gap-051) |
-| docs/protocol/protocol.md | [Getting file/folder info (Transaction 206) – client initiates](docs/protocol/protocol.md#getting-filefolder-info-transaction-206--client-initiates) | 966–985 | [GAP-049](#gap-049) |
-| docs/protocol/protocol.md | [Setting file/folder info (Transaction 207) – client initiates](docs/protocol/protocol.md#setting-filefolder-info-transaction-207--client-initiates) | 986–1006 | [GAP-052](#gap-052) |
-| docs/protocol/protocol.md | [Moving files/folders (Transaction 208) – client initiates](docs/protocol/protocol.md#moving-filesfolders-transaction-208--client-initiates) | 1007–1022 | [GAP-047](#gap-047), [GAP-053](#gap-053) |
-| docs/protocol/protocol.md | [Creating an alias (shortcut) (Transaction 209) – client initiates](docs/protocol/protocol.md#creating-an-alias-shortcut-transaction-209--client-initiates) | 1023–1036 | [GAP-054](#gap-054) |
-| docs/protocol/protocol.md | [Downloading an entire folder (Transaction 210) – client initiates](docs/protocol/protocol.md#downloading-an-entire-folder-transaction-210--client-initiates) | 1037–1057 | [GAP-059](#gap-059), [GAP-061](#gap-061) |
-| docs/protocol/protocol.md | [Uploading an entire folder (Transaction 213) – client initiates](docs/protocol/protocol.md#uploading-an-entire-folder-transaction-213--client-initiates) | 1058–1077 | [GAP-060](#gap-060), [GAP-064](#gap-064) |
-| docs/protocol/protocol.md | [Banner download (Transaction 212) – client initiates](docs/protocol/protocol.md#banner-download-transaction-212--client-initiates) | 1078–1096 | [GAP-028](#gap-028), [GAP-055](#gap-055), [GAP-063](#gap-063) |
-| docs/protocol/protocol.md | [Transfer connection and reference cleanup](docs/protocol/protocol.md#transfer-connection-and-reference-cleanup) | 1097–1117 | [GAP-009](#gap-009), [GAP-010](#gap-010), [GAP-033](#gap-033), [GAP-055](#gap-055), [GAP-056](#gap-056), [GAP-062](#gap-062), [GAP-064](#gap-064) |
-| docs/protocol/protocol.md | [News (bulletin board system)](docs/protocol/protocol.md#news-bulletin-board-system) | 1118–1119 | 10 gaps; see section-specific rows and JSON register |
-| docs/protocol/protocol.md | [News hierarchy](docs/protocol/protocol.md#news-hierarchy) | 1120–1128 | [GAP-065](#gap-065), [GAP-070](#gap-070) |
-| docs/protocol/protocol.md | [Listing news categories (Transaction 370) – client initiates](docs/protocol/protocol.md#listing-news-categories-transaction-370--client-initiates) | 1129–1149 | [GAP-047](#gap-047), [GAP-065](#gap-065) |
-| docs/protocol/protocol.md | [Listing news articles (Transaction 371) – client initiates](docs/protocol/protocol.md#listing-news-articles-transaction-371--client-initiates) | 1150–1163 | [GAP-066](#gap-066) |
-| docs/protocol/protocol.md | [Reading a news article (Transaction 400) – client initiates](docs/protocol/protocol.md#reading-a-news-article-transaction-400--client-initiates) | 1164–1194 | [GAP-020](#gap-020), [GAP-067](#gap-067) |
-| docs/protocol/protocol.md | [Posting a news article (Transaction 410) – client initiates](docs/protocol/protocol.md#posting-a-news-article-transaction-410--client-initiates) | 1195–1216 | [GAP-021](#gap-021), [GAP-068](#gap-068) |
-| docs/protocol/protocol.md | [Deleting a news article (Transaction 411) – client initiates](docs/protocol/protocol.md#deleting-a-news-article-transaction-411--client-initiates) | 1217–1232 | [GAP-069](#gap-069) |
-| docs/protocol/protocol.md | [Managing news structure (Transactions 380, 381, 382) – client initiates (admin/mods)](docs/protocol/protocol.md#managing-news-structure-transactions-380-381-382--client-initiates-adminmods) | 1233–1253 | [GAP-032](#gap-032), [GAP-070](#gap-070) |
-| docs/protocol/protocol.md | [Administrative functions](docs/protocol/protocol.md#administrative-functions) | 1254–1255 | 17 gaps; see section-specific rows and JSON register |
-| docs/protocol/protocol.md | [User account management – client initiates (admin) (Tx 350–353)](docs/protocol/protocol.md#user-account-management--client-initiates-admin-tx-350353) | 1256–1308 | 9 gaps; see section-specific rows and JSON register |
-| docs/protocol/protocol.md | [Disconnecting a user (Transaction 110 & 111) – admin/server use](docs/protocol/protocol.md#disconnecting-a-user-transaction-110--111--adminserver-use) | 1309–1357 | [GAP-003](#gap-003), [GAP-036](#gap-036), [GAP-044](#gap-044), [GAP-074](#gap-074), [GAP-075](#gap-075) |
-| docs/protocol/protocol.md | [Broadcasting a message (Transaction 355) – admin/server initiated](docs/protocol/protocol.md#broadcasting-a-message-transaction-355--adminserver-initiated) | 1358–1372 | [GAP-045](#gap-045), [GAP-076](#gap-076) |
-| docs/protocol/protocol.md | [Additional admin privileges note](docs/protocol/protocol.md#additional-admin-privileges-note) | 1373–1381 | [GAP-038](#gap-038), [GAP-073](#gap-073) |
-| docs/protocol/protocol.md | [Additional observed requests and scope gaps](docs/protocol/protocol.md#additional-observed-requests-and-scope-gaps) | 1382–1432 | [GAP-005](#gap-005), [GAP-007](#gap-007), [GAP-075](#gap-075), [GAP-077](#gap-077), [GAP-078](#gap-078), [GAP-079](#gap-079) |
-| docs/protocol/protocol.md | [References and correction traceability](docs/protocol/protocol.md#references-and-correction-traceability) | 1433–1478 | [GAP-083](#gap-083), [GAP-087](#gap-087) |
+| docs/protocol/protocol.md | [Login (Transaction 107) – client initiates](docs/protocol/protocol.md#login-transaction-107--client-initiates) | 336–410 | 10 gaps; see section-specific rows and JSON register |
+| docs/protocol/protocol.md | [Server agreement (Transaction 109) – server initiates](docs/protocol/protocol.md#server-agreement-transaction-109--server-initiates) | 411–445 | [GAP-025](#gap-025), [GAP-027](#gap-027) |
+| docs/protocol/protocol.md | [Agreement acceptance (Transaction 121) – client initiates](docs/protocol/protocol.md#agreement-acceptance-transaction-121--client-initiates) | 446–491 | [GAP-007](#gap-007), [GAP-025](#gap-025), [GAP-027](#gap-027), [GAP-029](#gap-029), [GAP-030](#gap-030) |
+| docs/protocol/protocol.md | [Banner metadata (Transaction 122) – server initiates](docs/protocol/protocol.md#banner-metadata-transaction-122--server-initiates) | 492–506 | [GAP-028](#gap-028), [GAP-063](#gap-063) |
+| docs/protocol/protocol.md | [User access privileges (Transaction 354) – server initiates](docs/protocol/protocol.md#user-access-privileges-transaction-354--server-initiates) | 507–515 | [GAP-031](#gap-031), [GAP-032](#gap-032), [GAP-073](#gap-073) |
+| docs/protocol/protocol.md | [Access privilege bits (Field 110)](docs/protocol/protocol.md#access-privilege-bits-field-110) | 516–566 | [GAP-031](#gap-031), [GAP-032](#gap-032) |
+| docs/protocol/protocol.md | [Retrieving the user list (Transaction 300) – client initiates](docs/protocol/protocol.md#retrieving-the-user-list-transaction-300--client-initiates) | 567–604 | [GAP-033](#gap-033), [GAP-034](#gap-034), [GAP-035](#gap-035) |
+| docs/protocol/protocol.md | [User appearance and updates (Transaction 301 & 302) – server initiates](docs/protocol/protocol.md#user-appearance-and-updates-transaction-301--302--server-initiates) | 605–623 | [GAP-034](#gap-034), [GAP-035](#gap-035), [GAP-036](#gap-036) |
+| docs/protocol/protocol.md | [Viewing user info (Transaction 303) – client initiates](docs/protocol/protocol.md#viewing-user-info-transaction-303--client-initiates) | 624–641 | [GAP-037](#gap-037) |
+| docs/protocol/protocol.md | [Changing user settings (Transaction 304) – client initiates](docs/protocol/protocol.md#changing-user-settings-transaction-304--client-initiates) | 642–678 | [GAP-006](#gap-006), [GAP-016](#gap-016), [GAP-019](#gap-019), [GAP-029](#gap-029), [GAP-030](#gap-030), [GAP-045](#gap-045) |
+| docs/protocol/protocol.md | [Chat (public and private chat rooms)](docs/protocol/protocol.md#chat-public-and-private-chat-rooms) | 679–680 | 13 gaps; see section-specific rows and JSON register |
+| docs/protocol/protocol.md | [Sending a chat message (Transaction 105) – client initiates](docs/protocol/protocol.md#sending-a-chat-message-transaction-105--client-initiates) | 681–692 | [GAP-006](#gap-006), [GAP-019](#gap-019), [GAP-038](#gap-038), [GAP-042](#gap-042), [GAP-044](#gap-044), [GAP-045](#gap-045) |
+| docs/protocol/protocol.md | [Receiving a chat message (Transaction 106) – server initiates](docs/protocol/protocol.md#receiving-a-chat-message-transaction-106--server-initiates) | 693–703 | [GAP-018](#gap-018), [GAP-042](#gap-042) |
+| docs/protocol/protocol.md | [Joining a chat room (Transaction 115) – client initiates](docs/protocol/protocol.md#joining-a-chat-room-transaction-115--client-initiates) | 704–714 | [GAP-038](#gap-038), [GAP-040](#gap-040) |
+| docs/protocol/protocol.md | [Leaving a chat room (Transaction 116) – client initiates](docs/protocol/protocol.md#leaving-a-chat-room-transaction-116--client-initiates) | 715–724 | [GAP-006](#gap-006), [GAP-036](#gap-036), [GAP-040](#gap-040) |
+| docs/protocol/protocol.md | [Chat room notifications (Transactions 117 & 118) – server initiates](docs/protocol/protocol.md#chat-room-notifications-transactions-117--118--server-initiates) | 725–736 | [GAP-040](#gap-040) |
+| docs/protocol/protocol.md | [Chat invitations (Transactions 112, 113, 114) – private chats](docs/protocol/protocol.md#chat-invitations-transactions-112-113-114--private-chats) | 737–759 | [GAP-017](#gap-017), [GAP-033](#gap-033), [GAP-038](#gap-038), [GAP-039](#gap-039) |
+| docs/protocol/protocol.md | [Chat subject management (Transactions 119 & 120)](docs/protocol/protocol.md#chat-subject-management-transactions-119--120) | 760–768 | [GAP-041](#gap-041) |
+| docs/protocol/protocol.md | [Private messaging (instant messages)](docs/protocol/protocol.md#private-messaging-instant-messages) | 769–770 | [GAP-021](#gap-021), [GAP-030](#gap-030), [GAP-043](#gap-043), [GAP-044](#gap-044), [GAP-045](#gap-045), [GAP-046](#gap-046) |
+| docs/protocol/protocol.md | [Sending an instant message (Transaction 108) – client initiates](docs/protocol/protocol.md#sending-an-instant-message-transaction-108--client-initiates) | 771–805 | [GAP-021](#gap-021), [GAP-030](#gap-030), [GAP-043](#gap-043), [GAP-045](#gap-045) |
+| docs/protocol/protocol.md | [Receiving a private message (Transaction 104) – server initiates](docs/protocol/protocol.md#receiving-a-private-message-transaction-104--server-initiates) | 806–834 | [GAP-044](#gap-044) |
+| docs/protocol/protocol.md | [Legacy message board (Transactions 101, 102, 103)](docs/protocol/protocol.md#legacy-message-board-transactions-101-102-103) | 835–859 | [GAP-046](#gap-046) |
+| docs/protocol/protocol.md | [File services (files and folders)](docs/protocol/protocol.md#file-services-files-and-folders) | 860–874 | 25 gaps; see section-specific rows and JSON register |
+| docs/protocol/protocol.md | [Listing files in a folder (Transaction 200) – client initiates](docs/protocol/protocol.md#listing-files-in-a-folder-transaction-200--client-initiates) | 875–887 | [GAP-018](#gap-018), [GAP-047](#gap-047), [GAP-048](#gap-048) |
+| docs/protocol/protocol.md | [Downloading a file (Transaction 202) – client initiates](docs/protocol/protocol.md#downloading-a-file-transaction-202--client-initiates) | 888–918 | [GAP-015](#gap-015), [GAP-056](#gap-056), [GAP-057](#gap-057), [GAP-058](#gap-058), [GAP-061](#gap-061) |
+| docs/protocol/protocol.md | [Uploading a file (Transaction 203) – client initiates](docs/protocol/protocol.md#uploading-a-file-transaction-203--client-initiates) | 919–934 | [GAP-056](#gap-056), [GAP-058](#gap-058) |
+| docs/protocol/protocol.md | [Deleting a file (Transaction 204) – client initiates](docs/protocol/protocol.md#deleting-a-file-transaction-204--client-initiates) | 935–950 | [GAP-050](#gap-050) |
+| docs/protocol/protocol.md | [Creating a new folder (Transaction 205) – client initiates](docs/protocol/protocol.md#creating-a-new-folder-transaction-205--client-initiates) | 951–969 | [GAP-051](#gap-051) |
+| docs/protocol/protocol.md | [Getting file/folder info (Transaction 206) – client initiates](docs/protocol/protocol.md#getting-filefolder-info-transaction-206--client-initiates) | 970–989 | [GAP-049](#gap-049) |
+| docs/protocol/protocol.md | [Setting file/folder info (Transaction 207) – client initiates](docs/protocol/protocol.md#setting-filefolder-info-transaction-207--client-initiates) | 990–1010 | [GAP-052](#gap-052) |
+| docs/protocol/protocol.md | [Moving files/folders (Transaction 208) – client initiates](docs/protocol/protocol.md#moving-filesfolders-transaction-208--client-initiates) | 1011–1026 | [GAP-047](#gap-047), [GAP-053](#gap-053) |
+| docs/protocol/protocol.md | [Creating an alias (shortcut) (Transaction 209) – client initiates](docs/protocol/protocol.md#creating-an-alias-shortcut-transaction-209--client-initiates) | 1027–1040 | [GAP-054](#gap-054) |
+| docs/protocol/protocol.md | [Downloading an entire folder (Transaction 210) – client initiates](docs/protocol/protocol.md#downloading-an-entire-folder-transaction-210--client-initiates) | 1041–1061 | [GAP-059](#gap-059), [GAP-061](#gap-061) |
+| docs/protocol/protocol.md | [Uploading an entire folder (Transaction 213) – client initiates](docs/protocol/protocol.md#uploading-an-entire-folder-transaction-213--client-initiates) | 1062–1081 | [GAP-060](#gap-060), [GAP-064](#gap-064) |
+| docs/protocol/protocol.md | [Banner download (Transaction 212) – client initiates](docs/protocol/protocol.md#banner-download-transaction-212--client-initiates) | 1082–1100 | [GAP-028](#gap-028), [GAP-055](#gap-055), [GAP-063](#gap-063) |
+| docs/protocol/protocol.md | [Transfer connection and reference cleanup](docs/protocol/protocol.md#transfer-connection-and-reference-cleanup) | 1101–1121 | [GAP-009](#gap-009), [GAP-010](#gap-010), [GAP-033](#gap-033), [GAP-055](#gap-055), [GAP-056](#gap-056), [GAP-062](#gap-062), [GAP-064](#gap-064) |
+| docs/protocol/protocol.md | [News (bulletin board system)](docs/protocol/protocol.md#news-bulletin-board-system) | 1122–1123 | 10 gaps; see section-specific rows and JSON register |
+| docs/protocol/protocol.md | [News hierarchy](docs/protocol/protocol.md#news-hierarchy) | 1124–1132 | [GAP-065](#gap-065), [GAP-070](#gap-070) |
+| docs/protocol/protocol.md | [Listing news categories (Transaction 370) – client initiates](docs/protocol/protocol.md#listing-news-categories-transaction-370--client-initiates) | 1133–1153 | [GAP-047](#gap-047), [GAP-065](#gap-065) |
+| docs/protocol/protocol.md | [Listing news articles (Transaction 371) – client initiates](docs/protocol/protocol.md#listing-news-articles-transaction-371--client-initiates) | 1154–1167 | [GAP-066](#gap-066) |
+| docs/protocol/protocol.md | [Reading a news article (Transaction 400) – client initiates](docs/protocol/protocol.md#reading-a-news-article-transaction-400--client-initiates) | 1168–1198 | [GAP-020](#gap-020), [GAP-067](#gap-067) |
+| docs/protocol/protocol.md | [Posting a news article (Transaction 410) – client initiates](docs/protocol/protocol.md#posting-a-news-article-transaction-410--client-initiates) | 1199–1220 | [GAP-021](#gap-021), [GAP-068](#gap-068) |
+| docs/protocol/protocol.md | [Deleting a news article (Transaction 411) – client initiates](docs/protocol/protocol.md#deleting-a-news-article-transaction-411--client-initiates) | 1221–1236 | [GAP-069](#gap-069) |
+| docs/protocol/protocol.md | [Managing news structure (Transactions 380, 381, 382) – client initiates (admin/mods)](docs/protocol/protocol.md#managing-news-structure-transactions-380-381-382--client-initiates-adminmods) | 1237–1257 | [GAP-032](#gap-032), [GAP-070](#gap-070) |
+| docs/protocol/protocol.md | [Administrative functions](docs/protocol/protocol.md#administrative-functions) | 1258–1259 | 17 gaps; see section-specific rows and JSON register |
+| docs/protocol/protocol.md | [User account management – client initiates (admin) (Tx 350–353)](docs/protocol/protocol.md#user-account-management--client-initiates-admin-tx-350353) | 1260–1313 | 9 gaps; see section-specific rows and JSON register |
+| docs/protocol/protocol.md | [Disconnecting a user (Transaction 110 & 111) – admin/server use](docs/protocol/protocol.md#disconnecting-a-user-transaction-110--111--adminserver-use) | 1314–1362 | [GAP-003](#gap-003), [GAP-036](#gap-036), [GAP-044](#gap-044), [GAP-074](#gap-074), [GAP-075](#gap-075) |
+| docs/protocol/protocol.md | [Broadcasting a message (Transaction 355) – admin/server initiated](docs/protocol/protocol.md#broadcasting-a-message-transaction-355--adminserver-initiated) | 1363–1377 | [GAP-045](#gap-045), [GAP-076](#gap-076) |
+| docs/protocol/protocol.md | [Additional admin privileges note](docs/protocol/protocol.md#additional-admin-privileges-note) | 1378–1386 | [GAP-038](#gap-038), [GAP-073](#gap-073) |
+| docs/protocol/protocol.md | [Additional observed requests and scope gaps](docs/protocol/protocol.md#additional-observed-requests-and-scope-gaps) | 1387–1437 | [GAP-005](#gap-005), [GAP-007](#gap-007), [GAP-075](#gap-075), [GAP-077](#gap-077), [GAP-078](#gap-078), [GAP-079](#gap-079) |
+| docs/protocol/protocol.md | [References and correction traceability](docs/protocol/protocol.md#references-and-correction-traceability) | 1438–1483 | [GAP-083](#gap-083), [GAP-087](#gap-087) |
 | docs/mxd/compatibility-matrix.md | [Native, SynHX and mxd compatibility matrix](docs/mxd/compatibility-matrix.md#native-synhx-and-mxd-compatibility-matrix) | 1–13 | 13 gaps; see section-specific rows and JSON register |
 | docs/mxd/compatibility-matrix.md | [Baseline and limits](docs/mxd/compatibility-matrix.md#baseline-and-limits) | 14–28 | 13 gaps; see section-specific rows and JSON register |
 | docs/mxd/compatibility-matrix.md | [History](docs/mxd/compatibility-matrix.md#history) | 404–417 | 13 gaps; see section-specific rows and JSON register |
@@ -6307,17 +6307,17 @@ of binary paths, clients or packet inputs.
 | docs/news/news-contracts.md | [Native nested news contracts](docs/news/news-contracts.md#native-nested-news-contracts) | 1–12 | [GAP-020](#gap-020), [GAP-065](#gap-065), [GAP-066](#gap-066), [GAP-067](#gap-067), [GAP-068](#gap-068), [GAP-069](#gap-069), [GAP-070](#gap-070) |
 | docs/news/news-contracts.md | [Category-list variants](docs/news/news-contracts.md#category-list-variants) | 13–65 | [GAP-065](#gap-065) |
 | docs/news/news-contracts.md | [Article-list field 321](docs/news/news-contracts.md#article-list-field-321) | 66–116 | [GAP-066](#gap-066) |
-| docs/news/news-contracts.md | [Reading bodies and navigation](docs/news/news-contracts.md#reading-bodies-and-navigation) | 117–154 | [GAP-067](#gap-067) |
-| docs/news/news-contracts.md | [News dates](docs/news/news-contracts.md#news-dates) | 155–162 | [GAP-020](#gap-020), [GAP-067](#gap-067) |
-| docs/news/news-contracts.md | [Posting, partial effects and deletion](docs/news/news-contracts.md#posting-partial-effects-and-deletion) | 163–185 | [GAP-021](#gap-021), [GAP-068](#gap-068), [GAP-069](#gap-069) |
-| docs/news/news-contracts.md | [Deletion graph rewrite](docs/news/news-contracts.md#deletion-graph-rewrite) | 186–213 | [GAP-067](#gap-067), [GAP-069](#gap-069) |
-| docs/news/news-contracts.md | [Scope of hierarchy evidence](docs/news/news-contracts.md#scope-of-hierarchy-evidence) | 214–227 | [GAP-047](#gap-047), [GAP-070](#gap-070) |
-| docs/news/news-contracts.md | [Structure operation effects and conflicts](docs/news/news-contracts.md#structure-operation-effects-and-conflicts) | 228–293 | [GAP-021](#gap-021), [GAP-047](#gap-047), [GAP-070](#gap-070) |
-| docs/news/news-contracts.md | [Captured category versions and header metadata](docs/news/news-contracts.md#captured-category-versions-and-header-metadata) | 294–345 | 14 gaps; see section-specific rows and JSON register |
-| docs/news/news-contracts.md | [Captured threaded article lists and partial posts](docs/news/news-contracts.md#captured-threaded-article-lists-and-partial-posts) | 346–414 | 14 gaps; see section-specific rows and JSON register |
-| docs/news/news-contracts.md | [Captured hierarchy failures and owned cleanup](docs/news/news-contracts.md#captured-hierarchy-failures-and-owned-cleanup) | 415–442 | 14 gaps; see section-specific rows and JSON register |
-| docs/news/news-contracts.md | [Captured article deletion and index effects](docs/news/news-contracts.md#captured-article-deletion-and-index-effects) | 443–530 | 9 gaps; see section-specific rows and JSON register |
-| docs/news/news-contracts.md | [Captured child append boundary and indexed orphan](docs/news/news-contracts.md#captured-child-append-boundary-and-indexed-orphan) | 531–599 | 9 gaps; see section-specific rows and JSON register |
+| docs/news/news-contracts.md | [Reading bodies and navigation](docs/news/news-contracts.md#reading-bodies-and-navigation) | 117–161 | [GAP-067](#gap-067) |
+| docs/news/news-contracts.md | [News dates](docs/news/news-contracts.md#news-dates) | 162–169 | [GAP-020](#gap-020), [GAP-067](#gap-067) |
+| docs/news/news-contracts.md | [Posting, partial effects and deletion](docs/news/news-contracts.md#posting-partial-effects-and-deletion) | 170–192 | [GAP-021](#gap-021), [GAP-068](#gap-068), [GAP-069](#gap-069) |
+| docs/news/news-contracts.md | [Deletion graph rewrite](docs/news/news-contracts.md#deletion-graph-rewrite) | 193–220 | [GAP-067](#gap-067), [GAP-069](#gap-069) |
+| docs/news/news-contracts.md | [Scope of hierarchy evidence](docs/news/news-contracts.md#scope-of-hierarchy-evidence) | 221–234 | [GAP-047](#gap-047), [GAP-070](#gap-070) |
+| docs/news/news-contracts.md | [Structure operation effects and conflicts](docs/news/news-contracts.md#structure-operation-effects-and-conflicts) | 235–300 | [GAP-021](#gap-021), [GAP-047](#gap-047), [GAP-070](#gap-070) |
+| docs/news/news-contracts.md | [Captured category versions and header metadata](docs/news/news-contracts.md#captured-category-versions-and-header-metadata) | 301–352 | 14 gaps; see section-specific rows and JSON register |
+| docs/news/news-contracts.md | [Captured threaded article lists and partial posts](docs/news/news-contracts.md#captured-threaded-article-lists-and-partial-posts) | 353–421 | 14 gaps; see section-specific rows and JSON register |
+| docs/news/news-contracts.md | [Captured hierarchy failures and owned cleanup](docs/news/news-contracts.md#captured-hierarchy-failures-and-owned-cleanup) | 422–449 | 14 gaps; see section-specific rows and JSON register |
+| docs/news/news-contracts.md | [Captured article deletion and index effects](docs/news/news-contracts.md#captured-article-deletion-and-index-effects) | 450–537 | 9 gaps; see section-specific rows and JSON register |
+| docs/news/news-contracts.md | [Captured child append boundary and indexed orphan](docs/news/news-contracts.md#captured-child-append-boundary-and-indexed-orphan) | 538–608 | 9 gaps; see section-specific rows and JSON register |
 | docs/presence-and-messaging/presence-messaging-contracts.md | [Native presence, messaging and administration contracts](docs/presence-and-messaging/presence-messaging-contracts.md#native-presence-messaging-and-administration-contracts) | 1–11 | 18 gaps; see section-specific rows and JSON register |
 | docs/presence-and-messaging/presence-messaging-contracts.md | [Settings and login visibility](docs/presence-and-messaging/presence-messaging-contracts.md#settings-and-login-visibility) | 12–73 | [GAP-025](#gap-025), [GAP-029](#gap-029), [GAP-030](#gap-030), [GAP-035](#gap-035) |
 | docs/presence-and-messaging/presence-messaging-contracts.md | [Settings persistence boundary](docs/presence-and-messaging/presence-messaging-contracts.md#settings-persistence-boundary) | 74–104 | [GAP-029](#gap-029) |
@@ -6337,13 +6337,13 @@ of binary paths, clients or packet inputs.
 | docs/presence-and-messaging/presence-messaging-contracts.md | [Captured private rooms, invitations and chat bytes](docs/presence-and-messaging/presence-messaging-contracts.md#captured-private-rooms-invitations-and-chat-bytes) | 631–741 | 12 gaps; see section-specific rows and JSON register |
 | docs/presence-and-messaging/presence-messaging-contracts.md | [Captured console and client broadcast recipients](docs/presence-and-messaging/presence-messaging-contracts.md#captured-console-and-client-broadcast-recipients) | 742–754 | [GAP-044](#gap-044), [GAP-076](#gap-076) |
 | docs/protocol/core-field-schemas.md | [Core transaction field schemas](docs/protocol/core-field-schemas.md#core-transaction-field-schemas) | 1–12 | [GAP-002](#gap-002), [GAP-015](#gap-015), [GAP-016](#gap-016), [GAP-017](#gap-017), [GAP-019](#gap-019) |
-| docs/protocol/core-field-schemas.md | [Types, occurrence and direction conventions](docs/protocol/core-field-schemas.md#types-occurrence-and-direction-conventions) | 13–44 | [GAP-002](#gap-002), [GAP-015](#gap-015), [GAP-017](#gap-017) |
-| docs/protocol/core-field-schemas.md | [Login and settings requests](docs/protocol/core-field-schemas.md#login-and-settings-requests) | 45–69 | [GAP-002](#gap-002), [GAP-016](#gap-016), [GAP-024](#gap-024), [GAP-029](#gap-029), [GAP-030](#gap-030) |
-| docs/protocol/core-field-schemas.md | [Captured settings-option widths and defaults](docs/protocol/core-field-schemas.md#captured-settings-option-widths-and-defaults) | 70–81 | [GAP-085](#gap-085), [GAP-086](#gap-086) |
-| docs/protocol/core-field-schemas.md | [Login width and feature-condition matrix](docs/protocol/core-field-schemas.md#login-width-and-feature-condition-matrix) | 82–124 | [GAP-024](#gap-024), [GAP-015](#gap-015), [GAP-025](#gap-025) |
-| docs/protocol/core-field-schemas.md | [Login and presence outputs](docs/protocol/core-field-schemas.md#login-and-presence-outputs) | 125–148 | [GAP-002](#gap-002), [GAP-025](#gap-025), [GAP-026](#gap-026), [GAP-027](#gap-027), [GAP-028](#gap-028), [GAP-035](#gap-035), [GAP-036](#gap-036), [GAP-037](#gap-037) |
-| docs/protocol/core-field-schemas.md | [Chat, PM and room requests](docs/protocol/core-field-schemas.md#chat-pm-and-room-requests) | 149–170 | [GAP-002](#gap-002), [GAP-038](#gap-038), [GAP-039](#gap-039), [GAP-040](#gap-040), [GAP-041](#gap-041), [GAP-042](#gap-042), [GAP-043](#gap-043) |
-| docs/protocol/core-field-schemas.md | [Room and message outputs](docs/protocol/core-field-schemas.md#room-and-message-outputs) | 171–192 | [GAP-002](#gap-002), [GAP-044](#gap-044), [GAP-075](#gap-075), [GAP-076](#gap-076) |
+| docs/protocol/core-field-schemas.md | [Types, occurrence and direction conventions](docs/protocol/core-field-schemas.md#types-occurrence-and-direction-conventions) | 13–54 | [GAP-002](#gap-002), [GAP-015](#gap-015), [GAP-017](#gap-017) |
+| docs/protocol/core-field-schemas.md | [Login and settings requests](docs/protocol/core-field-schemas.md#login-and-settings-requests) | 55–79 | [GAP-002](#gap-002), [GAP-016](#gap-016), [GAP-024](#gap-024), [GAP-029](#gap-029), [GAP-030](#gap-030) |
+| docs/protocol/core-field-schemas.md | [Captured settings-option widths and defaults](docs/protocol/core-field-schemas.md#captured-settings-option-widths-and-defaults) | 80–91 | [GAP-085](#gap-085), [GAP-086](#gap-086) |
+| docs/protocol/core-field-schemas.md | [Login width and feature-condition matrix](docs/protocol/core-field-schemas.md#login-width-and-feature-condition-matrix) | 92–134 | [GAP-024](#gap-024), [GAP-015](#gap-015), [GAP-025](#gap-025) |
+| docs/protocol/core-field-schemas.md | [Login and presence outputs](docs/protocol/core-field-schemas.md#login-and-presence-outputs) | 135–158 | [GAP-002](#gap-002), [GAP-025](#gap-025), [GAP-026](#gap-026), [GAP-027](#gap-027), [GAP-028](#gap-028), [GAP-035](#gap-035), [GAP-036](#gap-036), [GAP-037](#gap-037) |
+| docs/protocol/core-field-schemas.md | [Chat, PM and room requests](docs/protocol/core-field-schemas.md#chat-pm-and-room-requests) | 159–180 | [GAP-002](#gap-002), [GAP-038](#gap-038), [GAP-039](#gap-039), [GAP-040](#gap-040), [GAP-041](#gap-041), [GAP-042](#gap-042), [GAP-043](#gap-043) |
+| docs/protocol/core-field-schemas.md | [Room and message outputs](docs/protocol/core-field-schemas.md#room-and-message-outputs) | 181–204 | [GAP-002](#gap-002), [GAP-044](#gap-044), [GAP-075](#gap-075), [GAP-076](#gap-076) |
 | docs/protocol/session-transport-contracts.md | [Native session and transport contracts](docs/protocol/session-transport-contracts.md#native-session-and-transport-contracts) | 1–13 | [GAP-008](#gap-008), [GAP-009](#gap-009), [GAP-010](#gap-010), [GAP-011](#gap-011), [GAP-024](#gap-024), [GAP-033](#gap-033) |
 | docs/protocol/session-transport-contracts.md | [Configured endpoints](docs/protocol/session-transport-contracts.md#configured-endpoints) | 14–52 | [GAP-010](#gap-010) |
 | docs/protocol/session-transport-contracts.md | [Handshake consumption and failures](docs/protocol/session-transport-contracts.md#handshake-consumption-and-failures) | 53–77 | [GAP-008](#gap-008) |
@@ -6362,19 +6362,19 @@ of binary paths, clients or packet inputs.
 | docs/files-and-transfers/filesystem-and-board-contracts.md | [File-info target kinds and field presence](docs/files-and-transfers/filesystem-and-board-contracts.md#file-info-target-kinds-and-field-presence) | 13–36 | [GAP-049](#gap-049) |
 | docs/files-and-transfers/filesystem-and-board-contracts.md | [Delete, create, rename, comment, move and alias](docs/files-and-transfers/filesystem-and-board-contracts.md#delete-create-rename-comment-move-and-alias) | 37–70 | [GAP-050](#gap-050), [GAP-051](#gap-051), [GAP-052](#gap-052), [GAP-053](#gap-053), [GAP-054](#gap-054) |
 | docs/files-and-transfers/filesystem-and-board-contracts.md | [Request 207 presence and mutation order](docs/files-and-transfers/filesystem-and-board-contracts.md#request-207-presence-and-mutation-order) | 71–100 | [GAP-052](#gap-052) |
-| docs/files-and-transfers/filesystem-and-board-contracts.md | [Move and alias distinctions](docs/files-and-transfers/filesystem-and-board-contracts.md#move-and-alias-distinctions) | 101–123 | [GAP-053](#gap-053), [GAP-054](#gap-054) |
-| docs/files-and-transfers/filesystem-and-board-contracts.md | [Legacy board 101/102/103](docs/files-and-transfers/filesystem-and-board-contracts.md#legacy-board-101102103) | 124–156 | [GAP-046](#gap-046) |
-| docs/files-and-transfers/filesystem-and-board-contracts.md | [Captured legacy-board boundaries and updates](docs/files-and-transfers/filesystem-and-board-contracts.md#captured-legacy-board-boundaries-and-updates) | 157–199 | [GAP-046](#gap-046) |
-| docs/files-and-transfers/filesystem-and-board-contracts.md | [Diagnostic text 303](docs/files-and-transfers/filesystem-and-board-contracts.md#diagnostic-text-303) | 200–215 | [GAP-037](#gap-037) |
-| docs/files-and-transfers/filesystem-and-board-contracts.md | [Captured native folder creation and field 202 paths](docs/files-and-transfers/filesystem-and-board-contracts.md#captured-native-folder-creation-and-field-202-paths) | 216–225 | 11 gaps; see section-specific rows and JSON register |
-| docs/files-and-transfers/filesystem-and-board-contracts.md | [Create inputs, permissions and replies](docs/files-and-transfers/filesystem-and-board-contracts.md#create-inputs-permissions-and-replies) | 226–258 | 11 gaps; see section-specific rows and JSON register |
-| docs/files-and-transfers/filesystem-and-board-contracts.md | [Name bytes and structured-path acceptance](docs/files-and-transfers/filesystem-and-board-contracts.md#name-bytes-and-structured-path-acceptance) | 259–288 | 11 gaps; see section-specific rows and JSON register |
-| docs/files-and-transfers/filesystem-and-board-contracts.md | [Listing, file-info and owned cleanup controls](docs/files-and-transfers/filesystem-and-board-contracts.md#listing-file-info-and-owned-cleanup-controls) | 289–320 | 11 gaps; see section-specific rows and JSON register |
-| docs/files-and-transfers/filesystem-and-board-contracts.md | [Captured alias and metadata matrix](docs/files-and-transfers/filesystem-and-board-contracts.md#captured-alias-and-metadata-matrix) | 321–329 | 9 gaps; see section-specific rows and JSON register |
-| docs/files-and-transfers/filesystem-and-board-contracts.md | [File-info presence and values](docs/files-and-transfers/filesystem-and-board-contracts.md#file-info-presence-and-values) | 330–371 | 9 gaps; see section-specific rows and JSON register |
-| docs/files-and-transfers/filesystem-and-board-contracts.md | [Alias creation, collisions and transfer resolution](docs/files-and-transfers/filesystem-and-board-contracts.md#alias-creation-collisions-and-transfer-resolution) | 372–418 | 9 gaps; see section-specific rows and JSON register |
-| docs/files-and-transfers/filesystem-and-board-contracts.md | [Captured rename and comment mutation matrix](docs/files-and-transfers/filesystem-and-board-contracts.md#captured-rename-and-comment-mutation-matrix) | 419–491 | [GAP-003](#gap-003), [GAP-016](#gap-016), [GAP-019](#gap-019), [GAP-031](#gap-031), [GAP-052](#gap-052), [GAP-084](#gap-084) |
-| docs/files-and-transfers/filesystem-and-board-contracts.md | [Captured move and Trash outcomes](docs/files-and-transfers/filesystem-and-board-contracts.md#captured-move-and-trash-outcomes) | 492–572 | [GAP-003](#gap-003), [GAP-021](#gap-021), [GAP-031](#gap-031), [GAP-047](#gap-047), [GAP-050](#gap-050), [GAP-053](#gap-053), [GAP-054](#gap-054), [GAP-084](#gap-084) |
+| docs/files-and-transfers/filesystem-and-board-contracts.md | [Move and alias distinctions](docs/files-and-transfers/filesystem-and-board-contracts.md#move-and-alias-distinctions) | 101–131 | [GAP-053](#gap-053), [GAP-054](#gap-054) |
+| docs/files-and-transfers/filesystem-and-board-contracts.md | [Legacy board 101/102/103](docs/files-and-transfers/filesystem-and-board-contracts.md#legacy-board-101102103) | 132–164 | [GAP-046](#gap-046) |
+| docs/files-and-transfers/filesystem-and-board-contracts.md | [Captured legacy-board boundaries and updates](docs/files-and-transfers/filesystem-and-board-contracts.md#captured-legacy-board-boundaries-and-updates) | 165–207 | [GAP-046](#gap-046) |
+| docs/files-and-transfers/filesystem-and-board-contracts.md | [Diagnostic text 303](docs/files-and-transfers/filesystem-and-board-contracts.md#diagnostic-text-303) | 208–223 | [GAP-037](#gap-037) |
+| docs/files-and-transfers/filesystem-and-board-contracts.md | [Captured native folder creation and field 202 paths](docs/files-and-transfers/filesystem-and-board-contracts.md#captured-native-folder-creation-and-field-202-paths) | 224–233 | 11 gaps; see section-specific rows and JSON register |
+| docs/files-and-transfers/filesystem-and-board-contracts.md | [Create inputs, permissions and replies](docs/files-and-transfers/filesystem-and-board-contracts.md#create-inputs-permissions-and-replies) | 234–266 | 11 gaps; see section-specific rows and JSON register |
+| docs/files-and-transfers/filesystem-and-board-contracts.md | [Name bytes and structured-path acceptance](docs/files-and-transfers/filesystem-and-board-contracts.md#name-bytes-and-structured-path-acceptance) | 267–296 | 11 gaps; see section-specific rows and JSON register |
+| docs/files-and-transfers/filesystem-and-board-contracts.md | [Listing, file-info and owned cleanup controls](docs/files-and-transfers/filesystem-and-board-contracts.md#listing-file-info-and-owned-cleanup-controls) | 297–328 | 11 gaps; see section-specific rows and JSON register |
+| docs/files-and-transfers/filesystem-and-board-contracts.md | [Captured alias and metadata matrix](docs/files-and-transfers/filesystem-and-board-contracts.md#captured-alias-and-metadata-matrix) | 329–337 | 9 gaps; see section-specific rows and JSON register |
+| docs/files-and-transfers/filesystem-and-board-contracts.md | [File-info presence and values](docs/files-and-transfers/filesystem-and-board-contracts.md#file-info-presence-and-values) | 338–379 | 9 gaps; see section-specific rows and JSON register |
+| docs/files-and-transfers/filesystem-and-board-contracts.md | [Alias creation, collisions and transfer resolution](docs/files-and-transfers/filesystem-and-board-contracts.md#alias-creation-collisions-and-transfer-resolution) | 380–426 | 9 gaps; see section-specific rows and JSON register |
+| docs/files-and-transfers/filesystem-and-board-contracts.md | [Captured rename and comment mutation matrix](docs/files-and-transfers/filesystem-and-board-contracts.md#captured-rename-and-comment-mutation-matrix) | 427–499 | [GAP-003](#gap-003), [GAP-016](#gap-016), [GAP-019](#gap-019), [GAP-031](#gap-031), [GAP-052](#gap-052), [GAP-084](#gap-084) |
+| docs/files-and-transfers/filesystem-and-board-contracts.md | [Captured move and Trash outcomes](docs/files-and-transfers/filesystem-and-board-contracts.md#captured-move-and-trash-outcomes) | 500–582 | [GAP-003](#gap-003), [GAP-021](#gap-021), [GAP-031](#gap-031), [GAP-047](#gap-047), [GAP-050](#gap-050), [GAP-053](#gap-053), [GAP-054](#gap-054), [GAP-084](#gap-084) |
 | docs/provenance/evidence-portability.md | [Reproducing the protocol evidence baseline](docs/provenance/evidence-portability.md#reproducing-the-protocol-evidence-baseline) | 1–11 | [GAP-087](#gap-087) |
 | docs/provenance/evidence-portability.md | [Build a revision-pinned package](docs/provenance/evidence-portability.md#build-a-revision-pinned-package) | 12–32 | [GAP-087](#gap-087) |
 | docs/provenance/evidence-portability.md | [Verify and extract elsewhere](docs/provenance/evidence-portability.md#verify-and-extract-elsewhere) | 33–58 | [GAP-087](#gap-087) |
@@ -6730,8 +6730,8 @@ of binary paths, clients or packet inputs.
 | docs/presence-and-messaging/presence-defaults.md | [Four cases are not four distinct wire encodings](docs/presence-and-messaging/presence-defaults.md#four-cases-are-not-four-distinct-wire-encodings) | 17–35 | [GAP-016](#gap-016) |
 | docs/presence-and-messaging/presence-defaults.md | [Credentials and session settings](docs/presence-and-messaging/presence-defaults.md#credentials-and-session-settings) | 36–52 | [GAP-016](#gap-016) |
 | docs/presence-and-messaging/presence-defaults.md | [Account replacements and related lookup](docs/presence-and-messaging/presence-defaults.md#account-replacements-and-related-lookup) | 53–74 | [GAP-016](#gap-016) |
-| docs/presence-and-messaging/presence-defaults.md | [Other core requests and generated fields](docs/presence-and-messaging/presence-defaults.md#other-core-requests-and-generated-fields) | 75–119 | [GAP-016](#gap-016) |
-| docs/presence-and-messaging/presence-defaults.md | [Explicitly unmeasured cells](docs/presence-and-messaging/presence-defaults.md#explicitly-unmeasured-cells) | 120–146 | [GAP-016](#gap-016) |
+| docs/presence-and-messaging/presence-defaults.md | [Other core requests and generated fields](docs/presence-and-messaging/presence-defaults.md#other-core-requests-and-generated-fields) | 75–155 | [GAP-016](#gap-016) |
+| docs/presence-and-messaging/presence-defaults.md | [Explicitly unmeasured cells](docs/presence-and-messaging/presence-defaults.md#explicitly-unmeasured-cells) | 156–189 | [GAP-016](#gap-016) |
 | docs/native-evidence/native-diagnostic-boundary-preparation.md | [Native 303 final-text boundary preparation](docs/native-evidence/native-diagnostic-boundary-preparation.md#native-303-final-text-boundary-preparation) | 1–9 | [GAP-019](#gap-019) |
 | docs/native-evidence/native-diagnostic-boundary-preparation.md | [Evidence and prediction](docs/native-evidence/native-diagnostic-boundary-preparation.md#evidence-and-prediction) | 10–32 | [GAP-019](#gap-019) |
 | docs/native-evidence/native-diagnostic-boundary-preparation.md | [Dedicated-session prerequisites and authority gate](docs/native-evidence/native-diagnostic-boundary-preparation.md#dedicated-session-prerequisites-and-authority-gate) | 33–57 | [GAP-019](#gap-019) |
