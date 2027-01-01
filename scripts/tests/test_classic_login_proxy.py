@@ -104,6 +104,7 @@ class ClassicLoginProxyTests(ClassicLoginProxyChecks):
             args=(source, sink, watchdog.audit, "client", None, "baseline"),
         )
         server_errors: list[Exception] = []
+        armed = threading.Event()
 
         def server_relay() -> None:
             """Relay the server side and keep any expected failure for the test."""
@@ -116,6 +117,7 @@ class ClassicLoginProxyTests(ClassicLoginProxyChecks):
                     9,
                     "baseline",
                     on_ack=watchdog.arm,
+                    ack_forwarded=armed,
                 )
             except (OSError, RuntimeError) as exc:
                 server_errors.append(exc)
@@ -128,6 +130,8 @@ class ClassicLoginProxyTests(ClassicLoginProxyChecks):
         reader.sendall(frame(0, 9, [(161, b"\x00\x00")], reply=1))
         ack = frame(0, 9, [(161, b"\x00\x00")], reply=1)
         assert writer.recv(1024) == ack, "the controlled ACK was not forwarded"
+        # The relay sends the ACK before it arms the watchdog.
+        assert armed.wait(1), "the watchdog was not armed"
         writer.shutdown(socket.SHUT_WR)
         assert reader.recv(1) == b"", "the client half-close did not propagate"
         client_relay.join(1)
