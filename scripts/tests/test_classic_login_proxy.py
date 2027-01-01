@@ -128,8 +128,9 @@ class ClassicLoginProxyTests(ClassicLoginProxyChecks):
         writer.sendall(frame(300, 9, []))
         assert reader.recv(1024) == frame(300, 9, []), "the request differs"
         reader.sendall(frame(0, 9, [(161, b"\x00\x00")], reply=1))
-        ack = frame(0, 9, [(161, b"\x00\x00")], reply=1)
-        assert writer.recv(1024) == ack, "the controlled ACK was not forwarded"
+        assert writer.recv(1024) == frame(0, 9, [(161, b"\x00\x00")], reply=1), (
+            "the controlled ACK was not forwarded"
+        )
         # The relay sends the ACK before it arms the watchdog.
         assert armed.wait(1), "the watchdog was not armed"
         writer.shutdown(socket.SHUT_WR)
