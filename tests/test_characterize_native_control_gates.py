@@ -72,6 +72,19 @@ def ack_fields(report: Report) -> None:
     flip(report["frames"][0]["fields"][0])
 
 
+def _fault_id(value: object, width: int) -> str:
+    """Name one fault parameter the same way in every xdist worker.
+
+    A function's ``str`` holds its address, which differs between processes.
+
+    Returns
+    -------
+    str
+        The function's name, or the start of the value's text.
+    """
+    return getattr(value, "__name__", str(value))[:width]
+
+
 def privileges(report: Report) -> None:
     """Change the bitmap."""
     flip(field_of(report["frames"][1], 110))
@@ -99,7 +112,7 @@ class LoginGateTests:
         gates.login_gate(captured("readiness")["frames"])
 
     @pytest.mark.parametrize(
-        ("label", "change", "message"), LOGIN_FAULTS, ids=lambda v: str(v)[:20]
+        ("label", "change", "message"), LOGIN_FAULTS, ids=lambda v: _fault_id(v, 20)
     )
     def test_each_change_is_refused_with_its_message(
         self,
@@ -188,7 +201,7 @@ class ReadinessTests:
         gates.readiness(captured("readiness"))
 
     @pytest.mark.parametrize(
-        ("label", "change", "message"), READINESS_FAULTS, ids=lambda v: str(v)[:24]
+        ("label", "change", "message"), READINESS_FAULTS, ids=lambda v: _fault_id(v, 24)
     )
     def test_each_change_is_refused_with_its_message(
         self,

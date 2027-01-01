@@ -1,0 +1,48 @@
+name: Test
+
+on:  # yamllint disable-line rule:truthy
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+          # The evidence pin view reads capture-time files from earlier commits.
+          fetch-depth: 0
+
+      # The corpora include Git LFS files. Caching them keeps each run from
+      # downloading them all again.
+      - name: List Git LFS objects
+        run: git lfs ls-files --long | cut -d' ' -f1 | sort > .lfs-objects
+
+      - name: Cache Git LFS objects
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs
+          key: lfs-${{ hashFiles('.lfs-objects') }}
+          restore-keys: lfs-
+
+      - name: Fetch Git LFS files
+        run: |
+          rm .lfs-objects
+          git lfs pull
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@eb1897b8dc4b5d5bfe39a428a8f2304605e0983c # v7.0.0
+
+      - name: Test
+        run: make test-self-contained

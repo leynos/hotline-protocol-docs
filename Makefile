@@ -45,7 +45,7 @@ export PATH := $(CURDIR)/.venv/bin:$(PATH)
 # Every interpreter that these targets start reads each evidence .py file as it was
 # captured (scripts/pinned-evidence.json), so the file may gain docstrings while the
 # hashes recorded for it stay true; see tools/evidence_pin_view.py.
-PIN_VIEW_TARGETS = evidence-verify evidence-verify-known-red test test-legacy goldens-check continuity-tests pin-equivalence pin-experiment
+PIN_VIEW_TARGETS = evidence-verify evidence-verify-known-red test test-legacy goldens-check continuity-tests pin-equivalence pin-experiment test-self-contained
 $(PIN_VIEW_TARGETS): export PYTHONPATH := $(CURDIR)/tools/pinview$(if $(PYTHONPATH),:$(PYTHONPATH))
 # Evidence JSON that cannot be canonical is exempted by hash in this file, once
 # it exists (see tools/check_json.py).
@@ -212,8 +212,19 @@ typecheck: build ## Type-check the Python that meets the df12 standards
 	$(TY) --version
 	$(TY) check --extra-search-path tools --extra-search-path tests --extra-search-path scripts $(PYTHON_TARGETS)
 
+PYTEST_XDIST_WORKERS ?= auto
+# The goldens record Python 3.14 error messages, which 3.15 words differently.
+export UV_PYTHON ?= 3.14
+
 test: build ## Run the tests of the repository tooling
-	$(UV) run --group dev pytest -v
+	$(UV) run --group dev pytest -v -n $(PYTEST_XDIST_WORKERS)
+
+# The tests a clean checkout can run: CI has neither the withheld binaries
+# (evidence/withheld.json) nor a mothra checkout. The marker expression repeats
+# the exclusions in pyproject.toml, which a -m option replaces.
+test-self-contained: build ## Run the tests that need only this repository
+	$(UV) run --group dev pytest -v -n $(PYTEST_XDIST_WORKERS) \
+	  -m 'not pin_equivalence and not continuity and not local_material'
 
 markdownlint: spelling ## Lint Markdown and enforce en-GB-oxendict spelling
 	$(call ensure_tool,$(MDLINT))

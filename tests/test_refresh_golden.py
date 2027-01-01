@@ -15,6 +15,7 @@ from pathlib import Path
 
 import audit_model as am
 import audit_workspace as aw
+import pytest
 import refresh_audit as ra
 from git_helpers import init_repo
 from repo_files import git
@@ -177,6 +178,7 @@ def refresh_revision_89(base: Path, mothra: Path) -> Refreshed:
     return Refreshed(root, revision.directory, before, after)
 
 
+@pytest.mark.local_material
 def test_unchanged_inputs_reproduce_revision_89_and_satisfy_the_oracle(
     tmp_path: Path, mothra: Path
 ) -> None:

@@ -59,6 +59,7 @@ class ClassicField161MatrixTests:
         """
         return check_case(self.base, name, self.manifest["cases"][name], self.packets())
 
+    @pytest.mark.local_material
     @pytest.mark.xfail(
         raises=ValueError,
         strict=True,
