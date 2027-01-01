@@ -276,6 +276,7 @@ def test_source_mode_against_the_real_mothra_checkout(
     assert not report.failures, "\n".join([*report.failures[:40], report.summary()])
 
 
+@pytest.mark.local_material
 def test_source_mode_with_the_generated_curation_has_no_failures(
     tmp_path: Path, mothra: Path
 ) -> None:

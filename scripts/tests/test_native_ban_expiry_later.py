@@ -62,6 +62,7 @@ class NativeBanExpiryLaterTest:
     # collected although the name does not match python_classes: it is a golden key
     __test__ = True
 
+    @pytest.mark.local_material
     def test_baseline_is_bounded(self) -> None:
         """The later epoch verifies only as a bounded, later-epoch witness."""
         result = verify(CORPUS, FIRST)
@@ -227,6 +228,7 @@ class NativeBanExpiryLaterTest:
             "start-tick correction",
         )
 
+    @pytest.mark.local_material
     def test_allocated_trash_fingerprint_changes(self) -> None:
         """A changed allocated Trash fingerprint is rejected."""
         self.mutate(

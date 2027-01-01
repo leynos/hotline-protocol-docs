@@ -141,7 +141,7 @@ or the plan gives one, how long it takes.
 | `make evidence-verify-known-red` | The verifier that is known to fail (decision D18)                                                                                                                                        | To see the known failure                                              | No                                                             | Not stated      |
 | `make lint-python`               | Ruff, docstring coverage at 100 per cent, pylint and the df12 plugin messages, on the Python that meets the standard                                                                     | After a change to Python                                              | Yes                                                            | Not stated      |
 | `make typecheck`                 | `ty` on the Python that meets the standard                                                                                                                                               | After a change to Python                                              | Yes                                                            | Not stated      |
-| `make test`                      | `pytest -v` over `tests` and `scripts/tests`                                                                                                                                             | After a change to a tool or a test                                    | Yes                                                            | Not stated      |
+| `make test`                      | `pytest -v -n auto` over `tests` and `scripts/tests`                                                                                                                                     | After a change to a tool or a test                                    | Yes                                                            | Not stated      |
 | `make test-legacy`               | Unittest discovery of `scripts/`, which runs the one file left beside them                                                                                                               | To check that file                                                    | No                                                             | Not stated      |
 | `make goldens-check`             | The three oracles of Table 4, compared with `tests/goldens`. `GOLDENS_FILTER` limits the run to keys that contain its text                                                               | After each change to a script family                                  | No                                                             | 3 to 10 minutes |
 | `make pin-experiment`            | Appends a comment to each pinned script, compares the goldens and restores the scripts                                                                                                   | After a change to a pinned script (decision D29)                      | No                                                             | 3 to 10 minutes |
@@ -465,6 +465,14 @@ configures (AGENTS.md). In practice that means the following.
 - Modules import `typing`, `datetime`, `collections.abc`, `dataclasses`, `enum`,
   `unittest.mock` and `msgspec` as modules, not with `from`. The configured
   aliases are `typ`, `dt`, `cabc` and `mock`.
+- `make test` runs under xdist; `PYTEST_XDIST_WORKERS` sets the number of
+  workers and defaults to `auto`. It uses Python 3.14, whose error messages the
+  goldens record.
+- `make test-self-contained` leaves out the tests marked `local_material`, which
+  need a withheld binary (`evidence/withheld.json`) or a mothra checkout.
+  Continuous integration runs it on every pull request and push to `main`
+  (`.github/workflows/test.yml`). Mark a new test that needs either; run the
+  marked tests locally with `make test`.
 - A test is killed after 30 seconds (the pytest `timeout` setting).
 - A lint suppression is scoped to one line and states its reason, as in this
   line of `scripts/pinned_source.py`.

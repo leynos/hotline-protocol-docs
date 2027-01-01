@@ -144,7 +144,17 @@ def ids(sites: cabc.Sequence[Site]) -> list[str]:
 class PinnedComparisonTests:
     """Each comparison passes on the corpus and reads Git, not the live file."""
 
-    @pytest.mark.parametrize("site", SITES, ids=ids(SITES))
+    @pytest.mark.parametrize(
+        "site",
+        [
+            # Verifying the baseline reads a withheld binary.
+            pytest.param(site, marks=pytest.mark.local_material)
+            if site.name == "baseline_evidence"
+            else site
+            for site in SITES
+        ],
+        ids=ids(SITES),
+    )
     def test_the_comparison_passes_on_the_retained_corpus(self, site: Site) -> None:
         """The record and the corpus agree, so the verifier raises nothing."""
         site.run()

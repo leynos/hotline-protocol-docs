@@ -3,6 +3,7 @@
 import typing as typ
 
 import check_withheld
+import pytest
 from git_helpers import init_repo
 from tool_support import EXIT_FINDINGS, EXIT_OK
 from withheld_helpers import (
@@ -15,8 +16,6 @@ from withheld_helpers import (
 
 if typ.TYPE_CHECKING:
     from pathlib import Path
-
-    import pytest
 
 
 def test_history_scan_finds_a_blob_with_a_withheld_hash(tmp_path: Path) -> None:
@@ -99,6 +98,7 @@ MOTHRA_BLOBS = {
 }
 
 
+@pytest.mark.local_material
 def test_scan_of_the_real_mothra_history_sees_the_withheld_blobs(
     tmp_path: Path, mothra: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
