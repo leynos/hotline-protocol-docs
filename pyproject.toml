@@ -315,7 +315,7 @@ python_classes = ["Test*", "*Tests", "*Test", "*Controls"]
 markers = [
   "pin_equivalence: compare a changed pinned script with its pinned bytes (slow)",
   "continuity: error-order and corpus-fault tests that pin a migrated script to its pristine behaviour (slow)",
-  "local_material: needs files Git does not carry: a withheld binary or a mothra checkout",
+  "needs_local_corpus: needs files Git does not carry: a withheld binary or a mothra checkout",
 ]
 # The continuity tests replay retained corpora through the verifiers and take
 # several minutes; `make continuity-tests` runs them, beside goldens-check.

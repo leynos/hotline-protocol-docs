@@ -216,7 +216,7 @@ def test_select_is_idempotent_and_monotone(first: list[str], extra: list[str]) -
         assert included(once) <= included(wider), "adding a citing file removed one"
 
 
-@pytest.mark.local_material
+@pytest.mark.needs_local_corpus
 def test_real_selection_over_the_mothra_checkout(tmp_path: Path, mothra: Path) -> None:
     """The rule keeps at least 180 corpora and drops the known noise."""
     request = curate_select.SelectRequest(

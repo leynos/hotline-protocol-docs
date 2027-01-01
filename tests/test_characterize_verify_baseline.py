@@ -69,7 +69,7 @@ class SoundCorpusTests:
             "{'Doc defect': 2, 'Confirmed': 1}",
         ], "expected the three summary lines"
 
-    @pytest.mark.local_material
+    @pytest.mark.needs_local_corpus
     def test_the_retained_corpus_passes_with_its_recorded_counts(
         self,
         verifier: ModuleType,

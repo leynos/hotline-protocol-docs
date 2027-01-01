@@ -105,13 +105,13 @@ class BanOneTests:
             )
         )
 
-    @pytest.mark.local_material
+    @pytest.mark.needs_local_corpus
     def test_frozen_corpus(self) -> None:
         """The frozen corpus verifies as an option-one notice only."""
         status = verify(CORPUS)["status"]
         assert status == "verified_option_one_notice_only", "frozen status differs"
 
-    @pytest.mark.local_material
+    @pytest.mark.needs_local_corpus
     def test_rehashed_probe_cannot_be_recast_as_completed(self) -> None:
         """A rehashed probe report that claims completion is still rejected."""
         relative = "fixture/probe-capture/report.json"
@@ -130,7 +130,7 @@ class BanOneTests:
         with pytest.raises(ValueError, match="Probe failure was recast"):
             verify(self.corpus)
 
-    @pytest.mark.local_material
+    @pytest.mark.needs_local_corpus
     def test_rehashed_spoofed_302_uid_fails(self) -> None:
         """A rehashed frozen 302 view with a spoofed UID is rejected."""
         relative = "fixture/ban-stream-views.json"
@@ -141,7 +141,7 @@ class BanOneTests:
         with pytest.raises(ValueError, match="Frozen ACK/302 view differs"):
             verify(self.corpus)
 
-    @pytest.mark.local_material
+    @pytest.mark.needs_local_corpus
     def test_rehashed_truncated_packet_fails(self) -> None:
         """A rehashed namespace capture with a truncated packet is rejected."""
         relative = "boot/lab-namespace.pcap"
