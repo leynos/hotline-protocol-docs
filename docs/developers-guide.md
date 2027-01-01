@@ -468,7 +468,7 @@ configures (AGENTS.md). In practice that means the following.
 - `make test` runs under xdist; `PYTEST_XDIST_WORKERS` sets the number of
   workers and defaults to `auto`. It uses Python 3.14, whose error messages the
   goldens record.
-- `make test-self-contained` leaves out the tests marked `local_material`, which
+- `make test-ci` leaves out the tests marked `needs_local_corpus`, which
   need a withheld binary (`evidence/withheld.json`) or a mothra checkout.
   Continuous integration runs it on every pull request and push to `main`
   (`.github/workflows/test.yml`). Mark a new test that needs either; run the

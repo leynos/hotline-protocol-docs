@@ -148,7 +148,7 @@ class PinnedComparisonTests:
         "site",
         [
             # Verifying the baseline reads a withheld binary.
-            pytest.param(site, marks=pytest.mark.local_material)
+            pytest.param(site, marks=pytest.mark.needs_local_corpus)
             if site.name == "baseline_evidence"
             else site
             for site in SITES

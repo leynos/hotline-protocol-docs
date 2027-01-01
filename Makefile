@@ -45,7 +45,7 @@ export PATH := $(CURDIR)/.venv/bin:$(PATH)
 # Every interpreter that these targets start reads each evidence .py file as it was
 # captured (scripts/pinned-evidence.json), so the file may gain docstrings while the
 # hashes recorded for it stay true; see tools/evidence_pin_view.py.
-PIN_VIEW_TARGETS = evidence-verify evidence-verify-known-red test test-legacy goldens-check continuity-tests pin-equivalence pin-experiment test-self-contained
+PIN_VIEW_TARGETS = evidence-verify evidence-verify-known-red test test-legacy goldens-check continuity-tests pin-equivalence pin-experiment test-ci
 $(PIN_VIEW_TARGETS): export PYTHONPATH := $(CURDIR)/tools/pinview$(if $(PYTHONPATH),:$(PYTHONPATH))
 # Evidence JSON that cannot be canonical is exempted by hash in this file, once
 # it exists (see tools/check_json.py).
@@ -222,9 +222,9 @@ test: build ## Run the tests of the repository tooling
 # The tests a clean checkout can run: CI has neither the withheld binaries
 # (evidence/withheld.json) nor a mothra checkout. The marker expression repeats
 # the exclusions in pyproject.toml, which a -m option replaces.
-test-self-contained: build ## Run the tests that need only this repository
+test-ci: build ## Run the tests that need only this repository
 	$(UV) run --group dev pytest -v -n $(PYTEST_XDIST_WORKERS) \
-	  -m 'not pin_equivalence and not continuity and not local_material'
+	  -m 'not pin_equivalence and not continuity and not needs_local_corpus'
 
 markdownlint: spelling ## Lint Markdown and enforce en-GB-oxendict spelling
 	$(call ensure_tool,$(MDLINT))

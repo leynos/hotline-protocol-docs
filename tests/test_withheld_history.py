@@ -98,7 +98,7 @@ MOTHRA_BLOBS = {
 }
 
 
-@pytest.mark.local_material
+@pytest.mark.needs_local_corpus
 def test_scan_of_the_real_mothra_history_sees_the_withheld_blobs(
     tmp_path: Path, mothra: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

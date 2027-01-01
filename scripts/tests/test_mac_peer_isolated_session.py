@@ -40,7 +40,7 @@ def changed_capture(corpus: Path, name: str, before: bytes, after: bytes) -> Non
 class IsolatedMacSessionTests:
     """Semantic negative controls for the finite isolated Mac client corpus."""
 
-    @pytest.mark.local_material
+    @pytest.mark.needs_local_corpus
     def test_complete_bounded_session(self) -> None:
         """The retained isolated session verifies with the counts it records."""
         result = verify(CORPUS)
@@ -65,7 +65,7 @@ class IsolatedMacSessionTests:
         )
         assert not result["banner_ui_complete"], "the banner UI is marked complete"
 
-    @pytest.mark.local_material
+    @pytest.mark.needs_local_corpus
     def test_guest_control_byte_mismatch_rejected_after_rehash(
         self, tmp_path: Path
     ) -> None:
@@ -114,7 +114,7 @@ class IsolatedMacSessionTests:
         with pytest.raises(ValueError, match="Unexpected public-IP"):
             check_observer(changed)
 
-    @pytest.mark.local_material
+    @pytest.mark.needs_local_corpus
     def test_shortened_observation_rejected(self, tmp_path: Path) -> None:
         """A quiet end time that leaves too short a window is rejected."""
         corpus = Path(shutil.copytree(CORPUS, tmp_path / "corpus"))

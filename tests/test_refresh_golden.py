@@ -178,7 +178,7 @@ def refresh_revision_89(base: Path, mothra: Path) -> Refreshed:
     return Refreshed(root, revision.directory, before, after)
 
 
-@pytest.mark.local_material
+@pytest.mark.needs_local_corpus
 def test_unchanged_inputs_reproduce_revision_89_and_satisfy_the_oracle(
     tmp_path: Path, mothra: Path
 ) -> None:

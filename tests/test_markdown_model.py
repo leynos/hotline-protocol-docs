@@ -12,7 +12,7 @@ REVISION = Path("evidence/protocol-gap-analysis/2026-11-15/revision-89")
 EXPECTED_SECTIONS = 543
 
 
-@pytest.mark.local_material
+@pytest.mark.needs_local_corpus
 def test_anchor_rule_reproduces_every_recorded_revision_89_inventory(
     mothra: Path,
 ) -> None:
