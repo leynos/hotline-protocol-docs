@@ -203,7 +203,7 @@ curation-skip:
 
 lint-python: build ## Lint the Python that meets the df12 standards
 	$(RUFF) check $(RUFF_ROOT) $(PYTHON_TARGETS)
-	$(UV) run --group dev interrogate --fail-under 100 $(INTERROGATE_TARGETS)
+	$(UV) run --group dev interrogate -vv --fail-under 100 $(INTERROGATE_TARGETS)
 	@! $(UV) run --group dev interrogate -vv $(INTERROGATE_TARGETS) | grep '| *MISSED *|' >/dev/null || { printf 'interrogate: a definition has no docstring\n' >&2; exit 1; }
 	$(PYLINT) $(PYTHON_TARGETS)
 	$(DF12_PYLINT) $(PYTHON_TARGETS)
