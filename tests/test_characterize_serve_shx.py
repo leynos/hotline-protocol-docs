@@ -33,6 +33,10 @@ HEADER = 20
 READY_WAIT = 10.0
 TICK = 0.02
 
+# Every case that serves listens on PORT, so they must share one xdist worker:
+# in two at once, one cannot bind and its peer reaches the other's listener.
+pytestmark = pytest.mark.xdist_group("shx-port")
+
 
 def request(kind: int, identifier: int, fields: list[tuple[int, bytes]]) -> bytes:
     """Build a request frame as the peer would send it.

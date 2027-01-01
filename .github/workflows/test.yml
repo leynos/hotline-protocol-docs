@@ -24,13 +24,15 @@ jobs:
           # The evidence pin view reads capture-time files from earlier commits.
           fetch-depth: 0
 
-      # The corpora include Git LFS files. Caching them keeps each run from
-      # downloading them all again.
+      # The corpora include Git LFS files, and the tests hash every one of them:
+      # the screenshots, captures and archives are all needed. Only main saves
+      # the cache, so that pull requests do not each store a copy.
       - name: List Git LFS objects
         run: git lfs ls-files --long | cut -d' ' -f1 | sort > .lfs-objects
 
-      - name: Cache Git LFS objects
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Restore Git LFS objects
+        id: lfs-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .git/lfs
           key: lfs-${{ hashFiles('.lfs-objects') }}
@@ -40,6 +42,13 @@ jobs:
         run: |
           rm .lfs-objects
           git lfs pull
+
+      - name: Save Git LFS objects
+        if: github.ref == 'refs/heads/main' && steps.lfs-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs
+          key: ${{ steps.lfs-cache.outputs.cache-primary-key }}
 
       - name: Install uv
         uses: astral-sh/setup-uv@eb1897b8dc4b5d5bfe39a428a8f2304605e0983c # v7.0.0

@@ -319,7 +319,8 @@ markers = [
 ]
 # The continuity tests replay retained corpora through the verifiers and take
 # several minutes; `make continuity-tests` runs them, beside goldens-check.
-addopts = "-m 'not pin_equivalence and not continuity'"
+# loadgroup keeps the tests of one xdist_group, which share a port, on one worker.
+addopts = "--dist loadgroup -m 'not pin_equivalence and not continuity'"
 
 [tool.uv]
 package = false
